@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b1f589722f69940895a68a03688a3b, type: 3}
+  m_Name: Dialogue_dlg_cazador_salamandras
+  m_EditorClassIdentifier: AtramMag.Runtime::AtramMag.DialogueDefinition
+  id: dlg_cazador_salamandras
+  displayName: dlg_cazador_salamandras
+  description: 
+  isPlaceholder: 1
+  requiredFlags:
+  - ph_bestia_aceptada
+  blockedByFlags: []
+  relatedQuestId: 
+  lines:
+  - speakerId: spk_cazador
+    text: "[PH] Tambi\xE9n necesito gl\xE1ndulas de salamandra. \xBFCazas tres?"
+    expression: neutral
+    choices:
+    - text: De acuerdo.
+      nextLine: -1
+      setFlag: 
+      startQuestId: q_glandula_salamandra
+      requiredFlag: 
+    - text: "M\xE1s tarde."
+      nextLine: -1
+      setFlag: 
+      startQuestId: 
+      requiredFlag: 
+    next: -1
+    endsDialogue: 0
+    setFlag: 
+  flagsOnFinish: []

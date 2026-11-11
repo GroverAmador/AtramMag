@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e6ad78a0a8aeff4bb10dbdf2f06d215, type: 3}
+  m_Name: BalanceSettings
+  m_EditorClassIdentifier: AtramMag.Runtime::AtramMag.BalanceSettings
+  margins:
+  - margin: 0
+    multiplier: 1
+    sizeScale: 1
+  - margin: 1
+    multiplier: 1.5
+    sizeScale: 1.2
+  - margin: 2
+    multiplier: 2.2
+    sizeScale: 1.45
+  crests:
+  - crest: 0
+    extraCost: 5
+    baseDamage: 10
+    cooldown: 0.45
+    projectileSpeed: 32
+    projectileRadius: 0.25
+    areaRadius: 0
+    duration: 0
+    tickInterval: 0.5
+    maxRange: 45
+  - crest: 1
+    extraCost: 15
+    baseDamage: 18
+    cooldown: 1.2
+    projectileSpeed: 18
+    projectileRadius: 0.7
+    areaRadius: 2.5
+    duration: 0
+    tickInterval: 0.5
+    maxRange: 35
+  - crest: 2
+    extraCost: 20
+    baseDamage: 6
+    cooldown: 3
+    projectileSpeed: 25
+    projectileRadius: 0.25
+    areaRadius: 4
+    duration: 3
+    tickInterval: 0.5
+    maxRange: 25
+  - crest: 3
+    extraCost: 30
+    baseDamage: 5
+    cooldown: 4
+    projectileSpeed: 6
+    projectileRadius: 0.25
+    areaRadius: 2
+    duration: 3.5
+    tickInterval: 0.35
+    maxRange: 30
+  recognizerMinScore: 0.25
+  pointCrestMaxRelativeSize: 0.18
+  inkUnitsPerSpell: 1
+  baseMaxMana: 100
+  manaRegenPerSecond: 6
+  manaRegenDelay: 1
+  playerMaxHealth: 100
+  moveSpeed: 7
+  gravity: -25
+  dashDistance: 6
+  dashDuration: 0.18
+  dashCooldown: 0.8
+  teleportMaxRange: 8
+  teleportCooldown: 1.5
+  teleportManaCost: 8
+  flightManaPerSecond: 2
+  flightHorizontalSpeed: 9
+  flightVerticalSpeed: 6
+  flightMaxHeight: 25
+  flightSafeFallSpeed: 6
+  burnDuration: 2
+  burnDamagePerSecond: 4
+  freezeDuration: 1
+  windProjectileSpeedBonus: 0.35
+  windKnockback: 6
+  lightningChainJumps: 2
+  lightningChainRadius: 6
+  lightningChainFalloff: 0.6
+  earthSlowDuration: 1.5
+  earthSlowFactor: 0.5
+  lightVsShadowMultiplier: 1.5
+  mouseSensitivity: 0.12
+  combatAutoSwitchRadius: 14
+  returnBlankNotchOnUnequip: 1
+  giveDebugStartKit: 1
+  startingCoins: 50

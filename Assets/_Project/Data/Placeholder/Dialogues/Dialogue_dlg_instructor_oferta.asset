@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b1f589722f69940895a68a03688a3b, type: 3}
+  m_Name: Dialogue_dlg_instructor_oferta
+  m_EditorClassIdentifier: AtramMag.Runtime::AtramMag.DialogueDefinition
+  id: dlg_instructor_oferta
+  displayName: dlg_instructor_oferta
+  description: 
+  isPlaceholder: 1
+  requiredFlags: []
+  blockedByFlags: []
+  relatedQuestId: q_material_primera_tinta
+  lines:
+  - speakerId: spk_instructor
+    text: "[PH] Para destilar tinta necesito agua purificada y carb\xF3n. \xBFMe
+      traes dos de cada?"
+    expression: neutral
+    choices:
+    - text: Acepto el encargo.
+      nextLine: 1
+      setFlag: 
+      startQuestId: q_material_primera_tinta
+      requiredFlag: 
+    - text: Ahora no.
+      nextLine: -1
+      setFlag: 
+      startQuestId: 
+      requiredFlag: 
+    next: -1
+    endsDialogue: 0
+    setFlag: 
+  - speakerId: spk_instructor
+    text: "[PH] La fuente y el dep\xF3sito de carb\xF3n est\xE1n marcados en tu minimapa."
+    expression: neutral
+    choices: []
+    next: -1
+    endsDialogue: 0
+    setFlag: 
+  flagsOnFinish: []

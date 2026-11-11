@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 364a134be87b8af40a95ae1c893031e2, type: 3}
+  m_Name: SpeakerProfile_vaelen
+  m_EditorClassIdentifier: AtramMag.Runtime::AtramMag.SpeakerProfile
+  id: vaelen
+  displayName: Vaelen
+  description: 
+  isPlaceholder: 1
+  portraitColor: {r: 0.3, g: 0.4, b: 0.7, a: 1}
+  portraits: []
+  blip:
+    baseFrequency: 260
+    pitchVariation: 0.3
+    charactersPerSecond: 30
+    volume: 0.45
+    minInterval: 0.05
+    charsPerBlip: 1
+    blipLength: 0.045
+    wave: 0
+    silentCharacters: ".,;:!?\xA1\xBF-\u2026\"'()"
+    punctuationPause: 0.12

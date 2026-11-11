@@ -1,0 +1,303 @@
+================================================================================
+ atramMag — CONTEXTO NARRATIVO DEL ACTO 1 PARA ESCRIBIR EL GUION
+ (Documento para un asistente de escritura: diálogos y escenas del Acto 1)
+================================================================================
+
+--------------------------------------------------------------------------------
+ 0. INSTRUCCIONES PARA EL ASISTENTE (LEER PRIMERO)
+--------------------------------------------------------------------------------
+Eres guionista de un RPG de acción y aventura fantástica llamado atramMag. Tu tarea es escribir
+los DIÁLOGOS y las ESCENAS DE CONTEXTO del ACTO 1 a partir de la información de este documento.
+
+Reglas obligatorias:
+ 1. No cambies la premisa, los nombres, la estructura de capítulos ni las reglas de la magia.
+ 2. No reveles en el Acto 1 que Lefia es la fundadora de Mutwill ni que es la antagonista final.
+    Sus pistas deben ser SUTILES y solo comprensibles al releer la historia después de la revelación
+    (Acto 4). Nunca debe parecer una villana evidente.
+ 3. No reveles en el Acto 1 la verdad sobre Guilhem (que ocultó el AtramMag para protegerlo).
+    En este acto solo hay rumores contradictorios: investigador para unos, criminal para otros.
+ 4. No inventes revelaciones importantes, nuevos poderes, nuevos elementos mágicos, nuevas ciudades
+    principales ni nuevos comandantes de Mutwill con nombre propio definitivo.
+ 5. Todo lo que no esté definido aquí y necesites inventar (nombres de NPC secundarios, del primer
+    comandante de Mutwill, del personaje que enseña destilación, detalles de lugares) márcalo como
+    [PROPUESTA] para que el responsable del proyecto lo apruebe.
+ 6. Idioma: español neutro. Tono: fantasía medieval cálida, con momentos de humor ligero y tensión.
+ 7. Cada escena importante debe aportar información, desarrollar a un personaje o cambiar el objetivo
+    del jugador. Evita repetir información que el jugador ya conoce.
+ 8. Las líneas deben ser cortas: máximo ~180 caracteres por línea (caben 3 líneas en la caja de diálogo).
+    Si un personaje dice más, divídelo en varias líneas.
+ 9. Entrega el resultado en el FORMATO DE SALIDA de la sección 9 (JSON), sin texto fuera del JSON
+    salvo una lista final de [PROPUESTAS] y dudas.
+
+--------------------------------------------------------------------------------
+ 1. PREMISA GENERAL
+--------------------------------------------------------------------------------
+Fler llega a un continente desconocido después de recibir una carta de su padre, Guilhem, quien
+desapareció cuando ella era pequeña y las dejó atrás a ella y a su madre. La carta le pide que viaje al
+continente, pero no explica por qué.
+
+Al llegar a la ciudad portuaria de Lodes, Fler es atacada por una criatura mágica. Una maga desconocida
+llamada Lefia la salva y se ofrece a guiarla. Fler le muestra la carta y un antiguo artefacto familiar
+incompleto (la Aguja de Sangre).
+
+Cuando Fler llega a la capital, Liverz, la Guardia Mágica la reconoce como hija de Guilhem, acusado de
+robar el AtramMag, una sustancia primordial de enorme poder. La Guardia la detiene y, tras un
+interrogatorio, le ofrece un trato: deberá encontrar a su padre y recuperar el AtramMag.
+
+(Contexto de toda la saga, NO revelar en el Acto 1: Fler se enfrentará a la organización Mutwill,
+descubrirá la verdadera historia de su padre y comprenderá que Lefia, quien la guía, tiene sus propios planes.)
+
+--------------------------------------------------------------------------------
+ 2. EL MUNDO Y SUS ELEMENTOS
+--------------------------------------------------------------------------------
+- Magia por caligrafía rúnica: los hechizos se DIBUJAN en una libreta mágica combinando:
+    · Margen externo (potencia): circular (baja), cuadrado (media), pentágono (alta).
+    · Cresta central (comportamiento): punto (disparo directo), estrella (disparo grande/área),
+      arco (afecta una zona), espiral (tornado que avanza).
+    · Tinta (elemento): la tinta se destila con agua purificada, un material del elemento y un
+      reactivo vital alquímico. La tinta base (carbón y agua) no tiene elemento y sirve para practicar.
+- Muescas: los hechizos de la libreta se graban en "muescas" (objetos) en las Herrerías de Muescas,
+  usando papel de conjuro y Piedra de Farita. Solo las muescas colocadas en la "bolsa de muescas"
+  (5 espacios) se pueden usar en combate. En combate NO se dibuja: se elige un hechizo y se lanza.
+- El AtramMag: el solvente primordial con el que antiguas entidades escribieron las leyes físicas y
+  mágicas del mundo. Puede materializar hechizos sin tintas y alterar la realidad. Su mal uso puede
+  desestabilizar el continente. Oficialmente: Guilhem lo robó.
+- L'Aiguille de Sang (la Aguja de Sangre): astrolabio-brújula familiar de latón y cristal que reacciona
+  a la firma mágica del linaje de Guilhem. Está incompleta: necesita tres Lentes de Resonancia, cada una
+  vinculada a un comandante de Mutwill. Lefia NO puede usarla (no tiene la resonancia familiar).
+  Al obtener la primera lente (final del Acto 1), la Aguja emite una señal incompleta: solo una dirección
+  aproximada hacia Cilic.
+- La Guardia Mágica: institución que gobierna el orden mágico desde la capital Liverz. Estricta y
+  jerárquica.
+- Mutwill: organización que busca información sobre Guilhem y la Aguja. En el Acto 1 aparece como un
+  grupo misterioso; su alcance real se descubre más adelante.
+- Localizaciones del Acto 1: Lodes (ciudad portuaria) y Liverz (capital), conectadas por un camino.
+  Más adelante: Cilic (ciudad de arena), Porres (ciudad de los cielos), Hidros (frontera helada).
+
+--------------------------------------------------------------------------------
+ 3. PERSONAJES DEL ACTO 1 (con id de hablante para el formato de salida)
+--------------------------------------------------------------------------------
+fler — FLER (protagonista)
+  Resiliente, pragmática y analítica. Heredó de su padre facilidad para la caligrafía rúnica.
+  Busca a Guilhem para entender por qué desapareció y limpiar el nombre de su familia.
+  En el Acto 1 desconoce el continente y la magia: aprende, pregunta, duda, pero no es ingenua.
+  Relación con su padre: herida y curiosidad a la vez; la carta reabre algo que creía cerrado.
+  Expresiones disponibles: neutral, feliz, sorprendida, preocupada, enfadada, decidida, triste, curiosa.
+
+lefia — LEFIA (guía)
+  En público: serena, carismática, elegante y protectora. Salva a Fler en Lodes y se ofrece a guiarla.
+  En privado (NO mostrar todavía): calculadora y paciente.
+  Dirección: puede mostrar conocimientos que "parecen propios de una maga experimentada" pero que luego
+  adquieren otro significado (p. ej., sabe demasiado sobre la Aguja; reacciona un instante antes de lo
+  normal; desvía preguntas con elegancia). Insiste en acompañar a Fler al final del acto.
+  Expresiones: neutral, sonrisa_amable, seria, pensativa, preocupada, calculadora (usar con extrema moderación).
+
+vaelen — COMANDANTE VAELEN (Guardia Mágica)
+  Oficial de alto rango, estricto y disciplinado. No está convencido de que Guilhem sea culpable, pero
+  obedece a la institución. Le ofrece a Fler investigar bajo supervisión.
+  Expresiones: neutral, severo, dudoso, cansado.
+
+guilhem — GUILHEM (padre) — NO aparece en persona en el Acto 1.
+  Solo su carta, rumores y, si se quiere, un recuerdo breve. Erudito exhausto y atormentado.
+  No abandonó a Fler por falta de afecto (NO revelar en el Acto 1).
+
+instructor — [PENDIENTE: nombre y aspecto] Personaje que entrega a Fler la primera tinta y le enseña
+  a crear su primer hechizo en la libreta (capítulo 9). Puedes proponer nombre y personalidad como [PROPUESTA].
+  Expresiones: neutral, feliz, explicando.
+
+mutwill_cmd1 — [PENDIENTE] Primer comandante o teniente principal de Mutwill (jefe del capítulo 11,
+  portador de la primera Lente de Resonancia). Puedes proponer nombre y personalidad como [PROPUESTA].
+  (Los comandantes de actos posteriores son Kaelen "el Devorador" y Lady Vespera; no los presentes en
+  detalle, como mucho una mención.)
+  Expresiones: neutral, amenazante, derrotado.
+
+Otros (sin retrato o genéricos; ids libres con prefijo npc_): guardias de la Guardia Mágica,
+investigadores del puesto, comerciantes y marineros de Lodes, habitantes de Lodes y Liverz,
+miembros de Mutwill, saqueadores, un cazador que encarga la misión de la bestia.
+
+--------------------------------------------------------------------------------
+ 4. ESTRUCTURA DEL ACTO 1 — "El juicio y la sombra de la Guardia"
+--------------------------------------------------------------------------------
+Objetivo narrativo: presentar a Fler, Lefia, Guilhem, la Guardia Mágica, Mutwill y el misterio del AtramMag.
+Mecánicas que se enseñan: movimiento, interacción, inventario, libreta, primer hechizo, combate básico, misiones.
+
+Formato de las escenas (decisión del proyecto):
+  · Las escenas de TRANSICIÓN son 2D (fondo ilustrado + personajes 2D + diálogo).
+  · Las misiones con COMBATE y los enfrentamientos son 3D (conversaciones dentro del escenario).
+
+Capítulos (orden obligatorio):
+ 1. La carta — escena breve: Fler viaja hacia el continente. Se presenta la carta y su motivación. [2D]
+ 2. Llegada a Lodes — exploración del puerto, conversaciones con comerciantes y habitantes;
+    presentación de controles (ver sección 7). [3D]
+ 3. La bestia descontrolada — una criatura de maná ataca cerca del puerto. Lefia interviene y salva a
+    Fler. Primer combate guiado. [3D]
+ 4. La maga desconocida — diálogo Fler/Lefia. Fler le muestra la carta y la Aguja. Lefia oculta cuánto
+    sabe del artefacto. [2D propuesto]
+ 5. Rumores sobre Guilhem — Fler pregunta por su padre en Lodes. Unos lo recuerdan como investigador;
+    otros como criminal. (Varias conversaciones cortas con NPC.) [3D]
+ 6. Camino a Liverz — tramo de exploración con enemigos menores, materiales y un encuentro opcional. [3D]
+ 7. La detención — la Guardia Mágica identifica la firma familiar de Fler y la arresta. [2D]
+ 8. El interrogatorio — Vaelen explica la acusación y el robo del AtramMag. Fler acepta buscar a su
+    padre para evitar la prisión. [2D]
+ 9. La primera libreta — el instructor entrega la primera tinta y enseña a crear un hechizo. La tinta
+    inicial permite crear UN único hechizo; después habrá que fabricar o conseguir más. [3D o 2D]
+10. La primera pista de Mutwill — Fler descubre que un grupo busca información sobre Guilhem y la Aguja. [3D]
+11. Asalto a un puesto de investigación — Mutwill ataca un puesto de la Guardia. Combate contra el primer
+    comandante o teniente de Mutwill. [3D]
+12. Primera lente — Fler obtiene la primera Lente de Resonancia. La Aguja emite una señal incompleta hacia
+    Cilic. [2D]
+Cierre: Fler abandona Liverz con una orden de investigación, la primera lente y una ruta aproximada hacia
+Cilic. Lefia insiste en acompañarla. [2D]
+
+Escenas de contexto OBLIGATORIAS del Acto 1:
+  viaje y carta de Guilhem · ataque en Lodes y rescate de Lefia · detención en Liverz · interrogatorio con
+  Vaelen · primera creación de hechizo · primer ataque de Mutwill · despedida hacia Cilic.
+  Cada acto necesita además una escena importante al inicio, otra a la mitad y otra al cierre.
+
+--------------------------------------------------------------------------------
+ 5. MISIONES SECUNDARIAS DEL ACTO 1 (necesitan diálogo de encargo, progreso y entrega)
+--------------------------------------------------------------------------------
+- Material para la primera tinta: recolectar materiales básicos (agua purificada y carbón) cerca de
+  Lodes y entregarlos al personaje que enseña destilación.
+- Una plaga en los almacenes: derrotar grupos de criaturas pequeñas que contaminan los suministros del puerto.
+- La bestia del camino viejo: cacería opcional de una criatura de maná más resistente (mini jefe).
+  Recompensa: materiales para tinta y monedas. Estructura de cacería: NPC que explica el problema → pista
+  a la zona → rastro → obstáculo o enemigos menores → combate → recompensa → diálogo posterior o cambio
+  en el mundo.
+- Papeles quemados: recuperar documentos dispersos en una zona atacada para reconstruir una pista sobre Guilhem.
+  (La pista debe ser menor; no revelar la verdad sobre él.)
+- El cargamento perdido: localizar un cargamento de materiales mágicos robado. Puede resolverse con combate
+  o explorando (ofrece una elección en el diálogo).
+Las escenas opcionales pueden ampliar el trasfondo, pero no deben contener información indispensable
+para entender el final.
+
+--------------------------------------------------------------------------------
+ 6. TONO, VOZ Y PISTAS
+--------------------------------------------------------------------------------
+- Fler: frases directas, observadora, ironía suave cuando está nerviosa; se nota que analiza.
+- Lefia: lenguaje cuidado, calma, frases que tranquilizan; responde preguntas con otra pregunta o con
+  una verdad a medias. Pistas posibles (elige 2-3 en todo el acto, sutiles):
+    · reconoce la Aguja antes de que Fler la explique del todo;
+    · conoce un detalle de Guilhem que no debería saber, y lo justifica con naturalidad;
+    · muestra interés por las lentes un instante más de lo normal;
+    · su presencia coincide "por suerte" con momentos clave.
+- Vaelen: seco, formal, frases breves; deja ver dudas sobre la culpabilidad de Guilhem sin decirlas abiertamente.
+- Habitantes: voces variadas, rumores contradictorios sobre Guilhem.
+- Mutwill (Acto 1): misteriosos y organizados; buscan la Aguja y a Guilhem; no explican sus fines.
+- Después de cada jefe importante debe haber una consecuencia visible (diálogo nuevo, acceso a una zona,
+  cambio de estado de misión).
+
+--------------------------------------------------------------------------------
+ 7. TUTORIALES QUE DEBEN INTEGRARSE EN LOS DIÁLOGOS (de forma natural, sin romper la inmersión)
+--------------------------------------------------------------------------------
+Controles definidos: W A S D moverse · F interactuar · E abrir inventario · 1-5 elegir hechizo ·
+clic izquierdo lanzar · clic derecho mini teletransporte · Shift izquierdo dash · el mouse apunta.
+Explicar en el orden en que se usan:
+  - Movimiento e interacción (capítulo 2).
+  - Combate básico: apuntar, lanzar, esquivar con dash (capítulo 3, guiado por Lefia).
+  - Libreta: dibujar el margen y luego la cresta dentro; elegir tinta; la primera tinta solo da para
+    un hechizo (capítulo 9).
+  - Muesca: grabar el hechizo en una muesca y colocarla en la bolsa de muescas para usarlo en combate
+    (capítulo 9 o 10). [PENDIENTE: confirmar si la herrería de muescas aparece ya en el Acto 1.]
+  - Misiones y recolección (misiones secundarias).
+Puedes indicar el control entre corchetes dentro del texto, p. ej.: "Pulsa [E] para abrir tu inventario".
+
+--------------------------------------------------------------------------------
+ 8. LO QUE NO DEBES ESCRIBIR
+--------------------------------------------------------------------------------
+- La revelación de Lefia, su relación con Mutwill o su objetivo real.
+- La verdad sobre por qué Guilhem desapareció o qué hizo con el AtramMag.
+- Usos del AtramMag por parte de Fler.
+- Contenido de los Actos 2, 3 y 4 más allá de una mención a Cilic como próximo destino.
+- Desenlaces alternativos o finales.
+
+--------------------------------------------------------------------------------
+ 9. FORMATO DE SALIDA (JSON) — compatible con el sistema de diálogos del juego
+--------------------------------------------------------------------------------
+Entrega un único objeto JSON con dos listas: "scenes" y "dialogues".
+
+ESCENA (scenes[]):
+  "id":          identificador único en minúsculas, p. ej. "a1_c01_la_carta"
+  "chapter":     número de capítulo (1-12) o "secundaria"
+  "title":       título legible
+  "format":      "2D_transicion" | "3D_cinematica" | "3D_conversacion" | "ambiental"
+  "location":    lugar (p. ej. "Barco hacia el continente", "Puerto de Lodes")
+  "trigger":     qué la activa (p. ej. "inicio del juego", "entrar en la plaza", "hablar con npc_x",
+                 "completar misión q_x", "derrotar jefe")
+  "actors":      lista de ids de personajes en pantalla
+  "steps":       lista ordenada de pasos. Tipos permitidos:
+                   {"type":"FadeIn","duration":1.0}
+                   {"type":"FadeOut","duration":1.0}
+                   {"type":"Wait","duration":0.5}
+                   {"type":"ShowActor","actor":"lefia"}
+                   {"type":"HideActor","actor":"lefia"}
+                   {"type":"MoveActor","actor":"fler","to":"izquierda|centro|derecha|fuera"}
+                   {"type":"Dialogue","dialogueId":"a1_c01_d01"}
+                   {"type":"SetFlag","flag":"a1_carta_leida"}
+                   {"type":"LoadScene","scene":"nombre_descriptivo_de_la_siguiente_escena"}
+  "notes":       indicaciones de dirección (ambiente, música, gestos) — texto libre
+
+DIÁLOGO (dialogues[]):
+  "id":            identificador único, p. ej. "a1_c01_d01"
+  "requiredFlags": banderas necesarias para que aparezca (lista, puede estar vacía)
+  "blockedByFlags": banderas que impiden que aparezca (lista)
+  "relatedQuestId": id de misión relacionada o ""
+  "flagsOnFinish": banderas que se activan al terminar (lista)
+  "lines": lista ordenada de líneas. Cada línea:
+     "speakerId":  fler | lefia | vaelen | guilhem | instructor | mutwill_cmd1 | npc_<nombre>
+     "expression": una de las expresiones del personaje (sección 3) o "" si no hay retrato
+     "text":       texto (≤ 180 caracteres)
+     "next":       (opcional) índice de la línea siguiente si no es la consecutiva
+     "endsDialogue": (opcional) true si el diálogo termina aquí
+     "setFlag":    (opcional) bandera que se activa al mostrar la línea
+     "choices":    (opcional) lista de opciones (máximo 3):
+          {"text":"texto de la opción (≤ 40 caracteres)", "nextLine": índice o -1 para terminar,
+           "setFlag":"bandera o vacío", "startQuestId":"id de misión o vacío"}
+  Los índices de línea empiezan en 0.
+
+Ejemplo mínimo (solo de formato, no es contenido oficial):
+{
+  "scenes": [
+    {
+      "id": "a1_c01_la_carta", "chapter": 1, "title": "La carta", "format": "2D_transicion",
+      "location": "Cubierta del barco", "trigger": "inicio del juego", "actors": ["fler"],
+      "steps": [
+        {"type":"FadeIn","duration":1.0},
+        {"type":"Dialogue","dialogueId":"a1_c01_d01"},
+        {"type":"FadeOut","duration":1.0},
+        {"type":"LoadScene","scene":"lodes_puerto"}
+      ],
+      "notes": "Atardecer, mar en calma, Fler sostiene la carta."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "a1_c01_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "",
+      "flagsOnFinish": ["a1_carta_leida"],
+      "lines": [
+        {"speakerId":"fler","expression":"neutral","text":"(Texto de ejemplo.)"},
+        {"speakerId":"fler","expression":"decidida","text":"(Texto de ejemplo.)",
+         "choices":[{"text":"Opción A","nextLine":-1,"setFlag":"ejemplo_a","startQuestId":""},
+                    {"text":"Opción B","nextLine":-1,"setFlag":"ejemplo_b","startQuestId":""}]}
+      ]
+    }
+  ]
+}
+
+Ids de misión sugeridos (puedes usarlos en "startQuestId" / "relatedQuestId"):
+  q_a1_material_primera_tinta · q_a1_plaga_almacenes · q_a1_bestia_camino_viejo ·
+  q_a1_papeles_quemados · q_a1_cargamento_perdido
+
+Al final, fuera del JSON, añade:
+  · Lista de [PROPUESTAS] (nombres o detalles inventados que requieren aprobación).
+  · Lista de dudas o contradicciones encontradas.
+
+--------------------------------------------------------------------------------
+ 10. ALCANCE SUGERIDO
+--------------------------------------------------------------------------------
+- Las 7 escenas de contexto obligatorias completas.
+- Diálogos de los 12 capítulos.
+- Para cada misión secundaria: encargo, línea de "en progreso", entrega y, si aplica, diálogo posterior.
+- 8-12 líneas ambientales de habitantes de Lodes y 6-8 de Liverz (rumores sobre Guilhem, la Guardia, Mutwill).
+- 2-3 pistas sutiles sobre Lefia repartidas en todo el acto.
+================================================================================

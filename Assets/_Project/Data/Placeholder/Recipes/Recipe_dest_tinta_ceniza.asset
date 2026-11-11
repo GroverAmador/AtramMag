@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 709dfef8eda24e049b9d61c9898cb03b, type: 3}
+  m_Name: Recipe_dest_tinta_ceniza
+  m_EditorClassIdentifier: AtramMag.Runtime::AtramMag.RecipeDefinition
+  id: dest_tinta_ceniza
+  displayName: Tinta de ceniza
+  description: 
+  isPlaceholder: 1
+  station: 0
+  inputs:
+  - itemId: agua_purificada
+    count: 1
+  - itemId: glandula_ceniza
+    count: 1
+  - itemId: reactivo_vital
+    count: 1
+  output:
+    itemId: tinta_ceniza
+    count: 1

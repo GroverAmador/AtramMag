@@ -1,0 +1,45 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace AtramMag
+{
+    /// <summary>Punto de farmeo: mantiene N enemigos y los hace reaparecer tras un tiempo.</summary>
+    public class EnemySpawner : MonoBehaviour
+    {
+        public string enemyId;
+        public int count = 3;
+        public float radius = 5f;
+        public float respawnDelay = 20f;
+        [Tooltip("Requiere esta bandera para aparecer (vacío = siempre)")] public string requiredFlag;
+        public bool respawn = true;
+
+        readonly List<EnemyController> _alive = new List<EnemyController>();
+        readonly List<float> _pending = new List<float>();
+        bool _initialized;
+
+        void Update()
+        {
+            if (GameServices.Db == null) return;
+            if (!string.IsNullOrEmpty(requiredFlag) && !GameServices.Flags.Has(requiredFlag)) return;
+            if (!_initialized) { _initialized = true; for (int i = 0; i < count; i++) SpawnOne(); }
+            for (int i = _pending.Count - 1; i >= 0; i--)
+                if (Time.time >= _pending[i]) { _pending.RemoveAt(i); SpawnOne(); }
+        }
+
+        void SpawnOne()
+        {
+            var def = GameServices.Db.Enemy(enemyId);
+            if (def == null) { Debug.LogWarning($"[Spawner] Enemigo desconocido {enemyId}"); return; }
+            Vector2 r = Random.insideUnitCircle * radius;
+            var e = EnemyController.Spawn(def, transform.position + new Vector3(r.x, 0.5f, r.y), transform);
+            e.OnDeath = OnDeath;
+            _alive.Add(e);
+        }
+
+        void OnDeath(EnemyController e)
+        {
+            _alive.Remove(e);
+            if (respawn) _pending.Add(Time.time + respawnDelay);
+        }
+    }
+}

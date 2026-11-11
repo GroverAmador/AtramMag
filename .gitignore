@@ -105,3 +105,9 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# --- atramMag: archivos generados que no deben subirse ---
+*.slnx
+.idea/
+__pycache__/
+*.pyc

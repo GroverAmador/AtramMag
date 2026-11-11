@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97a0e732b14daa147af2b06c74a252e1, type: 3}
+  m_Name: Enemy_bestia_camino_viejo
+  m_EditorClassIdentifier: AtramMag.Runtime::AtramMag.EnemyDefinition
+  id: bestia_camino_viejo
+  displayName: La bestia del camino viejo
+  description: "Mini jefe de prototipo (Acto 1, cacer\xEDa opcional)."
+  isPlaceholder: 1
+  maxHealth: 320
+  damage: 16
+  defense: 2
+  moveSpeed: 3
+  affinity: 4
+  elementModifiers:
+  - element: 4
+    damageMultiplier: 0.5
+  - element: 7
+    damageMultiplier: 1.3
+  detectionRange: 16
+  loseInterestRange: 22
+  attackRange: 3
+  attackCooldown: 1.8
+  telegraphTime: 0.9
+  guardChance: 0.25
+  guardDuration: 1.2
+  guardDamageReduction: 0.5
+  keepsDistance: 0
+  preferredDistance: 6
+  ranged: 0
+  hoverHeight: 0
+  isMiniBoss: 1
+  phase2Threshold: 0.5
+  phase2SpeedMultiplier: 1.4
+  areaAttackRadius: 5
+  loot:
+  - itemId: glandula_ceniza
+    min: 2
+    max: 3
+    chance: 1
+  - itemId: piedra_farita
+    min: 1
+    max: 2
+    chance: 1
+  coinsMin: 20
+  coinsMax: 40
+  color: {r: 0.45, g: 0.3, b: 0.15, a: 1}
+  scale: 2.4

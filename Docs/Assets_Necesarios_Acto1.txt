@@ -1,0 +1,244 @@
+================================================================================
+ atramMag — ASSETS NECESARIOS PARA INICIAR LA PRODUCCIÓN DEL ACTO 1
+ Basado en el GDD ampliado (Acto 1: "El juicio y la sombra de la Guardia")
+================================================================================
+
+Marcas usadas:
+  [GDD]        Elemento definido o mencionado en el GDD.
+  [PROPUESTA]  Sugerencia técnica o de organización; ajustable.
+  [PENDIENTE]  Requiere decisión del responsable (nombre, diseño o alcance aún no definidos).
+
+Prioridad:
+  P1 = necesario para la primera escena jugable del Acto 1 (Lodes + primer combate).
+  P2 = necesario para completar el acto.
+  P3 = opcional / pulido.
+
+--------------------------------------------------------------------------------
+ 0. ESPECIFICACIONES TÉCNICAS GENERALES [PROPUESTA]
+--------------------------------------------------------------------------------
+- Formato: PNG con transparencia (sprites) · FBX (modelos 3D) · texturas PNG/TGA.
+- Personajes 2D en mundo 3D (GDD VIII.3):
+    · Altura de referencia del personaje: 128 px (adultos) a 100 PPU => ~1,8 u en Unity.
+    · Pivote en los pies (bottom-center).
+    · Hojas de sprites (sprite sheets) por animación, cuadros de igual tamaño.
+- Direcciones de los sprites de personaje:
+    · Mínimo 4 direcciones: frente, espalda, lateral (el otro lateral se espeja).
+    · [PENDIENTE] Valorar 8 direcciones (diagonales) para el jugador cuando se valide la cámara
+      de combate 2.5D (la cámara sobre el hombro muestra mucho la espalda del personaje).
+- Retratos de diálogo: 512 x 512 px, fondo transparente, busto, mismo encuadre para todas las expresiones.
+- Iconos de objetos: 128 x 128 px (se muestran en espacios de 84 px en la UI).
+- Nomenclatura sugerida:  chr_fler_walk_front.png · ptr_fler_neutral.png · itm_tinta_base.png ·
+  env_lodes_muelle_01.fbx · vfx_crest_punto.png · ui_slot_frame.png
+- Cada ciudad necesita paleta propia y legible (GDD XI.1). La magia debe distinguirse por elemento
+  y los efectos no deben tapar al jugador, a los enemigos ni a los avisos de ataque.
+
+--------------------------------------------------------------------------------
+ 1. PERSONAJES (SPRITES 2D EN ESCENAS 3D)
+--------------------------------------------------------------------------------
+Animaciones base por personaje jugable/NPC con combate:
+  idle · caminar · dash · lanzar hechizo · mini teletransporte (desaparecer/aparecer) · recibir daño · caer/derrota
+Animaciones base por NPC sin combate:
+  idle · caminar (si se mueve) · hablar (opcional, 2-4 cuadros)
+
+1.1 Protagonista y principales
+  P1  Fler [GDD] — set completo del jugador (todas las animaciones base, 4 direcciones mínimo).
+        Extra: animación de "abrir libreta" (idle con libreta) para la interfaz [PROPUESTA].
+        Extra: animación de vuelo NO necesaria en el Acto 1 (el vuelo llega en el Acto 2).
+  P1  Lefia [GDD] — idle, caminar, lanzar hechizo (rescate en Lodes), hablar.
+        Nota narrativa: aspecto sereno y elegante; sin rasgos de villana evidente (GDD II.2).
+  P2  Comandante Vaelen [GDD] — idle, caminar, hablar (uniforme de la Guardia Mágica).
+  P3  Guilhem [GDD] — no aparece en persona en el Acto 1. Solo silueta/ilustración para la carta
+        o un recuerdo. [PENDIENTE] Decidir si se muestra su rostro en el Acto 1.
+
+1.2 Personajes secundarios del Acto 1
+  P1  Personaje que enseña destilación / entrega la primera tinta y la libreta [GDD, cap. 9].
+        [PENDIENTE] Nombre, aspecto y ubicación (¿Lodes o Liverz?).
+  P2  Guardias de la Guardia Mágica — 2-3 variantes (soldado, mago guardia, oficial).
+  P2  Primer comandante o teniente de Mutwill (jefe del Acto 1, cap. 11) [GDD].
+        [PENDIENTE] Nombre, diseño y estilo de combate. El GDD solo nombra a Kaelen (Acto 2) y Lady Vespera (Acto 3).
+  P2  Miembros de Mutwill — combatiente cuerpo a cuerpo y mago a distancia (asalto al puesto, cap. 11).
+  P2  Investigadores del puesto de la Guardia (2 variantes, NPC).
+
+1.3 NPC de ambiente (Lodes y Liverz)
+  P1  Comerciantes del puerto (2-3 variantes) [GDD, cap. 2].
+  P1  Marineros / estibadores (2 variantes).
+  P2  Habitantes de Lodes (3-4 variantes: hombre, mujer, anciano, niño) — algunos recuerdan a Guilhem (cap. 5).
+  P2  Habitantes de Liverz (3-4 variantes, vestimenta más formal que en Lodes).
+  P3  Tenderos de tienda mágica (1 por ciudad) [GDD X.11].
+  P3  Herrero de la Herrería de Muescas [GDD VII.1].
+        [PENDIENTE] Confirmar si la herrería existe ya en el Acto 1 (el GDD introduce las herrerías en el Acto 2,
+        cap. 4, pero el prototipo usa muescas desde el inicio).
+
+--------------------------------------------------------------------------------
+ 2. RETRATOS DE DIÁLOGO (512x512)
+--------------------------------------------------------------------------------
+  P1  Fler: neutral, feliz, sorprendida, preocupada, enfadada, decidida, triste, curiosa.
+  P1  Lefia: neutral, sonrisa amable, seria, pensativa, preocupada.
+        [PROPUESTA] Una expresión "mirada calculadora" muy sutil para pistas retrospectivas (GDD II.2).
+  P2  Vaelen: neutral, severo, dudoso, cansado.
+  P1  Instructor/a de destilación [PENDIENTE diseño]: neutral, feliz, explicando.
+  P2  Comandante de Mutwill del Acto 1 [PENDIENTE]: neutral, amenazante, derrotado.
+  P3  NPC genéricos: sin retrato (el sistema admite diálogos sin retrato) o 1 retrato por variante.
+
+--------------------------------------------------------------------------------
+ 3. ENEMIGOS DEL ACTO 1 (SPRITES 2D EN ESCENAS 3D)
+--------------------------------------------------------------------------------
+Animaciones por enemigo: idle · moverse · anticipación de ataque (telegraph) · atacar · protegerse (guardia) ·
+recibir daño · morir. Variantes de tinte para quemadura/parálisis las aplica el código.
+
+  P1  Criatura de maná descontrolada — primer combate guiado en Lodes (cap. 3) [GDD].
+  P2  Criaturas pequeñas de la plaga de los almacenes (2 variantes) — misión secundaria [GDD].
+  P2  Enemigos menores del camino a Liverz (cap. 6) [GDD]. [PENDIENTE] Tipo de criatura (¿fauna mágica local?).
+  P2  La bestia del camino viejo — mini jefe opcional (cacería) [GDD]. Necesita 2 fases visuales
+        (normal / furia) y animación de golpe en área.
+  P2  Saqueadores — "El cargamento perdido" (puede resolverse con combate) [GDD].
+  P2  Miembros de Mutwill (ver 1.2) y el comandante del Acto 1 (jefe: varias fases, ataques telegrafiados).
+  —   GDD IX.3: el acto necesita al menos 3 mini jefes o encuentros de élite.
+        Hoy hay 2 identificados (bestia del camino viejo, criatura de maná). [PENDIENTE] Definir el tercero.
+
+--------------------------------------------------------------------------------
+ 4. ESCENAS 3D (COMBATE Y EXPLORACIÓN)
+--------------------------------------------------------------------------------
+Nota: según la decisión actual, las misiones con combate y los enfrentamientos son 3D; las transiciones son 2D.
+
+4.1 Ciudad portuaria de Lodes (P1)
+  Estructuras: muelles de madera, embarcadero, barco atracado (el de llegada de Fler), almacenes portuarios
+  (exterior e interior para la plaga), casas portuarias (3-4 módulos combinables), mercado con puestos,
+  taberna/posada (exterior), faro o torre de vigía [PROPUESTA], escaleras y rampas entre niveles.
+  Utilería: cajas, barriles, redes, cuerdas, anclas, grúa de carga, carros, sacos, farolas, carteles,
+  bancos, macetas, puestos de mercado con mercancía.
+  Terreno: calles empedradas, arena/playa, agua del puerto (shader de agua), muros de contención.
+  Zonas de juego: plaza del ataque de la criatura de maná (arena de combate legible),
+  almacenes infestados, puntos de recolección (agua purificada, carbón) [GDD, misión "Material para la primera tinta"].
+
+4.2 Camino de Lodes a Liverz (P2)
+  Estructuras: camino de tierra, puente de piedra o madera, señales de dirección, campamento abandonado,
+  ruinas menores, puesto de peaje o control [PROPUESTA].
+  Naturaleza: árboles (3-4 especies), arbustos, rocas (5-6 tamaños), hierba, flores, troncos caídos.
+  Zonas: "camino viejo" con rastro de la bestia (huellas, árboles dañados, arena del mini jefe),
+  zona del cargamento perdido (carro volcado), encuentro opcional (cap. 6).
+
+4.3 Capital Liverz (P2)
+  Estructuras: murallas y puerta de la ciudad, plaza central, edificios administrativos, cuartel de la
+  Guardia Mágica (exterior), calles comerciales, tienda mágica.
+  Interiores: sala de interrogatorio, celdas/calabozo, despacho de Vaelen, archivo [PROPUESTA].
+  Utilería: estandartes de la Guardia Mágica, fuentes, estatuas, faroles mágicos, mobiliario de oficina.
+  [PENDIENTE] Emblema/heráldica de la Guardia Mágica.
+
+4.4 Puesto de investigación de la Guardia (asalto de Mutwill, cap. 11) (P2)
+  Estructuras: tiendas de campaña, empalizada, torre de vigilancia, mesas de investigación,
+  instrumentos mágicos, barricadas.
+  Estado "atacado": fuego, escombros, documentos dispersos (misión "Papeles quemados").
+  Arena del jefe de Mutwill del Acto 1.
+
+4.5 Estaciones de juego (todas las ciudades) (P1)
+  Mesa de destilación / taller alquímico [GDD V.7] — modelo con alambiques, frascos y fuego.
+  Herrería de muescas [GDD VII.1] — ver [PENDIENTE] en 1.3.
+  Puntos de recolección con indicador visual: fuente de agua, depósito de carbón, veta de Farita.
+
+--------------------------------------------------------------------------------
+ 5. ESCENAS 2D DE TRANSICIÓN (FONDOS E ILUSTRACIONES)
+--------------------------------------------------------------------------------
+Fondos a 1920x1080 (o 2560x1440), con capas separadas para parallax [PROPUESTA].
+  P1  La carta — Fler a bordo del barco hacia el continente: cubierta del barco, mar, cielo (cap. 1).
+        Ilustración en primer plano de la carta de Guilhem (legible o semilegible).
+  P1  Llegada a Lodes — vista del puerto desde el barco.
+  P2  La maga desconocida — conversación con Lefia tras el rescate (cap. 4) [PROPUESTA: 2D tras el combate 3D].
+        Ilustración de la Aguja de Sangre incompleta en manos de Fler.
+  P2  La detención en Liverz (cap. 7) — puerta de la ciudad / plaza con guardias.
+  P2  El interrogatorio con Vaelen (cap. 8) — sala de interrogatorio.
+  P2  La primera libreta (cap. 9) — taller del instructor.
+  P2  Primera lente — la Aguja reacciona y señala hacia Cilic (cap. 12).
+  P2  Despedida hacia Cilic — salida de Liverz (cierre del acto).
+  [PENDIENTE] Confirmar cuáles de estas escenas serán 2D y cuáles cinemáticas 3D.
+
+--------------------------------------------------------------------------------
+ 6. OBJETOS E ICONOS (128x128)
+--------------------------------------------------------------------------------
+6.1 Objetos clave / narrativos
+  P1  Carta de Guilhem [GDD].
+  P1  L'Aiguille de Sang (Aguja de Sangre) [GDD] — 2 estados: incompleta / con 1 lente.
+        También modelo 3D o ilustración grande para escenas [PROPUESTA].
+  P2  Lente de Resonancia nº 1 [GDD].
+  P2  Orden de investigación de la Guardia [GDD, cierre del acto].
+  P2  Documentos quemados / páginas reconstruidas [GDD, "Papeles quemados"].
+  P2  Cargamento de materiales mágicos [GDD, "El cargamento perdido"].
+
+6.2 Magia y fabricación
+  P1  Libreta mágica (icono + interfaz, ver 7).
+  P1  Tinta base (carbón y agua) [GDD].
+  P1  Carbón · Agua purificada · Reactivo vital alquímico [GDD V.7].
+  P1  Papel de conjuro · Piedra de Farita [GDD VII.1].
+  P1  Muesca en blanco · Muesca grabada [GDD] — la grabada necesita una base y superposiciones
+        (margen + cresta + color de tinta) que el código combine para mostrar el hechizo grabado.
+  P2  Materiales de las criaturas del Acto 1 (recompensa de "La bestia del camino viejo") [GDD].
+        [PENDIENTE] Qué material concreto entrega (el GDD dice "materiales para tinta").
+  P3  Tintas elementales (fuego, hielo, etc.) — en principio pertenecen al Acto 2; solo si se adelantan.
+  P1  Monedas.
+
+6.3 Glifos (para la libreta, las muescas y el HUD)
+  P1  Márgenes: circular, cuadrado, pentágono [GDD V.2].
+  P1  Crestas: punto, estrella, arco, espiral [GDD V.3].
+  P2  Iconos de elemento (base/neutro en el Acto 1; resto en el Acto 2).
+
+6.4 Iconos de estado
+  P2  Quemadura · Parálisis · Ralentización · Protegido/Guardia.
+
+--------------------------------------------------------------------------------
+ 7. INTERFAZ (UI 2D)
+--------------------------------------------------------------------------------
+  P1  Caja de diálogo, placa de nombre, botones de respuesta, indicador "continuar".
+  P1  HUD: barra de vida, barra de maná, 5 espacios de la bolsa de muescas (normal/seleccionado/en recarga),
+        retícula central de combate, aviso de interacción "[F]".
+  P1  Inventario: marco general, espacio de objeto (normal/seleccionado/arrastrando/destino válido),
+        sección de equipamiento (túnica, sombrero, botas — siluetas de espacio vacío),
+        sección "Bolsa de muescas", zona "Magia de borrado de objetos" (icono + estado de arrastre),
+        ventana de confirmación.
+  P1  Libreta mágica: página de papel (área de dibujo), marco de libro, pestañas, lista de hechizos,
+        selector de tintas, botones (crear, limpiar, deshacer, renombrar, eliminar).
+  P2  Herrería de muescas y mesa de destilación: paneles de receta, requisitos (cumplido/faltante).
+  P2  Tienda: lista de compra/venta, monedas.
+  P2  Registro de misiones y seguimiento en pantalla.
+  P2  Minimapa: marco, iconos (jugador, NPC, misión, estación, recurso, enemigo, jefe).
+  P2  Mapa continental: ilustración del continente con las 5 localizaciones; en el Acto 1 solo Lodes y Liverz
+        desbloqueadas (resto con estado bloqueado/niebla).
+  P3  Cursor del mouse, notificaciones emergentes, pantalla de carga, menú de pausa/opciones.
+  P1  Tipografía con licencia de uso comercial (texto de diálogo legible + titular decorativo) [PENDIENTE elegir].
+
+--------------------------------------------------------------------------------
+ 8. EFECTOS VISUALES 3D (VFX)
+--------------------------------------------------------------------------------
+  P1  Proyectil de cresta "Punto" — disparo directo.
+  P1  Proyectil de cresta "Estrella" — disparo grande + explosión de área.
+  P1  Zona de cresta "Arco" — área persistente en el suelo.
+  P1  Tornado de cresta "Espiral".
+        Cada uno en versión tinta base (Acto 1). Las versiones por elemento llegan con las tintas del Acto 2.
+        Las variantes de potencia (circular/cuadrado/pentágono) pueden resolverse por escala y brillo.
+  P1  Impacto genérico · destello de golpe.
+  P1  Dash (estela) · Mini teletransporte (desaparición/aparición).
+  P1  Aviso de ataque enemigo: anillo de área en el suelo, destello de anticipación.
+  P1  Aura de la criatura de maná descontrolada.
+  P2  Recogida de botín, brillo de puntos de recolección.
+  P2  Fuego y humo (puesto atacado), chispas mágicas de la Guardia.
+  P2  Reacción de la Aguja de Sangre al obtener la lente.
+
+--------------------------------------------------------------------------------
+ 9. FUERA DE ALCANCE DE ESTE DOCUMENTO
+--------------------------------------------------------------------------------
+- Música, efectos de sonido y dialogue blips definitivos (el prototipo usa síntesis temporal; GDD XI.2
+  exige sonidos originales o con licencia).
+- Textos y diálogos argumentales definitivos (los define el responsable del proyecto).
+- Contenido de los Actos 2-4.
+
+--------------------------------------------------------------------------------
+ 10. RESUMEN DE DECISIONES PENDIENTES PARA EL ARTE DEL ACTO 1
+--------------------------------------------------------------------------------
+ 1. Nombre y diseño del personaje que enseña destilación (cap. 9).
+ 2. Nombre, diseño y combate del primer comandante/teniente de Mutwill (cap. 11).
+ 3. Tipo de enemigos menores del camino a Liverz y tercer encuentro de élite del acto.
+ 4. ¿Existe la Herrería de Muescas desde el Acto 1?
+ 5. 4 u 8 direcciones para los sprites del jugador (depende de la cámara final).
+ 6. Qué escenas de contexto son 2D y cuáles 3D.
+ 7. Emblemas de la Guardia Mágica y de Mutwill.
+ 8. Si Guilhem se muestra (rostro) en el Acto 1.
+================================================================================

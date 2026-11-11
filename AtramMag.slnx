@@ -1,2 +1,4 @@
 ﻿<Solution>
+  <Project Path="AtramMag.Runtime.csproj" />
+  <Project Path="AtramMag.Editor.csproj" />
 </Solution>
