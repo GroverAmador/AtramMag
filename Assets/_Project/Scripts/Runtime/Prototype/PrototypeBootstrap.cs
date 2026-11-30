@@ -190,9 +190,4 @@ namespace AtramMag
             go.AddComponent<FaceCamera>();
         }
     }
-
-    public class FaceCamera : MonoBehaviour
-    {
-        void LateUpdate() { var c = UnityEngine.Camera.main; if (c != null) transform.rotation = c.transform.rotation; }
-    }
 }

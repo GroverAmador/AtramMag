@@ -40,7 +40,17 @@ namespace AtramMag
 
         public SpellData GetSpell(int slot) => slots[slot].IsEmpty ? null : slots[slot].spell;
 
-        public SpellStats GetStats(SpellData s) => SpellFormula.Compute(s, GameServices.Db, GameServices.Equipment.Sum(EnchantmentType.SpellPowerBonus));
+        public SpellStats GetStats(SpellData s)
+        {
+            var st = s != null && !string.IsNullOrEmpty(s.specialId)
+                ? SpecialSpellCaster.Stats(GameServices.Db.Get<SpecialSpellDefinition>(s.specialId))
+                : SpellFormula.Compute(s, GameServices.Db, GameServices.Equipment.Sum(EnchantmentType.SpellPowerBonus));
+            // Reglas del lugar: magia irregular (A4-11) y pluma antigua (A4-13).
+            st.manaCost *= ZoneRules.ManaCostMultiplier;
+            st.damage *= ZoneRules.DamageMultiplier;
+            st.cooldown *= ZoneRules.CooldownMultiplier;
+            return st;
+        }
 
         public float CooldownRemaining(int slot, out float total)
         {
@@ -65,6 +75,7 @@ namespace AtramMag
         {
             slots[i] = stack != null && stack.IsEngraved ? new SpellSlot { notchItemId = stack.itemId, spell = stack.spell.Clone() } : new SpellSlot();
             Changed?.Invoke();
+            if (!slots[i].IsEmpty) GameEvents.RaiseNotchEquipped();
         }
 
         public void SwapSlots(int a, int b)
@@ -79,6 +90,17 @@ namespace AtramMag
             if (spell == null) { GameEvents.Notify($"Espacio {Selected + 1} vacío: coloca una muesca grabada en la bolsa de muescas (E)."); return false; }
             if (CooldownRemaining(Selected, out _) > 0f) return false;
             var stats = GetStats(spell);
+            if (!string.IsNullOrEmpty(spell.specialId))
+            {
+                var sdef = GameServices.Db.Get<SpecialSpellDefinition>(spell.specialId);
+                if (sdef == null) return false;
+                if (!GameServices.Mana.TryConsume(stats.manaCost)) { GameEvents.Notify("Maná insuficiente"); GameServices.Audio?.PlaySfx(SfxId.Error); return false; }
+                _readyAt[spell.id] = Time.time + stats.cooldown; _cooldownLength[spell.id] = stats.cooldown;
+                GameServices.Player.Animator?.PlayCast();
+                SpecialSpellCaster.Cast(sdef);
+                GameEvents.RaiseSpellCast(spell.id);
+                return true;
+            }
             if (!GameServices.Mana.TryConsume(stats.manaCost)) { GameEvents.Notify("Maná insuficiente"); GameServices.Audio?.PlaySfx(SfxId.Error); return false; }
 
             _readyAt[spell.id] = Time.time + stats.cooldown;
@@ -92,6 +114,8 @@ namespace AtramMag
             dir.Normalize();
             origin += dir * 0.6f;
             player.FaceDirection(dir);
+            player.Animator?.PlayCast();
+            GameEvents.RaiseSpellCast(spell.id);
 
             switch (spell.crest)
             {

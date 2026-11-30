@@ -1,0 +1,450 @@
+{
+  "scenes": [
+    {
+      "id": "a2_c01_ruta_arena", "chapter": "1", "title": "La ruta de arena", "format": "2D_transicion",
+      "location": "Salida sudoeste de Liverz", "trigger": "salir_por_la_ruta_a_cilic",
+      "unityScene": "A2_T01_RutaArena", "background": "bg_a2_t01_ruta_arena",
+      "actors": ["fler", "lefia"], "setup": [{ "actor": "fler", "position": "centro_izquierda", "facing": "derecha" }, { "actor": "lefia", "position": "izquierda", "facing": "derecha" }],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.2 },
+        { "type": "Title", "text": "Acto 2\n<size=20>Las arenas de Cilic y el dominio del cielo</size>", "duration": 3.0 },
+        { "type": "Dialogue", "dialogueId": "a2_c01_d01" },
+        { "type": "StartQuest", "quest": "q_a2_c01_ruta" },
+        { "type": "FadeOut", "duration": 1.0 },
+        { "type": "LoadScene", "scene": "a2_c01_canon_llegada" }
+      ],
+      "notes": "El camino se vuelve arena. Viento seco, ruinas de postas en el horizonte."
+    },
+    {
+      "id": "a2_c01_canon_llegada", "chapter": "1", "title": "El cañón de las tormentas", "format": "3D_conversacion",
+      "location": "Cañón de arena", "trigger": "llegar_al_canon",
+      "unityScene": "A2_Canon_Arena", "spawn": "entrada", "actors": ["fler", "lefia"],
+      "steps": [{ "type": "FadeIn", "duration": 1.0 }, { "type": "Dialogue", "dialogueId": "a2_c01_d02" }, { "type": "Autosave" }],
+      "notes": "Tormenta de arena intermitente. Puestos de caravana abandonados."
+    },
+    {
+      "id": "a2_c02_llegada_cilic", "chapter": "2", "title": "La ciudad bajo la arena", "format": "2D_transicion",
+      "location": "Puerta sur de Cilic", "trigger": "cruzar_el_canon",
+      "unityScene": "A2_T02_LlegadaCilic", "background": "bg_a2_t02_cilic",
+      "actors": ["fler", "lefia", "barthelemy"],
+      "setup": [{ "actor": "fler", "position": "centro_izquierda", "facing": "derecha" }, { "actor": "lefia", "position": "izquierda", "facing": "derecha" }, { "actor": "barthelemy", "position": "fuera" }],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.0 },
+        { "type": "Dialogue", "dialogueId": "a2_c02_d01" },
+        { "type": "MoveActor", "actor": "barthelemy", "to": "derecha", "duration": 0.7 },
+        { "type": "Dialogue", "dialogueId": "a2_c02_d02" },
+        { "type": "StartQuest", "quest": "q_a2_c03_pigmento" },
+        { "type": "FadeOut", "duration": 0.8 },
+        { "type": "LoadScene", "scene": "A2_Cilic", "spawn": "puerta_sur" }
+      ],
+      "notes": "Cilic está medio enterrada: cúpulas, toldos y escaleras hacia abajo. Barthélemy irrumpe con la cara manchada de pigmento."
+    },
+    {
+      "id": "a2_c04_herreria", "chapter": "4", "title": "La herrería de muescas", "format": "3D_conversacion",
+      "location": "Herrería de Hedda (Cilic)", "trigger": "entregar_pigmentos",
+      "unityScene": "A2_Cilic", "spawn": "herreria", "actors": ["fler", "npc_hedda"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a2_c04_d01" }, { "type": "GiveItem", "item": "piedra_farita", "count": 2 }, { "type": "GiveItem", "item": "papel_conjuro", "count": 1 }, { "type": "GiveItem", "item": "glandula_ceniza", "count": 1 }, { "type": "StartQuest", "quest": "q_a2_c04_herreria" }],
+      "notes": "Primera herrería de muescas de ciudad: servicios propios (muescas reforzadas)."
+    },
+    {
+      "id": "a2_c05_primera_equipacion", "chapter": "5", "title": "La primera equipación", "format": "3D_conversacion",
+      "location": "Taller de Barthélemy", "trigger": "forjar_muesca_reforzada",
+      "unityScene": "A2_Cilic", "spawn": "taller", "actors": ["fler", "barthelemy", "npc_hedda"],
+      "steps": [
+        { "type": "Dialogue", "dialogueId": "a2_c05_d01" },
+        { "type": "GiveItem", "item": "tunica_arena" }, { "type": "GiveItem", "item": "sombrero_tintero" }, { "type": "GiveItem", "item": "botas_corriente" },
+        { "type": "GiveItem", "item": "tinta_ceniza", "count": 2 },
+        { "type": "StartQuest", "quest": "q_a2_c05_equipo" }
+      ],
+      "notes": "Túnica, sombrero y botas. Las botas tienen vuelo, pero Fler aún no sabe usarlo."
+    },
+    {
+      "id": "a2_c06_ruinas_aviso", "chapter": "6", "title": "Fórmulas enterradas", "format": "3D_conversacion",
+      "location": "Taller de Barthélemy", "trigger": "equipo_completo",
+      "unityScene": "A2_Cilic", "spawn": "taller", "actors": ["fler", "barthelemy", "lefia"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a2_c06_d01" }, { "type": "StartQuest", "quest": "q_a2_c06_ruinas" }, { "type": "Autosave" }],
+      "notes": "Barthélemy señala las ruinas de destilación al este."
+    },
+    {
+      "id": "a2_c06_nucleo", "chapter": "6", "title": "El núcleo de las ruinas", "format": "3D_cinematica",
+      "location": "Ruinas de destilación", "trigger": "llegar_al_nucleo",
+      "unityScene": "A2_Ruinas_Destilacion", "spawn": "nucleo", "actors": ["fler", "lefia"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a2_c06_d02" }, { "type": "SetFlag", "flag": "a2_ruinas_completadas" }],
+      "notes": "Un alambique colosal, vacío. Marcas recientes de herramientas: alguien se llevó algo."
+    },
+    {
+      "id": "a2_c07_caravana_aviso", "chapter": "7", "title": "La caravana desaparecida", "format": "3D_conversacion",
+      "location": "Mercado de Cilic", "trigger": "volver_de_las_ruinas",
+      "unityScene": "A2_Cilic", "spawn": "mercado", "actors": ["fler", "npc_caravanera"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a2_c07_d01" }, { "type": "SetFlag", "flag": "q_a2_caravana_activa" }, { "type": "StartQuest", "quest": "q_a2_c07_caravana" }],
+      "notes": "Una caravana de reactivos no llegó a Cilic."
+    },
+    {
+      "id": "a2_c08_pozo_aviso", "chapter": "8", "title": "El pozo seco", "format": "3D_conversacion",
+      "location": "Plaza de Cilic", "trigger": "resolver_la_caravana",
+      "unityScene": "A2_Cilic", "spawn": "plaza", "actors": ["fler", "lefia", "barthelemy"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a2_c08_d01" }, { "type": "StartQuest", "quest": "q_a2_c08_pozo" }, { "type": "Autosave" }],
+      "notes": "Cilic se queda sin agua purificada: algo bloquea el pozo del oeste."
+    },
+    {
+      "id": "a2_c09_viento_porres", "chapter": "9", "title": "El viento de Porres", "format": "2D_transicion",
+      "location": "Azoteas de Cilic al atardecer", "trigger": "liberar_el_pozo",
+      "unityScene": "A2_T03_VientoPorres", "background": "bg_a2_t03_azoteas",
+      "actors": ["fler", "lefia"], "setup": [{ "actor": "fler", "position": "izquierda", "facing": "derecha" }, { "actor": "lefia", "position": "derecha", "facing": "izquierda" }],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.0 },
+        { "type": "Dialogue", "dialogueId": "a2_c09_d01" },
+        { "type": "GiveItem", "item": "carta_serafina" },
+        { "type": "Dialogue", "dialogueId": "a2_c09_d02" },
+        { "type": "SetFlag", "flag": "a2_vuelo_aprendido" },
+        { "type": "StartQuest", "quest": "q_a2_c09_vuelo" },
+        { "type": "FadeOut", "duration": 0.8 },
+        { "type": "LoadScene", "scene": "A2_Cilic", "spawn": "campo_vuelo" }
+      ],
+      "notes": "Lefia enseña lo básico del vuelo. Llega una carta de Serafina, aviadora de Porres, que conoció a Guilhem."
+    },
+    {
+      "id": "a2_c10_aviso", "chapter": "10", "title": "Un eco bajo la arena", "format": "3D_conversacion",
+      "location": "Campo de vuelo de Cilic", "trigger": "completar_entrenamiento_de_vuelo",
+      "unityScene": "A2_Cilic", "spawn": "campo_vuelo", "actors": ["fler", "lefia"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a2_c10_d01" }, { "type": "StartQuest", "quest": "q_a2_c10_observatorio" }, { "type": "Autosave" }],
+      "notes": "La Aguja vibra hacia el noroeste."
+    },
+    {
+      "id": "a2_c10_registros", "chapter": "10", "title": "El observatorio enterrado", "format": "3D_cinematica",
+      "location": "Archivo del observatorio", "trigger": "alcanzar_la_plataforma_del_archivo",
+      "unityScene": "A2_Observatorio_Enterrado", "spawn": "archivo", "actors": ["fler", "lefia"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a2_c10_d02" }, { "type": "GiveItem", "item": "cuadernos_guilhem" }, { "type": "SetFlag", "flag": "a2_registros_guilhem" }],
+      "notes": "Registros firmados con una espiral: Guilhem estudió aquí la Aguja y las lentes."
+    },
+    {
+      "id": "a2_c11_aviso", "chapter": "11", "title": "Una invitación de ceniza", "format": "3D_conversacion",
+      "location": "Taller de Barthélemy", "trigger": "volver_del_observatorio",
+      "unityScene": "A2_Cilic", "spawn": "taller", "actors": ["fler", "barthelemy", "lefia"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a2_c11_d01" }, { "type": "SetFlag", "flag": "a2_conoce_jerga" }, { "type": "StartQuest", "quest": "q_a2_c11_banquete" }],
+      "notes": "Barthélemy consigue una invitación al banquete de los comerciantes de tintes."
+    },
+    {
+      "id": "a2_c11_fin", "chapter": "11", "title": "Tras el banquete", "format": "3D_conversacion",
+      "location": "Salón del banquete", "trigger": "resolver_el_banquete",
+      "unityScene": "A2_Cilic", "spawn": "banquete", "actors": ["fler", "lefia"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a2_c11_d03" }, { "type": "SetFlag", "flag": "a2_fundicion_revelada" }, { "type": "StartQuest", "quest": "q_a2_c12_kaelen" }, { "type": "Autosave" }],
+      "notes": "La fundición de los páramos: allí está Kaelen."
+    },
+    {
+      "id": "a2_c12_kaelen", "chapter": "12", "title": "Kaelen, el Devorador", "format": "3D_cinematica",
+      "location": "Fundición de los Páramos volcánicos", "trigger": "entrar_en_la_fundicion",
+      "unityScene": "A2_Paramos_Volcanicos", "spawn": "fundicion", "actors": ["fler", "lefia", "kaelen"],
+      "steps": [
+        { "type": "ShowActor", "actor": "kaelen" },
+        { "type": "Dialogue", "dialogueId": "a2_c12_d01" },
+        { "type": "HideActor", "actor": "kaelen" },
+        { "type": "SetFlag", "flag": "a2_kaelen_iniciado" }
+      ],
+      "notes": "Kaelen devora el calor de un horno antiguo. Al herirlo, el suelo de la fundición empieza a arder."
+    },
+    {
+      "id": "a2_c12_segunda_lente", "chapter": "12", "title": "La segunda lente", "format": "2D_transicion",
+      "location": "Fundición en ruinas", "trigger": "derrotar_a_kaelen",
+      "unityScene": "A2_T04_SegundaLente", "background": "bg_a2_t04_fundicion",
+      "actors": ["fler", "lefia", "kaelen"],
+      "setup": [{ "actor": "fler", "position": "izquierda", "facing": "derecha" }, { "actor": "lefia", "position": "centro_izquierda", "facing": "derecha" }, { "actor": "kaelen", "position": "derecha", "facing": "izquierda" }],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.0 },
+        { "type": "Dialogue", "dialogueId": "a2_c12_d02" },
+        { "type": "HideActor", "actor": "kaelen" },
+        { "type": "GiveItem", "item": "lente_resonancia_2" },
+        { "type": "Dialogue", "dialogueId": "a2_c12_d03" },
+        { "type": "SetFlag", "flag": "a2_segunda_lente_obtenida" },
+        { "type": "FadeOut", "duration": 1.2 },
+        { "type": "LoadScene", "scene": "a2_cierre_rumbo_porres" }
+      ],
+      "notes": "Kaelen se hunde en el magma del horno. La Aguja, con dos lentes, apunta hacia arriba."
+    },
+    {
+      "id": "a2_cierre_rumbo_porres", "chapter": "12", "title": "Rumbo a las alturas", "format": "2D_transicion",
+      "location": "Mirador norte de Cilic", "trigger": "completar_a2_c12",
+      "unityScene": "A2_T05_RumboPorres", "background": "bg_a2_t05_mirador",
+      "actors": ["fler", "lefia", "barthelemy"],
+      "setup": [{ "actor": "barthelemy", "position": "derecha", "facing": "izquierda" }, { "actor": "fler", "position": "centro_izquierda", "facing": "derecha" }, { "actor": "lefia", "position": "izquierda", "facing": "derecha" }],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.0 },
+        { "type": "Dialogue", "dialogueId": "a2_cierre_d01" },
+        { "type": "SetFlag", "flag": "acto2_completado" },
+        { "type": "SetFlag", "flag": "acto3_desbloqueado" },
+        { "type": "Autosave" },
+        { "type": "FadeOut", "duration": 2.0 },
+        { "type": "Title", "text": "Fin del Acto 2\n<size=20>La Aguja señala las rutas elevadas de Porres</size>", "duration": 4.0 },
+        { "type": "LoadScene", "scene": "A2_Cilic", "spawn": "puerta_norte" }
+      ],
+      "notes": "Barthélemy despide a Fler. Vuelo básico dominado; las corrientes altas siguen fuera de su alcance."
+    }
+  ],
+  "dialogues": [
+    { "id": "a2_c01_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c01_ruta", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "decidida", "text": "La Aguja insiste: sudoeste. Más allá de este cañón está Cilic." },
+        { "speakerId": "lefia", "expression": "neutral", "text": "El cañón tiene tormentas de arena que van y vienen. Cuando arrecien, busca refugio en los puestos." },
+        { "speakerId": "fler", "expression": "curiosa", "text": "¿Has estado allí antes?" },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Hace años. En Cilic vive un alquimista que destila pigmentos que nadie más sabe hacer. Te gustará." }
+      ] },
+    { "id": "a2_c01_d02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c01_ruta", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "preocupada", "text": "Estos puestos estaban llenos hace poco. Hay cuencos con comida seca y nadie alrededor." },
+        { "speakerId": "lefia", "expression": "seria", "text": "Los escorpiones de arena salen con la tormenta. Sigue el cañón hacia el norte y no te alejes del camino." }
+      ] },
+    { "id": "a2_c02_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "sorprendida", "text": "La ciudad está... medio enterrada. Las calles bajan por escaleras." },
+        { "speakerId": "lefia", "expression": "pensativa", "text": "Cilic se construyó hacia abajo para huir del calor. Lo que ves arriba son solo las cúpulas." }
+      ] },
+    { "id": "a2_c02_d02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c03_pigmento", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "barthelemy", "expression": "entusiasmado", "text": "¡Apartad! ¡El azul de cobalto ha cobrado vida propia y me persigue! ...Ah, no. Era mi manga." },
+        { "speakerId": "barthelemy", "expression": "neutral", "text": "Barthélemy, «el Tintero». ¿Y esa brújula? Esa caligrafía... Solo un hombre escribía las runas así." },
+        { "speakerId": "fler", "expression": "decidida", "text": "Guilhem. Mi padre. ¿Lo conoció?" },
+        { "speakerId": "barthelemy", "expression": "molesto", "text": "Me debe tres frascos de índigo y una explicación. Te ayudaré, pero mis fórmulas no se regalan." },
+        { "speakerId": "barthelemy", "expression": "entusiasmado", "text": "Tráeme dos glándulas de ceniza y tres aguijones de escorpión. Las salamandras viven en los páramos, al noreste." }
+      ] },
+    { "id": "q_a2_pig_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c03_pigmento", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "barthelemy", "expression": "molesto", "text": "Dos glándulas de ceniza, tres aguijones. Los escorpiones en el cañón; las salamandras en los páramos." }] },
+    { "id": "q_a2_pig_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c03_pigmento", "flagsOnFinish": ["a2_pigmento_entregado", "a2_destilacion_avanzada"],
+      "lines": [
+        { "speakerId": "barthelemy", "expression": "entusiasmado", "text": "¡Glorioso! Mira: la misma glándula, si es de una criatura más vieja, rinde el doble. Refinada, la llamamos." },
+        { "speakerId": "barthelemy", "expression": "neutral", "text": "Y la pura... la pura rinde por tres. Te enseño las recetas avanzadas; úsalas en mi mesa o en cualquiera." },
+        { "speakerId": "barthelemy", "expression": "neutral", "text": "Ahora ve a ver a Hedda, la herrera. Tus muescas de aprendiz no aguantarán un hechizo de verdad." }
+      ] },
+    { "id": "barthelemy_charla", "requiredFlags": ["a2_pigmento_entregado"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "barthelemy", "expression": "neutral", "text": "Material refinado de las élites, puro de los jefes. Y nunca, nunca destiles índigo con hambre." }] },
+    { "id": "a2_c04_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c04_herreria", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "npc_hedda", "expression": "", "text": "Hedda. Herrera de muescas. Barthélemy dice que traes muescas de taller de la Guardia. Enséñamelas." },
+        { "speakerId": "npc_hedda", "expression": "", "text": "Como pensaba: aguantan un margen cuadrado como mucho. Para un pentágono necesitas una muesca reforzada." },
+        { "speakerId": "npc_hedda", "expression": "", "text": "Cada herrería tiene sus servicios. La mía forja reforzadas. Toma Farita, papel y una glándula de mi reserva: forja una tú misma." }
+      ] },
+    { "id": "hedda_charla", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_hedda", "expression": "", "text": "Muesca en blanco para lo sencillo, reforzada para los pentágonos. Grabar es lo mismo en todas partes." }] },
+    { "id": "a2_c05_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c05_equipo", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "barthelemy", "expression": "entusiasmado", "text": "¡Una muesca reforzada al primer intento! Te has ganado esto: túnica de arena, sombrero del Tintero y botas de corriente." },
+        { "speakerId": "npc_hedda", "expression": "", "text": "La túnica protege del calor y de la magia. El sombrero afina tus trazos. Las botas... llevan un encantamiento de vuelo." },
+        { "speakerId": "fler", "expression": "sorprendida", "text": "¿Vuelo? ¿Puedo volar con ellas?" },
+        { "speakerId": "npc_hedda", "expression": "", "text": "Si sabes. Consumen maná mientras estás en el aire. Sin práctica, te quedas en el suelo." },
+        { "speakerId": "barthelemy", "expression": "neutral", "text": "Y dos viales de tinta de ceniza, por si las ruinas del este se ponen frías. Equípate con [E]." }
+      ] },
+    { "id": "a2_c06_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c06_ruinas", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "barthelemy", "expression": "neutral", "text": "Al este hay unas ruinas de destilación de antes de la Guardia. Tu padre pasó semanas allí." },
+        { "speakerId": "barthelemy", "expression": "molesto", "text": "Las puertas se abren con fuego: braseros antiguos. Traza un hechizo con tinta de ceniza y enciéndelos." },
+        { "speakerId": "lefia", "expression": "pensativa", "text": "Mecanismos elementales... Fíjate en el color de cada sello: te dirá qué elemento pide." }
+      ] },
+    { "id": "a2_c06_d02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c06_ruinas", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "sorprendida", "text": "Un alambique enorme... vacío. Y estas marcas en la piedra son recientes." },
+        { "speakerId": "lefia", "expression": "seria", "text": "Alguien ha desmontado el núcleo y se lo ha llevado. Esto era una fuente antigua de magia, Fler." },
+        { "speakerId": "fler", "expression": "preocupada", "text": "¿Quién querría robar una fuente de magia?" },
+        { "speakerId": "lefia", "expression": "neutral", "text": "Quien quiera escribir algo muy grande. Volvamos con Barthélemy." }
+      ] },
+    { "id": "a2_c07_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c07_caravana", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "npc_caravanera", "expression": "", "text": "¿Tú eres la de la Guardia? Mi caravana de reactivos no ha llegado. Tres carros, seis personas." },
+        { "speakerId": "npc_caravanera", "expression": "", "text": "Salieron del cañón hace cuatro días. Busca su rastro en el cañón: cualquier cosa me sirve." }
+      ] },
+    { "id": "a2_c07_fin", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c07_caravana", "flagsOnFinish": ["a2_caravana_resuelta"],
+      "lines": [
+        { "speakerId": "fler", "expression": "preocupada", "text": "Un recibo con un sello: una «M» atravesada. La caravana no fue asaltada. Vendieron la carga." },
+        { "speakerId": "lefia", "expression": "seria", "text": "Mutwill está comprando reactivos raros en grandes cantidades. Y pagan bien para que nadie pregunte." },
+        { "speakerId": "fler", "expression": "decidida", "text": "Fuentes antiguas, reactivos raros... Están preparando algo. Se lo diré a la caravanera: su gente está viva." }
+      ] },
+    { "id": "a2_c08_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c08_pozo", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "barthelemy", "expression": "molesto", "text": "¡Sin agua purificada no hay tinta! El pozo del oeste está bloqueado por un gusano del tamaño de una casa." },
+        { "speakerId": "lefia", "expression": "neutral", "text": "Un gusano de pozo. Se esconde bajo la arena y sale a morder. Cuando tiemble el suelo, apártate." }
+      ] },
+    { "id": "a2_c08_fin", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c08_pozo", "flagsOnFinish": ["a2_pozo_liberado"],
+      "lines": [
+        { "speakerId": "fler", "expression": "feliz", "text": "El agua vuelve a subir. Y es tan clara que casi brilla." },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Agua purificada de verdad. Esta noche, en las azoteas, te enseñaré algo que llevas días deseando." }
+      ] },
+    { "id": "a2_c09_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "lefia", "expression": "neutral", "text": "Las botas no vuelan solas. Piensa en el maná como en aire bajo los pies: lo empujas hacia abajo." },
+        { "speakerId": "lefia", "expression": "neutral", "text": "Mantén [Espacio] para subir y [Ctrl Izquierdo] para bajar. Mientras vuelas, gastas maná." },
+        { "speakerId": "lefia", "expression": "seria", "text": "Si te quedas sin maná, las botas te bajan despacio. No caerás, pero no confíes en ello en combate." },
+        { "speakerId": "fler", "expression": "curiosa", "text": "Lo explicas como si lo hubieras enseñado muchas veces." },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Lo aprendí con una maestra muy exigente. Por cierto, ha llegado una carta para ti, de Porres." }
+      ] },
+    { "id": "a2_c09_d02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "serafina", "expression": "neutral", "text": "«A la hija de Guilhem: el viento me ha traído tu nombre. Conocí a tu padre. Cuando tu aguja mire al cielo, ven.»" },
+        { "speakerId": "serafina", "expression": "neutral", "text": "«Y aprende a volar antes, o las corrientes de Porres te escupirán al desierto. Serafina, del Cielo.»" },
+        { "speakerId": "fler", "expression": "feliz", "text": "Alguien más conoció a mi padre. ¡Practicaré en el campo de vuelo ahora mismo!" }
+      ] },
+    { "id": "a2_c10_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c10_observatorio", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "sorprendida", "text": "¿Lo notas? La Aguja vibra hacia el noroeste, como si algo la llamara bajo la arena." },
+        { "speakerId": "lefia", "expression": "pensativa", "text": "Allí hay un observatorio enterrado. Su archivo está en lo alto de la cúpula: tendrás que volar." }
+      ] },
+    { "id": "a2_c10_d02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c10_observatorio", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "sorprendida", "text": "Estos cuadernos... están firmados con una espiral. Son de mi padre." },
+        { "speakerId": "fler", "expression": "curiosa", "text": "«Tres lentes, tres guardianes. Nunca juntas en las mismas manos.» ¿Guardianes? ¿Él repartió las lentes?" },
+        { "speakerId": "lefia", "expression": "seria", "text": "O alguien se las quitó y las repartió. Los registros no dicen quién." },
+        { "speakerId": "lefia", "expression": "pensativa", "text": "Guárdalos bien, Fler. Si Mutwill supiera que existen, vendría a por ellos." }
+      ] },
+    { "id": "a2_c11_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c11_banquete", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "barthelemy", "expression": "molesto", "text": "Los grandes comerciantes de tintes dan un banquete esta noche. Algunos financian a quien compra reactivos." },
+        { "speakerId": "barthelemy", "expression": "entusiasmado", "text": "Tengo una invitación. Si alguien pregunta, eres compradora de pigmentos: di «el azul se paga en oro», es su santo y seña." },
+        { "speakerId": "lefia", "expression": "neutral", "text": "Yo esperaré fuera. Dos forasteras llaman más la atención que una." }
+      ] },
+    { "id": "a2_c11_d02", "requiredFlags": [], "blockedByFlags": ["a2_banquete_resuelto"], "relatedQuestId": "q_a2_c11_banquete", "flagsOnFinish": ["a2_banquete_resuelto"],
+      "lines": [
+        { "speakerId": "npc_anfitrion_banquete", "expression": "", "text": "No recuerdo vuestra cara. ¿Quién os invita a mi mesa?" },
+        { "speakerId": "fler", "expression": "neutral", "text": "...",
+          "choices": [
+            { "text": "«El azul se paga en oro»", "nextLine": 2, "setFlag": "", "startQuestId": "", "requiredFlag": "a2_conoce_jerga" },
+            { "text": "Soy de la Guardia Mágica", "nextLine": 5, "setFlag": "", "startQuestId": "" },
+            { "text": "Vengo por la comida", "nextLine": 5, "setFlag": "", "startQuestId": "" }
+          ] },
+        { "speakerId": "npc_anfitrion_banquete", "expression": "", "text": "Ah, compradora. Llegas tarde: el comprador grande ya se lo ha llevado todo a la fundición de los páramos." },
+        { "speakerId": "npc_mecenas", "expression": "", "text": "Ese Kaelen paga lo que sea por calor antiguo. Dicen que lo devora, literalmente." },
+        { "speakerId": "fler", "expression": "neutral", "text": "Interesante. Gracias por la cena.", "setFlag": "a2_banquete_sigilo", "endsDialogue": true },
+        { "speakerId": "npc_anfitrion_banquete", "expression": "", "text": "¡Una espía! ¡Guardias! Que no salga de aquí... ¡Kaelen pagará bien por ella en la fundición!", "setFlag": "a2_banquete_descubierto", "endsDialogue": true }
+      ] },
+    { "id": "a2_c11_d03", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c11_banquete", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "lefia", "expression": "seria", "text": "La fundición de los páramos. Kaelen, «el Devorador». He oído ese apodo en rutas comerciales." },
+        { "speakerId": "fler", "expression": "decidida", "text": "Si es un comandante de Mutwill, tendrá la segunda lente. Vamos a los páramos, al noreste." }
+      ] },
+    { "id": "a2_c12_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_c12_kaelen", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "kaelen", "expression": "amenazante", "text": "El calor de mil años, y aún tengo hambre. ¿Vienes a servirme de postre, hija del calígrafo?" },
+        { "speakerId": "fler", "expression": "enfadada", "text": "Robaste el núcleo de las ruinas. ¿Para qué lo queréis?" },
+        { "speakerId": "kaelen", "expression": "amenazante", "text": "Para dárselo a quien nos guía. Tú no lo entenderías. Ella... digo, ellos, sí." },
+        { "speakerId": "lefia", "expression": "seria", "text": "Fler, cuando el suelo empiece a brillar, ¡vuela! Lo que pisa, lo devora." }
+      ] },
+    { "id": "a2_kaelen_fase2", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "kaelen", "expression": "amenazante", "text": "¡Que arda el suelo! ¡A ver cuánto aguantas en el aire!" }] },
+    { "id": "a2_kaelen_fase3", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "kaelen", "expression": "amenazante", "text": "¡Más! ¡Dadme más calor!" }] },
+    { "id": "a2_c12_d02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "kaelen", "expression": "derrotado", "text": "Demasiado... calor... No era para mí. Nunca fue para mí." },
+        { "speakerId": "kaelen", "expression": "derrotado", "text": "Llévate tu cristal. Ya da igual: dos lentes... solo acercan el final." }
+      ] },
+    { "id": "a2_c12_d03", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": ["a2_segunda_lente_obtenida"],
+      "lines": [
+        { "speakerId": "fler", "expression": "sorprendida", "text": "La segunda lente. Al colocarla, el hilo de luz... sube. Apunta al cielo, hacia el norte." },
+        { "speakerId": "lefia", "expression": "pensativa", "text": "Las rutas elevadas de Porres. Dos de tres, Fler." },
+        { "speakerId": "fler", "expression": "curiosa", "text": "Kaelen dijo «ella». ¿Quién guía a Mutwill?" },
+        { "speakerId": "lefia", "expression": "neutral", "text": "Un hombre devorado por su propia hambre dice muchas cosas. Pregúntaselo a Serafina: ella conoce los cielos." }
+      ] },
+    { "id": "a2_cierre_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "barthelemy", "expression": "neutral", "text": "Porres, ¿eh? Allí arriba el viento no perdona. Vuelas bien para ser una principiante, pero solo eso." },
+        { "speakerId": "barthelemy", "expression": "molesto", "text": "Y si ves a tu padre, recuérdale mis tres frascos de índigo." },
+        { "speakerId": "fler", "expression": "feliz", "text": "Se lo recordaré. Gracias por todo, Barthélemy." },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Las corrientes altas llegan con el deshielo. Prepárate bien; luego, al cielo." }
+      ] },
+
+    { "id": "q_a2_salamandra_d01", "requiredFlags": ["a2_pigmento_entregado"], "blockedByFlags": [], "relatedQuestId": "q_a2_glandula_salamandra", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_cazadora_cilic", "expression": "", "text": "En los páramos hay una salamandra vieja, más grande que un carro. Su glándula vale una fortuna refinada. ¿Te atreves?",
+        "choices": [{ "text": "Cazaré la salamandra", "nextLine": -1, "setFlag": "", "startQuestId": "q_a2_glandula_salamandra" }, { "text": "Ahora no", "nextLine": -1 }] }] },
+    { "id": "q_a2_salamandra_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_glandula_salamandra", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_cazadora_cilic", "expression": "", "text": "La salamandra vieja anida al este de los páramos. El hielo le hace daño de verdad." }] },
+    { "id": "q_a2_salamandra_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_glandula_salamandra", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_cazadora_cilic", "expression": "", "text": "¡Mira esa glándula! Toma tu parte: dos refinadas y monedas. Barthélemy llorará de alegría." }] },
+    { "id": "q_a2_salamandra_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_glandula_salamandra", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_cazadora_cilic", "expression": "", "text": "Los páramos están más tranquilos. Por ahora." }] },
+
+    { "id": "q_a2_lobos_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_lobos_escarcha", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_montanero", "expression": "", "text": "Los lobos de escarcha bajan cada noche. Caza cuatro y quédate su ámbar: con él se destila tinta de hielo.",
+        "choices": [{ "text": "Cazaré los lobos", "nextLine": -1, "setFlag": "", "startQuestId": "q_a2_lobos_escarcha" }, { "text": "Ahora no", "nextLine": -1 }] }] },
+    { "id": "q_a2_lobos_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_lobos_escarcha", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_montanero", "expression": "", "text": "Atacan en grupo y se protegen mucho. El fuego los hace retroceder." }] },
+    { "id": "q_a2_lobos_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_lobos_escarcha", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_montanero", "expression": "", "text": "Gracias. Toma este ámbar viejo, de los buenos: refinado." }] },
+    { "id": "q_a2_lobos_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_lobos_escarcha", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_montanero", "expression": "", "text": "Desde aquí arriba se ve Porres los días claros. Parece colgar del cielo." }] },
+
+    { "id": "q_a2_pozo_d01", "requiredFlags": ["a2_pozo_liberado"], "blockedByFlags": [], "relatedQuestId": "q_a2_pozo_contaminado", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_vigia_pozo", "expression": "", "text": "El gusano dejó el agua llena de masas de lodo vivo. Elimina cuatro y el pozo quedará limpio del todo.",
+        "choices": [{ "text": "Limpiaré el pozo", "nextLine": -1, "setFlag": "q_a2_pozo_activa", "startQuestId": "q_a2_pozo_contaminado" }, { "text": "Ahora no", "nextLine": -1 }] }] },
+    { "id": "q_a2_pozo_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_pozo_contaminado", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_vigia_pozo", "expression": "", "text": "Las masas de lodo se esconden junto al agua. Cuidado: se pegan." }] },
+    { "id": "q_a2_pozo_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_pozo_contaminado", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_vigia_pozo", "expression": "", "text": "Limpia como el primer día. Llévate estos viales de agua purificada." }] },
+    { "id": "q_a2_pozo_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_pozo_contaminado", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_vigia_pozo", "expression": "", "text": "Cilic bebe gracias a ti. Pasa cuando quieras a llenar viales." }] },
+    { "id": "vigia_charla", "requiredFlags": [], "blockedByFlags": ["a2_pozo_liberado"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_vigia_pozo", "expression": "", "text": "No te acerques al pozo. Ese gusano ya se ha tragado dos burros y un carro." }] },
+
+    { "id": "q_a2_encargo_d01", "requiredFlags": ["a2_vuelo_aprendido"], "blockedByFlags": [], "relatedQuestId": "q_a2_encargo_imposible", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "barthelemy", "expression": "entusiasmado", "text": "¡Un encargo imposible! Ámbar helado de las montañas, una glándula refinada y cuarzo de arena." },
+        { "speakerId": "barthelemy", "expression": "neutral", "text": "El cuarzo solo lo tiene el centinela del observatorio, y no lo suelta por las buenas. ¿Aceptas?",
+          "choices": [{ "text": "Acepto el encargo", "nextLine": -1, "setFlag": "", "startQuestId": "q_a2_encargo_imposible" }, { "text": "Es imposible", "nextLine": -1 }] }
+      ] },
+    { "id": "q_a2_encargo_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_encargo_imposible", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "barthelemy", "expression": "molesto", "text": "Ámbar, glándula refinada, cuarzo. ¡No pienso decirlo una cuarta vez! ...Bueno, sí." }] },
+    { "id": "q_a2_encargo_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_encargo_imposible", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "barthelemy", "expression": "entusiasmado", "text": "¡Lo imposible, en mi mesa! Toma una muesca reforzada y un reactivo de mi reserva personal." }] },
+    { "id": "q_a2_encargo_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_encargo_imposible", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "barthelemy", "expression": "neutral", "text": "Con ese cuarzo haré un violeta que el mundo no merece." }] },
+
+    { "id": "q_a2_tintes_d01", "requiredFlags": ["a2_caravana_resuelta"], "blockedByFlags": [], "relatedQuestId": "q_a2_caravana_tintes", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_caravanera", "expression": "", "text": "Unos saqueadores del desierto se llevaron mis tintes del cañón. Si los recuperas, te pagaré.",
+        "choices": [{ "text": "Los recuperaré", "nextLine": -1, "setFlag": "q_a2_tintes_activa", "startQuestId": "q_a2_caravana_tintes" }, { "text": "Ahora no", "nextLine": -1 }] }] },
+    { "id": "q_a2_tintes_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_caravana_tintes", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_caravanera", "expression": "", "text": "Su campamento está en el oeste del cañón. Los tintes van en una caja con mi marca." }] },
+    { "id": "q_a2_tintes_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_caravana_tintes", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "npc_caravanera", "expression": "", "text": "¡Mis tintes! Aunque... Barthélemy pagaría más por ellos que yo. Tú decides a quién se los das.",
+          "choices": [
+            { "text": "Devolvérselos a ella", "nextLine": 1, "setFlag": "a2_tintes_comerciantes" },
+            { "text": "Llevárselos a Barthélemy", "nextLine": 2, "setFlag": "a2_tintes_barthelemy" }
+          ] },
+        { "speakerId": "npc_caravanera", "expression": "", "text": "Gracias. Los comerciantes de Cilic no olvidarán esto.", "endsDialogue": true },
+        { "speakerId": "npc_caravanera", "expression": "", "text": "Lo entiendo. Al menos sé dónde están. Toma igualmente tu paga.", "endsDialogue": true }
+      ] },
+    { "id": "q_a2_tintes_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_caravana_tintes", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_caravanera", "expression": "", "text": "La próxima caravana llevará escolta. Gracias otra vez." }] },
+    { "id": "caravanera_charla", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_caravanera", "expression": "", "text": "Reactivos, agua, pigmentos... todo cruza ese cañón. O cruzaba." }] },
+
+    { "id": "q_a2_horno_d01", "requiredFlags": ["a2_ruinas_completadas"], "blockedByFlags": [], "relatedQuestId": "q_a2_guardian_horno", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_hedda", "expression": "", "text": "En las ruinas hay una cámara sellada con hielo. Dentro duerme el guardián del horno. Su núcleo forja lo imposible.",
+        "choices": [{ "text": "Despertaré al guardián", "nextLine": -1, "setFlag": "", "startQuestId": "q_a2_guardian_horno" }, { "text": "Ahora no", "nextLine": -1 }] }] },
+    { "id": "q_a2_horno_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_guardian_horno", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_hedda", "expression": "", "text": "El sello de la cámara pide hielo. Destila tinta de escarcha con ámbar de las montañas." }] },
+    { "id": "q_a2_horno_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_guardian_horno", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_hedda", "expression": "", "text": "Has vencido al guardián. Te enseño una receta de muesca maestra; y quédate esas glándulas puras." }] },
+    { "id": "q_a2_horno_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a2_guardian_horno", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_hedda", "expression": "", "text": "Pocas herreras han visto un núcleo de guardián. Gracias." }] },
+
+    { "id": "lefia_a2_charla_1", "requiredFlags": [], "blockedByFlags": ["a2_pigmento_entregado"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Barthélemy grita mucho, pero sus fórmulas valen el dolor de oídos. Consíguele sus materiales." }] },
+    { "id": "lefia_a2_charla_2", "requiredFlags": ["a2_pigmento_entregado"], "blockedByFlags": ["a2_vuelo_aprendido"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "lefia", "expression": "neutral", "text": "Las braseros de las ruinas, la caravana, el pozo... Todo en Cilic apunta a lo mismo: alguien acumula magia." }] },
+    { "id": "lefia_a2_charla_3", "requiredFlags": ["a2_vuelo_aprendido"], "blockedByFlags": ["a2_segunda_lente_obtenida"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Vuelas mejor cada día. Vigila el maná: el cielo no perdona a quien se queda vacío." }] },
+    { "id": "lefia_a2_charla_4", "requiredFlags": ["a2_segunda_lente_obtenida"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "lefia", "expression": "pensativa", "text": "Dos lentes. Ya casi puedo... perdón. Ya casi puedes leer la Aguja entera." }] },
+
+    { "id": "amb_cilic_01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_cilic1", "expression": "", "text": "Bajo tierra se está fresco. Arriba solo suben los locos, los mercaderes y los aviadores." }] },
+    { "id": "amb_cilic_02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_cilic2", "expression": "", "text": "Los reactivos han triplicado su precio. Alguien los compra todos antes de que lleguen al mercado." }] },
+    { "id": "amb_cilic_03", "requiredFlags": ["a2_pozo_liberado"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_cilic1", "expression": "", "text": "¡El agua del pozo vuelve a correr! Dicen que fue una extranjera con una brújula rara." }] },
+    { "id": "amb_cilic_04", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_guardia_cilic", "expression": "", "text": "Aquí la Guardia Mágica tiene poca fuerza. Cilic se rige por sus gremios de tintes." }] },
+    { "id": "amb_cilic_05", "requiredFlags": ["a2_segunda_lente_obtenida"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_cilic2", "expression": "", "text": "La fundición de los páramos se ha apagado. Por primera vez en meses se ve el cielo azul." }] },
+    { "id": "amb_cilic_tendero", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_tendero_cilic", "expression": "", "text": "Tintas, papel y Farita del desierto. Precios de gremio." }] },
+    { "id": "amb_banquete_fuera", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_mecenas", "expression": "", "text": "La cena ha terminado. Si buscas a alguien, ya se han ido todos." }] }
+  ]
+}

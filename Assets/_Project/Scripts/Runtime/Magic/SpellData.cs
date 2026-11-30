@@ -11,6 +11,8 @@ namespace AtramMag
         public GlyphMargin margin;
         public GlyphCrest crest;
         public string inkId;
+        [UnityEngine.Tooltip("Hechizo especial (Acto 3): id de SpecialSpellDefinition. Vacío = hechizo normal de libreta")]
+        public string specialId;
 
         public SpellData Clone() => (SpellData)MemberwiseClone();
     }

@@ -25,9 +25,9 @@ namespace AtramMag.EditorTools
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 if (scenes.Exists(s => s.path == path)) continue;
-                // La transición 2D va primero si no hay otra escena de arranque del proyecto.
+                // Escena de arranque: el menú principal (F-01). Las demás se añaden al final.
                 var entry = new EditorBuildSettingsScene(path, true);
-                if (Path.GetFileNameWithoutExtension(path).StartsWith("Transition")) scenes.Insert(0, entry); else scenes.Add(entry);
+                if (Path.GetFileNameWithoutExtension(path) == "MainMenu") scenes.Insert(0, entry); else scenes.Add(entry);
                 changed = true;
             }
             if (changed) EditorBuildSettings.scenes = scenes.ToArray();

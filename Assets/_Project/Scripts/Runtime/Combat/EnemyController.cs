@@ -17,7 +17,12 @@ namespace AtramMag
         public EnemyDefinition def;
         public EnemyState State { get; private set; } = EnemyState.Idle;
         public bool Engaged => State != EnemyState.Idle && State != EnemyState.Dead;
-        public bool InPhase2 { get; private set; }
+        /// <summary>0 = fase base; 1..n = índice en las fases del jefe.</summary>
+        public int PhaseIndex { get; private set; }
+        public bool InPhase2 => PhaseIndex > 0;
+        public string PhaseName => _phase != null ? _phase.name : "";
+        BossPhase _phase;
+        List<BossPhase> _phases = new List<BossPhase>();
         public Health Health { get; private set; }
         public System.Action<EnemyController> OnDeath;
 
@@ -69,8 +74,13 @@ namespace AtramMag
             var visualRoot = new GameObject("Visual").transform;
             visualRoot.SetParent(transform, false);
             visualRoot.localPosition = Vector3.up * def.hoverHeight;
-            _sprite = PlaceholderVisuals.CharacterSprite(visualRoot, def.color, 1.7f * def.scale);
-            _status.SetRenderer(_sprite, def.color);
+            var tex = ArtLibrary.Enemy(string.IsNullOrEmpty(def.spriteId) ? def.id : def.spriteId);
+            _sprite = PlaceholderVisuals.CharacterSprite(visualRoot, tex != null ? Color.white : def.color, 1.7f * def.scale, tex);
+            _phases = new List<BossPhase>(def.phases);
+            if (_phases.Count == 0 && def.isMiniBoss)   // compatibilidad: mini jefe clásico de 2 fases
+                _phases.Add(new BossPhase { threshold = def.phase2Threshold, name = "Furia", speedMultiplier = def.phase2SpeedMultiplier, areaAttackChance = 0.6f, cooldownMultiplier = 0.7f });
+            _phases.Sort((a, b) => b.threshold.CompareTo(a.threshold));
+            _status.SetRenderer(_sprite, tex != null ? Color.white : def.color);
             _home = transform.position;
             _wanderTarget = _home;
             gameObject.AddComponent<MapMarker>().Configure(MapMarkerKind.Enemy, null, def.isMiniBoss ? new Color(1f, 0.2f, 0.6f) : new Color(1f, 0.3f, 0.3f));
@@ -84,19 +94,17 @@ namespace AtramMag
         void Update()
         {
             if (State == EnemyState.Dead || def == null) return;
+            // Pausa durante escenas del guion y diálogos (p. ej. la pluma antigua en mitad del combate final).
+            if ((GameServices.Runner != null && GameServices.Runner.IsRunning) || (GameServices.Dialogue != null && GameServices.Dialogue.IsActive)) return;
             float dt = Time.deltaTime;
             _stateTimer -= dt;
             var p = Player;
             float dist = p != null ? Vector3.Distance(Flat(transform.position), Flat(p.position)) : float.MaxValue;
             bool frozen = _status.IsFrozen;
-            float speed = def.moveSpeed * _status.SpeedMultiplier * (InPhase2 ? def.phase2SpeedMultiplier : 1f);
+            float speed = def.moveSpeed * _status.SpeedMultiplier * (_phase != null ? _phase.speedMultiplier : 1f);
             Vector3 move = Vector3.zero;
 
-            if (!InPhase2 && def.isMiniBoss && Health.current <= Health.max * def.phase2Threshold)
-            {
-                InPhase2 = true;
-                GameEvents.Notify($"{def.displayName} entra en furia (fase 2)");
-            }
+            if (PhaseIndex < _phases.Count && Health.current <= Health.max * _phases[PhaseIndex].threshold) EnterPhase(_phases[PhaseIndex]);
 
             if (frozen)
             {
@@ -132,8 +140,12 @@ namespace AtramMag
                     break;
             }
 
-            if (_cc.isGrounded && _vy < 0f) _vy = -2f;
-            _vy += GameServices.Balance.gravity * dt;
+            if (def.flying) _vy = 0f;
+            else
+            {
+                if (_cc.isGrounded && _vy < 0f) _vy = -2f;
+                _vy += GameServices.Balance.gravity * dt;
+            }
             Vector3 vel = move + _status.KnockbackVelocity; vel.y = _vy;
             _cc.Move(vel * dt);
             if (move.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(move.normalized);
@@ -143,7 +155,7 @@ namespace AtramMag
         void BeginTelegraph(float dist)
         {
             State = EnemyState.Telegraph;
-            _areaAttack = def.isMiniBoss && (InPhase2 ? Random.value < 0.6f : Random.value < 0.25f);
+            _areaAttack = (def.isMiniBoss || def.isBoss) && Random.value < (_phase != null ? _phase.areaAttackChance : def.areaAttackChance);
             _stateTimer = def.telegraphTime * (_areaAttack ? 1.3f : 1f);
             GameServices.Audio?.PlaySfx(SfxId.EnemyTelegraph, transform.position);
             if (_areaAttack)
@@ -168,7 +180,8 @@ namespace AtramMag
             PlaceholderVisuals.SetFlash(_sprite, 0f);
             if (_indicator != null) Destroy(_indicator);
             var p = GameServices.Player;
-            _nextAttackAt = Time.time + def.attackCooldown * (InPhase2 ? 0.7f : 1f);
+            _nextAttackAt = Time.time + def.attackCooldown * (_phase != null ? _phase.cooldownMultiplier : 1f);
+            if (_phase != null && _phase.volleyProjectiles > 0 && p != null) Volley(p, _phase.volleyProjectiles);
             State = EnemyState.Recover; _stateTimer = 0.4f;
             if (p == null) return;
             Vector3 toPlayer = p.transform.position - transform.position;
@@ -183,6 +196,45 @@ namespace AtramMag
             }
             else if (Flat(toPlayer).magnitude <= def.attackRange + 0.5f) HitPlayerSelf(p, 1f, toPlayer);
             GameServices.Audio?.PlaySfx(SfxId.EnemyAttack, transform.position);
+        }
+
+        void EnterPhase(BossPhase ph)
+        {
+            _phase = ph; PhaseIndex++;
+            Health.damageTakenMultiplier = ph.damageTakenMultiplier;
+            GameEvents.Notify($"{def.displayName}: {ph.name}");
+            Burst.Spawn(transform.position + Vector3.up, 2.5f * def.scale, ElementColors.Get(def.affinity));
+            if (!string.IsNullOrEmpty(ph.flagOnEnter)) GameServices.Flags.Set(ph.flagOnEnter);
+            if (!string.IsNullOrEmpty(ph.barkDialogueId))
+            {
+                var d = GameServices.Db.Dialogue(ph.barkDialogueId);
+                if (d != null && d.lines.Count > 0)
+                {
+                    var spk = GameServices.Db.Speaker(d.lines[0].speakerId);
+                    GameEvents.Notify($"<b>{(spk != null ? spk.displayName : d.lines[0].speakerId)}:</b> {d.lines[0].text}");
+                }
+            }
+            var summon = GameServices.Db.Enemy(ph.summonEnemyId);
+            for (int i = 0; summon != null && i < ph.summonCount; i++)
+            {
+                float a = i * Mathf.PI * 2f / Mathf.Max(1, ph.summonCount);
+                var e = Spawn(summon, transform.position + new Vector3(Mathf.Cos(a), 0.3f, Mathf.Sin(a)) * 4f, transform.parent);
+                e.State = EnemyState.Chase;
+            }
+            // Pausa breve y legible al cambiar de fase.
+            if (State == EnemyState.Telegraph) CancelTelegraph();
+            State = EnemyState.Recover; _stateTimer = 0.8f;
+        }
+
+        void Volley(PlayerController p, int count)
+        {
+            Vector3 from = transform.position + Vector3.up * (1.2f + def.hoverHeight);
+            Vector3 baseDir = p.CastOrigin - from;
+            for (int i = 0; i < count; i++)
+            {
+                float ang = (i - (count - 1) / 2f) * 14f;
+                EnemyProjectile.Spawn(from, from + Quaternion.Euler(0f, ang, 0f) * baseDir, def);
+            }
         }
 
         public static void HitPlayer(PlayerController p, float scale, Vector3 dir, EnemyDefinition d = null, EnemyController src = null)
@@ -245,29 +297,5 @@ namespace AtramMag
         }
 
         static Vector3 Flat(Vector3 v) { v.y = 0f; return v; }
-    }
-
-    /// <summary>Proyectil enemigo con advertencia visual (lento y legible).</summary>
-    public class EnemyProjectile : MonoBehaviour
-    {
-        EnemyDefinition _def; Vector3 _dir; float _t;
-        public static void Spawn(Vector3 from, Vector3 to, EnemyDefinition def)
-        {
-            var go = PlaceholderVisuals.FxSphere("EnemyProjectile", from, 0.3f, ElementColors.Get(def.affinity), 0.9f);
-            var p = go.AddComponent<EnemyProjectile>(); p._def = def; p._dir = (to - from).normalized;
-        }
-        void Update()
-        {
-            float step = 12f * Time.deltaTime;
-            _t += Time.deltaTime;
-            if (Physics.SphereCast(transform.position, 0.3f, _dir, out var hit, step, ~0, QueryTriggerInteraction.Ignore))
-            {
-                var p = hit.collider.GetComponentInParent<PlayerController>();
-                if (p != null) EnemyController.HitPlayer(p, 1f, _dir, _def);
-                if (hit.collider.GetComponentInParent<EnemyController>() == null) { Destroy(gameObject); return; }
-            }
-            transform.position += _dir * step;
-            if (_t > 4f) Destroy(gameObject);
-        }
     }
 }

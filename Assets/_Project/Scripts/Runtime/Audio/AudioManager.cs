@@ -40,6 +40,31 @@ namespace AtramMag
             // El AudioListener lo aporta la cámara de cada escena (GameCore.EnsureSceneCamera / bootstraps).
         }
 
+        string _zone;
+        readonly Dictionary<string, AudioClip> _zoneClips = new Dictionary<string, AudioClip>();
+
+        /// <summary>
+        /// Música por zona (A1-45): busca Resources/Audio/Music/mus_&lt;zona&gt;_exploracion y _combate; si no existen,
+        /// genera un bucle sintético transpuesto según la zona (placeholder). El cruce exploración↔combate es automático.
+        /// </summary>
+        public void SetZoneMusic(string zone)
+        {
+            if (string.IsNullOrEmpty(zone) || zone == _zone) return;
+            _zone = zone;
+            int transpose = (Mathf.Abs(zone.GetHashCode()) % 7) - 3;
+            AudioClip Get(bool combat)
+            {
+                string key = $"mus_{zone}_{(combat ? "combate" : "exploracion")}";
+                if (_zoneClips.TryGetValue(key, out var c)) return c;
+                c = Resources.Load<AudioClip>("Audio/Music/" + key);
+                if (c == null) c = MusicLoop(combat, transpose, key);
+                _zoneClips[key] = c;
+                return c;
+            }
+            _musicCalm.clip = Get(false); _musicCombat.clip = Get(true);
+            _musicCalm.Play(); _musicCombat.Play();
+        }
+
         void Update()
         {
             bool combat = GameServices.Camera != null && GameServices.Camera.IsCombat;
@@ -152,11 +177,13 @@ namespace AtramMag
             _ => Tone("neutral", 0.2f, 500, 350, BlipWave.Triangle, 0.3f)
         };
 
-        static AudioClip MusicLoop(bool combat)
+        static AudioClip MusicLoop(bool combat, int transpose = 0, string name = null)
         {
             float len = combat ? 4f : 8f;
             float[] notes = combat ? new[] { 110f, 130.8f, 98f, 116.5f } : new[] { 130.8f, 164.8f, 146.8f, 196f };
-            return Make(combat ? "music_combat" : "music_calm", len, t =>
+            float k = Mathf.Pow(2f, transpose / 12f);
+            for (int i = 0; i < notes.Length; i++) notes[i] *= k;
+            return Make(name ?? (combat ? "music_combat" : "music_calm"), len, t =>
             {
                 int idx = Mathf.FloorToInt(t / len * notes.Length) % notes.Length;
                 float f = notes[idx];

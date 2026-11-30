@@ -15,6 +15,10 @@ namespace AtramMag
         public static event Action<string> DialogueFinished;       // dialogueId
         public static event Action<string> QuestChanged;           // questId
         public static event Action<string> Notification;           // texto para el HUD
+        public static event Action<string> SpellCast;              // spellId
+        public static event Action<string> SpellCreated;           // spellId
+        public static event Action NotchEquipped;                  // se colocó una muesca grabada en la bolsa
+        public static event Action<string> SceneReady;             // nombre de la escena (tras colocar al jugador)
 
         public static void RaiseEnemyKilled(string id) => EnemyKilled?.Invoke(id);
         public static void RaiseItemAcquired(string id, int n) => ItemAcquired?.Invoke(id, n);
@@ -26,12 +30,17 @@ namespace AtramMag
         public static void RaiseDialogueFinished(string id) => DialogueFinished?.Invoke(id);
         public static void RaiseQuestChanged(string id) => QuestChanged?.Invoke(id);
         public static void Notify(string text) => Notification?.Invoke(text);
+        public static void RaiseSpellCast(string id) => SpellCast?.Invoke(id);
+        public static void RaiseSpellCreated(string id) => SpellCreated?.Invoke(id);
+        public static void RaiseNotchEquipped() => NotchEquipped?.Invoke();
+        public static void RaiseSceneReady(string scene) => SceneReady?.Invoke(scene);
 
         /// <summary>Limpia suscriptores al entrar en Play con "Enter Play Mode Options" sin recarga de dominio.</summary>
         public static void ClearAll()
         {
             EnemyKilled = null; ItemAcquired = null; InventoryChanged = null; NpcTalked = null; ItemCrafted = null;
             ZoneReached = null; FlagSet = null; DialogueFinished = null; QuestChanged = null; Notification = null;
+            SpellCast = null; SpellCreated = null; NotchEquipped = null; SceneReady = null;
         }
     }
 }

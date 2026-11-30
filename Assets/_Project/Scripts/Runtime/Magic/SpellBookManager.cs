@@ -36,6 +36,7 @@ namespace AtramMag
             spells.Add(spell);
             Changed?.Invoke();
             GameEvents.Notify($"Hechizo creado: {spell.name}");
+            GameEvents.RaiseSpellCreated(spell.id);
             return spell;
         }
 

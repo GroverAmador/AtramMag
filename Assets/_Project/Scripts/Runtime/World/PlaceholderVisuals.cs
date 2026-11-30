@@ -9,6 +9,9 @@ namespace AtramMag
         public static Shader LitShader, SpriteShader, FxShader;
         static Texture2D _characterTex, _circleTex;
         static readonly Dictionary<Color, Material> _litCache = new Dictionary<Color, Material>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() { _litCache.Clear(); LitShader = null; SpriteShader = null; FxShader = null; }
         static readonly int ColorId = Shader.PropertyToID("_Color");
         static readonly int FlashId = Shader.PropertyToID("_Flash");
 
@@ -24,7 +27,7 @@ namespace AtramMag
         public static Material Lit(Color c, float grid = 0f)
         {
             EnsureShaders();
-            if (grid <= 0f && _litCache.TryGetValue(c, out var cached)) return cached;
+            if (grid <= 0f && _litCache.TryGetValue(c, out var cached) && cached != null && cached.shader == LitShader) return cached;
             var m = new Material(LitShader) { color = c };
             m.SetColor(ColorId, c);
             if (grid > 0f) m.SetFloat("_GridScale", grid); else _litCache[c] = m;
@@ -82,13 +85,28 @@ namespace AtramMag
             Object.Destroy(quad.GetComponent<Collider>());
             quad.transform.SetParent(parent, false);
             quad.transform.localPosition = new Vector3(0f, height * 0.5f, 0f);
-            quad.transform.localScale = new Vector3(height * 0.6f, height, 1f);
+            float aspect = tex != null ? (float)tex.width / tex.height : 0.6f;
+            quad.transform.localScale = new Vector3(height * aspect, height, 1f);
             var mat = new Material(SpriteShader);
             mat.mainTexture = tex != null ? tex : CharacterTexture;
             mat.SetColor(ColorId, tint);
             var r = quad.GetComponent<Renderer>();
             r.sharedMaterial = mat;
             quad.AddComponent<Billboard>();
+            return r;
+        }
+
+        /// <summary>
+        /// Visual de personaje por id: hoja animada (Fler, Lefia...) → sprite placeholder chr_&lt;id&gt; → silueta tintada.
+        /// Devuelve el Renderer y, si existe, el animador.
+        /// </summary>
+        public static Renderer Character(Transform parent, string characterId, Color fallbackTint, float height, out CharacterSpriteAnimator animator, bool billboard = true)
+        {
+            animator = CharacterSpriteAnimator.Create(parent, characterId, height * 1.15f, billboard);
+            if (animator != null) return animator.Renderer;
+            var tex = ArtLibrary.Character(characterId);
+            var r = CharacterSprite(parent, tex != null ? Color.white : fallbackTint, height, tex);
+            if (!billboard) { var bb = r.GetComponent<Billboard>(); if (bb != null) Object.Destroy(bb); }
             return r;
         }
 
@@ -163,22 +181,6 @@ namespace AtramMag
                 _circleTex = t;
                 return t;
             }
-        }
-    }
-
-    /// <summary>Orienta un sprite 2D hacia la cámara (solo eje Y para conservar la legibilidad).</summary>
-    public class Billboard : MonoBehaviour
-    {
-        [Tooltip("Inclinación máxima hacia la cámara (0 = solo eje Y). Pendiente de validar con el prototipo de cámara.")]
-        public float maxTilt = 45f;
-        void LateUpdate()
-        {
-            var cam = UnityEngine.Camera.main; if (cam == null) return;
-            Vector3 fwd = cam.transform.forward;
-            Vector3 flat = new Vector3(fwd.x, 0f, fwd.z);
-            if (flat.sqrMagnitude < 0.0001f) { var up = cam.transform.up; flat = new Vector3(up.x, 0f, up.z); }
-            float pitch = Vector3.Angle(flat, fwd);
-            transform.rotation = Quaternion.LookRotation(flat.normalized, Vector3.up) * Quaternion.Euler(Mathf.Min(pitch, maxTilt), 0f, 0f);
         }
     }
 }

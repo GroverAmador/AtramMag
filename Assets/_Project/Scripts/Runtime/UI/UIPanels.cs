@@ -85,7 +85,9 @@ namespace AtramMag
         {
             var def = GameServices.Db.Item(s.itemId);
             Color c = def != null ? def.iconColor : Color.magenta;
-            Fill(new Rect(r.x + 8, r.y + 8, r.width - 16, r.height - 34), c);
+            var icon = s.IsEngraved ? null : ArtLibrary.Icon(s.itemId);
+            if (icon != null) GUI.DrawTexture(new Rect(r.x + 8, r.y + 8, r.width - 16, r.height - 34), icon, ScaleMode.ScaleToFit);
+            else Fill(new Rect(r.x + 8, r.y + 8, r.width - 16, r.height - 34), c);
             if (s.IsEngraved)
             {
                 var ink = GameServices.Db.Ink(s.spell.inkId);
@@ -162,6 +164,16 @@ namespace AtramMag
                 DrawSlot(sr, string.IsNullOrEmpty(id) ? null : new ItemStack { itemId = id, count = 1 }, _selected.Same(loc), loc, names[s]);
                 var def = GameServices.Db.Item(id);
                 GUI.Label(new Rect(sr.xMax + 10, sr.y, 190, size), $"<b>{names[s]}</b>\n<size=11>{(def != null ? DescribeEnchantments(def) : "<color=#888>vacío</color>")}</size>", _wrap);
+            }
+
+            // 2b) Objetos clave (no ocupan espacios generales ni se pueden borrar)
+            if (inv.keyItems.Count > 0)
+            {
+                var kr = new Rect(c.xMax - 200, c.y + 160, 200, 160);
+                Fill(kr, new Color(0.12f, 0.12f, 0.15f));
+                var sb = new System.Text.StringBuilder("<b>Objetos clave</b>\n<size=11>");
+                foreach (var k in inv.keyItems) sb.Append("· ").Append(GameServices.Db.ItemName(k.itemId)).Append(k.count > 1 ? " x" + k.count : "").Append('\n');
+                GUI.Label(new Rect(kr.x + 8, kr.y + 4, kr.width - 16, kr.height - 8), sb.Append("</size>").ToString(), _wrap);
             }
 
             // 3) Magia de borrado de objetos
@@ -269,6 +281,12 @@ namespace AtramMag
 
         void DrawNotebookTab(Rect c)
         {
+            string unlock = GameServices.Balance.notebookUnlockFlag;
+            if (!string.IsNullOrEmpty(unlock) && !GameServices.Flags.Has(unlock))
+            {
+                GUI.Label(new Rect(c.x, c.y, c.width, 80), "<b>Libreta mágica</b>\n<color=#aaa>Todavía no tienes una libreta de trazado. Alguien en la capital podrá entregarte una.</color>", _wrap);
+                return;
+            }
             EnsureCanvas();
             var db = GameServices.Db;
             var canvasRect = new Rect(c.x, c.y + 24, 300, 300);
@@ -455,29 +473,41 @@ namespace AtramMag
             a.BlipsEnabled = GUI.Toggle(new Rect(c.x, y, 300, 22), a.BlipsEnabled, " Dialogue blips activos"); y += 36;
 
             GUI.Label(new Rect(c.x, y, 300, 22), "<b>Partida</b>", _label); y += 26;
-            if (GUI.Button(new Rect(c.x, y, 140, 28), "Guardar (F5)", _btn)) GameServices.Save.Save();
-            if (GUI.Button(new Rect(c.x + 150, y, 140, 28), "Cargar (F9)", _btn)) GameServices.Save.Load();
+            var sm = GameServices.Save;
+            for (int i = 0; i < SaveManager.ManualSlots; i++)
+            {
+                string slot = SaveManager.SlotName(i);
+                var info = sm.Peek(slot);
+                string desc = info != null ? $"{info.sceneName} · {info.savedAt}" : "<color=#888>vacía</color>";
+                GUI.Label(new Rect(c.x, y + 4, 90, 22), i == 0 ? "Ranura 1 (F5/F9)" : $"Ranura {i + 1}", _small);
+                if (GUI.Button(new Rect(c.x + 110, y, 80, 26), "Guardar", _btn)) sm.Save(slot);
+                GUI.enabled = info != null;
+                if (GUI.Button(new Rect(c.x + 196, y, 70, 26), "Cargar", _btn)) { Close(); sm.Load(slot); }
+                GUI.enabled = true;
+                GUI.Label(new Rect(c.x + 272, y + 4, 140, 22), $"<size=10>{desc}</size>", _small);
+                y += 30;
+            }
+            var auto = sm.Peek(SaveManager.AutoSlot);
+            GUI.Label(new Rect(c.x, y + 4, 100, 22), "Automática", _small);
+            GUI.enabled = auto != null;
+            if (GUI.Button(new Rect(c.x + 196, y, 70, 26), "Cargar", _btn)) { Close(); sm.Load(SaveManager.AutoSlot); }
+            GUI.enabled = true;
+            GUI.Label(new Rect(c.x + 272, y + 4, 140, 22), $"<size=10>{(auto != null ? auto.sceneName + " · " + auto.savedAt : "—")}</size>", _small);
             y += 40;
 
             float x2 = c.x + 420; float y2 = c.y;
-            GUI.Label(new Rect(x2, y2, 400, 22), "<b>Prueba de datos: elección espacial (Acto 3)</b>", _label); y2 += 26;
+            GUI.Label(new Rect(x2, y2, 400, 22), "<b>Hechizo espacial</b>", _label); y2 += 26;
             var save = GameServices.Save;
-            if (string.IsNullOrEmpty(save.chosenSpecialSpell))
-            {
-                GUI.Label(new Rect(x2, y2, 400, 36), "<size=11>Solo se puede aprender uno de los dos. Elección permanente en la partida.</size>", _wrap); y2 += 38;
-                foreach (var sp in GameServices.Db.specialSpells)
-                {
-                    if (GUI.Button(new Rect(x2, y2, 380, 28), $"Aprender {sp.displayName} ({sp.manaCost:0} MP)", _btn)) { save.chosenSpecialSpell = sp.id; GameEvents.Notify($"Elegido: {sp.displayName}"); }
-                    y2 += 32;
-                }
-            }
-            else
-            {
-                var sp = GameServices.Db.Get<SpecialSpellDefinition>(save.chosenSpecialSpell);
-                GUI.Label(new Rect(x2, y2, 400, 40), $"Elegido: <b>{(sp != null ? sp.displayName : save.chosenSpecialSpell)}</b>\n<size=11>Comportamiento en combate: pendiente de diseño.</size>", _wrap);
-            }
+            var chosen = GameServices.Db.Get<SpecialSpellDefinition>(save.chosenSpecialSpell);
+            GUI.Label(new Rect(x2, y2, 400, 40), chosen == null ? "<size=11>Aún no elegido (se decide en la grieta espacial de Porres, Acto 3).</size>"
+                : $"<b>{chosen.displayName}</b>\n<size=11>{chosen.description}</size>", _wrap);
             y2 += 80;
-            GUI.Label(new Rect(x2, y2, 400, 22), $"<b>Cámara</b>: {GameServices.Camera.Mode} (F2 alterna)", _label);
+            if (InputReader.DebugEnabled) { GUI.Label(new Rect(x2, y2, 400, 22), $"<b>Cámara</b>: {GameServices.Camera.Mode} (F2 alterna)", _label); y2 += 30; }
+            GUI.Label(new Rect(x2, y2, 400, 22), "<b>Control</b>", _label); y2 += 26;
+            GameSettings.MouseSensitivity = Slider(x2, ref y2, "Sensibilidad", GameSettings.MouseSensitivity / 0.5f) * 0.5f;
+            GameSettings.InvertY = GUI.Toggle(new Rect(x2, y2, 300, 22), GameSettings.InvertY, " Invertir eje Y (combate)"); y2 += 30;
+            GUI.Label(new Rect(x2, y2, 400, 36), "<size=11>Vídeo y remapeo de controles: menú principal › Opciones.</size>", _wrap); y2 += 40;
+            if (GUI.Button(new Rect(x2, y2, 240, 30), "Salir al menú principal", _btn)) { Close(); GameCore.Shutdown(); UnityEngine.SceneManagement.SceneManager.LoadScene(MainMenuController.SceneName); }
         }
 
         float Slider(float x, ref float y, string label, float v)
@@ -494,12 +524,12 @@ namespace AtramMag
         {
             var r = PanelRect(820, 560);
             bool forge = _station == StationType.NotchForge;
-            PanelFrame(r, forge ? "Herrería de muescas" : "Mesa de destilación");
+            PanelFrame(r, !string.IsNullOrEmpty(_stationTitle) ? _stationTitle : forge ? "Herrería de muescas" : "Mesa de destilación");
             var c = new Rect(r.x + 14, r.y + 46, r.width - 28, r.height - 60);
             var crafting = GameServices.Crafting;
             float y = c.y;
             GUI.Label(new Rect(c.x, y, 380, 22), forge ? "<b>Fabricar muescas</b>" : "<b>Recetas de tinta</b> (agua + material + reactivo)", _label); y += 28;
-            foreach (var recipe in crafting.RecipesFor(_station))
+            foreach (var recipe in crafting.RecipesFor(_station, _stationRecipes))
             {
                 bool can = crafting.CanCraft(recipe, out string reason);
                 var parts = new List<string>();
@@ -508,7 +538,9 @@ namespace AtramMag
                     int have = GameServices.Inventory.Count(i.itemId);
                     parts.Add($"<color={(have >= i.count ? "#8f8" : "#f88")}>{GameServices.Db.ItemName(i.itemId)} {have}/{i.count}</color>");
                 }
-                GUI.Label(new Rect(c.x, y, 300, 20), $"<b>{GameServices.Db.ItemName(recipe.output.itemId)}</b> x{recipe.output.count}", _small);
+                var quality = CraftingManager.MainQuality(recipe);
+                string qText = forge || quality == ItemQuality.Common ? "" : $" <color=#ffd27a>({(quality == ItemQuality.Refined ? "Refinada" : "Pura")})</color>";
+                GUI.Label(new Rect(c.x, y, 300, 20), $"<b>{GameServices.Db.ItemName(recipe.output.itemId)}</b> x{CraftingManager.OutputCount(recipe)}{qText}", _small);
                 GUI.Label(new Rect(c.x, y + 18, 300, 36), $"<size=11>{string.Join(" + ", parts)}</size>", _wrap);
                 GUI.enabled = can;
                 if (GUI.Button(new Rect(c.x + 305, y + 4, 80, 26), "Fabricar", _btn)) crafting.Craft(recipe);

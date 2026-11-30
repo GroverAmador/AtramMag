@@ -6,12 +6,141 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/MainMenu.unity
+    guid: 4c8f96a7b0e11960913a541b9fa2b136
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto1/A1_Camino_Liverz.unity
+    guid: 2f970aaab70413302119719ca43130c9
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto1/A1_Liverz.unity
+    guid: 20c1335169f0fc9bf21589e253ecf853
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto1/A1_Lodes_Puerto.unity
+    guid: d44c9f6819392884786b17a9153a1f8f
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto1/A1_Puesto_Investigacion.unity
+    guid: ac5224917248d137dc4830a23967769d
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto1/A1_T01_LaCarta.unity
+    guid: 2fe5009f249c269f8c9236471d230eeb
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto1/A1_T02_LaMagaDesconocida.unity
+    guid: aeb05b47b7e7d82a5c1d67c38211f0a1
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto1/A1_T03_Detencion.unity
+    guid: 212ad3d090849be73a086ac8f212e21a
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto1/A1_T04_Interrogatorio.unity
+    guid: 9e424105e86611cd45bf57943a52d266
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto1/A1_T05_PrimeraLente.unity
+    guid: 0e572185b7e6bdccfa006df6cf27acb7
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto1/A1_T06_DespedidaCilic.unity
+    guid: fbe487a514cfad5837d8b8ae4d813092
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto2/A2_Canon_Arena.unity
+    guid: 33ba741e945d2b73ff90b973fc53363a
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto2/A2_Cilic.unity
+    guid: 271c7aec686d069c404bf55ab17557f6
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto2/A2_Montanas_Nevadas.unity
+    guid: 1e37eaf427c84605bdb0d5823f4024a2
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto2/A2_Observatorio_Enterrado.unity
+    guid: ba6e6f7b05c288f1baa4febc985c1478
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto2/A2_Paramos_Volcanicos.unity
+    guid: 6d582eba3ad4268cadc35b53d0714b34
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto2/A2_Pozo_Seco.unity
+    guid: c6c8fe0076988d1fdd189419811dcfe9
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto2/A2_Ruinas_Destilacion.unity
+    guid: e675786ea4cd4bb89058a239aa70790d
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto2/A2_T01_RutaArena.unity
+    guid: d30b80d497fa8150bc00ce31393cc988
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto2/A2_T02_LlegadaCilic.unity
+    guid: 53791c24bb17cf27e3e831c5c7535179
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto2/A2_T03_VientoPorres.unity
+    guid: f21a0981d7464f4dedb70772d95d1db7
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto2/A2_T04_SegundaLente.unity
+    guid: 877ca3eb11b21b889d0a2277ff11e343
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto2/A2_T05_RumboPorres.unity
+    guid: df1f3c6d3de790179b6f307c0a28e912
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto3/A3_Archivo.unity
+    guid: 91fb94b798dee902f7c64e72104f5e45
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto3/A3_Grieta_Espacial.unity
+    guid: 728465bada315f283eb00042d70738eb
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto3/A3_Llanuras_Tormenta.unity
+    guid: 10404e8e09ca95571ba7bb06c3f4bf07
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto3/A3_Porres.unity
+    guid: d29505b95510f4f419044d189aaf5034
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto3/A3_Santuario_Suspendido.unity
+    guid: eab814adf4a3bad1af52596df88e48f4
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto3/A3_T01_Ascenso.unity
+    guid: be581e684dfd068ed0ace67cf599440f
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto3/A3_T02_CiudadSuspendida.unity
+    guid: 157c2252694e2d1c2cd95be1deac2fcd
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto3/A3_T03_TraicionRegistros.unity
+    guid: 20dd5217c405c464637225f705b6771c
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto3/A3_T04_TerceraLente.unity
+    guid: 5764aba9c3dc79c27eb49695e31f42c8
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto3/A3_T05_UbicacionHidros.unity
+    guid: cb07091f631cfc57c9e382e835d71d89
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto3/A3_Torre_Corrientes.unity
+    guid: bc54f1b54b3e9e2d462c71906ec5edd4
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto4/A4_Arena_Final.unity
+    guid: 65b84b6d3a3e2853baea839f0ec60e78
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto4/A4_Camara_Sellada.unity
+    guid: b77934a313fe82499ba6a2e1a85de7b6
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto4/A4_Hidros.unity
+    guid: b212ab351391d8f1bf433cf5cbd62f42
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto4/A4_Refugios_Guilhem.unity
+    guid: 55712c889ae6e8c9ada6d629e06434f8
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto4/A4_T01_Frontera.unity
+    guid: caf1d65197e444db059d33ef9f8dd62e
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto4/A4_T02_Caida.unity
+    guid: 4abcf032a899e6ecbe58c553aa344b22
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto4/A4_T03_Sello.unity
+    guid: 1789b322b4e61473eb49dff7dec37835
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto4/A4_T04_Epilogo.unity
+    guid: 90ae4bffe824fe0289b334be79666377
+  - enabled: 1
+    path: Assets/_Project/Scenes/Acto4/A4_T05_Recuerdo.unity
+    guid: a8f3890cfce51ac62b9606978151d200
+  - enabled: 0
     path: Assets/_Project/Scenes/Transition2D_Prototype.unity
     guid: 96c6ac8f5987c714087ca5f1991b5c5f
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
-  - enabled: 1
+    guid: 00000000000000000000000000000000
+  - enabled: 0
     path: Assets/_Project/Scenes/Lab_Prototype.unity
     guid: 89e666ac653e3dc45852c8caba2acb5f
   m_configObjects:

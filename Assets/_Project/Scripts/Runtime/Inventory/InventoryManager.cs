@@ -27,6 +27,9 @@ namespace AtramMag
     {
         public const int SlotCount = 9;
         public readonly ItemStack[] slots = new ItemStack[SlotCount];
+        /// <summary>Objetos clave (carta, Aguja, lentes, documentos de misión): no ocupan los 9 espacios generales
+        /// ni se pueden borrar o vender. Decisión documentada en Docs/Decisiones_Guion_y_Diseno.md.</summary>
+        public readonly List<ItemStack> keyItems = new List<ItemStack>();
         public int Coins { get; private set; }
         public event Action Changed;
 
@@ -39,6 +42,7 @@ namespace AtramMag
         {
             int n = 0;
             foreach (var s in slots) if (!s.IsEmpty && !s.IsEngraved && s.itemId == itemId) n += s.count;
+            foreach (var k in keyItems) if (k.itemId == itemId) n += k.count;
             return n;
         }
 
@@ -68,6 +72,16 @@ namespace AtramMag
         {
             var def = Def(itemId);
             if (def == null) { Debug.LogWarning($"[Inventory] Objeto desconocido: {itemId}"); return amount; }
+            if (def.type == ItemType.KeyItem && amount > 0)
+            {
+                var k = keyItems.Find(x => x.itemId == itemId);
+                if (k == null) keyItems.Add(new ItemStack { itemId = itemId, count = amount }); else k.count += amount;
+                Changed?.Invoke();
+                GameEvents.RaiseInventoryChanged(itemId);
+                GameEvents.RaiseItemAcquired(itemId, amount);
+                if (notify) GameEvents.Notify($"Objeto clave: {def.displayName}{(amount > 1 ? " x" + amount : "")}");
+                return 0;
+            }
             int max = def.IsStackable ? def.maxStack : 1;
             int remaining = amount;
             if (def.IsStackable)
@@ -111,6 +125,12 @@ namespace AtramMag
         public bool Remove(string itemId, int amount)
         {
             if (Count(itemId) < amount) return false;
+            for (int i = keyItems.Count - 1; i >= 0 && amount > 0; i--)
+            {
+                var k = keyItems[i]; if (k.itemId != itemId) continue;
+                int take = Mathf.Min(k.count, amount); k.count -= take; amount -= take;
+                if (k.count <= 0) keyItems.RemoveAt(i);
+            }
             for (int i = SlotCount - 1; i >= 0 && amount > 0; i--)
             {
                 var s = slots[i];
@@ -176,8 +196,10 @@ namespace AtramMag
         public void AddCoins(int n) { Coins = Mathf.Max(0, Coins + n); Changed?.Invoke(); if (n > 0) GameEvents.Notify($"+{n} monedas"); }
         public bool SpendCoins(int n) { if (Coins < n) return false; Coins -= n; Changed?.Invoke(); return true; }
 
-        public void Load(List<ItemStack> data, int coins)
+        public void Load(List<ItemStack> data, int coins, List<ItemStack> keys = null)
         {
+            keyItems.Clear();
+            if (keys != null) foreach (var k in keys) if (k != null && !k.IsEmpty) keyItems.Add(k.Copy());
             for (int i = 0; i < SlotCount; i++)
                 slots[i] = data != null && i < data.Count && data[i] != null ? data[i].Copy() : new ItemStack();
             Coins = coins;

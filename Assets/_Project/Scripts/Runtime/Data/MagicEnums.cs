@@ -23,7 +23,8 @@ namespace AtramMag
 
     public enum QuestCategory { Main, Side, Hunt, Gather }
 
-    public enum ObjectiveType { Kill, Collect, Talk, Craft, Reach }
+    /// <summary>Flag: se cumple cuando la bandera targetId está activa (p. ej. hechizo creado, muesca equipada).</summary>
+    public enum ObjectiveType { Kill, Collect, Talk, Craft, Reach, Flag }
 
     public enum QuestState { NotStarted, Active, ReadyToTurnIn, Completed }
 }

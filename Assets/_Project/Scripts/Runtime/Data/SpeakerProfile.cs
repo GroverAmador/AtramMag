@@ -27,11 +27,17 @@ namespace AtramMag
         [Tooltip("Retratos por expresión (opcional). Sin sprite se usa un placeholder de color.")]
         public PortraitEntry[] portraits = new PortraitEntry[0];
         public BlipProfile blip = new BlipProfile();
+        [Tooltip("Prefijo de retratos por convención (Art/Resources/Sprites/Portraits/ptr_<id>_<expresión>). Vacío = id")]
+        public string portraitKey;
+        public string portraitId => string.IsNullOrEmpty(portraitKey) ? id : portraitKey;
 
+        /// <summary>Retrato asignado en el Inspector para la expresión (o el primero). Null si no hay ninguno asignado:
+        /// el diálogo usa entonces ArtLibrary.Portrait (convención de nombres).</summary>
         public Sprite GetPortrait(string expression)
         {
-            foreach (var p in portraits) if (p != null && p.expression == expression) return p.sprite;
-            return portraits.Length > 0 ? portraits[0].sprite : null;
+            foreach (var p in portraits) if (p != null && p.sprite != null && p.expression == expression) return p.sprite;
+            foreach (var p in portraits) if (p != null && p.sprite != null) return p.sprite;
+            return null;
         }
     }
 

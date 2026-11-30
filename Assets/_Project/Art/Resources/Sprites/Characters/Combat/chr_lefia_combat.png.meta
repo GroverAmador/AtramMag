@@ -1,0 +1,1157 @@
+fileFormatVersion: 2
+guid: 41ceb9ef363708841b1a56bdaae14165
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5751163050331290611
+    second: chr_lefia_combat_0
+  - first:
+      213: -695759838704323445
+    second: chr_lefia_combat_1
+  - first:
+      213: -646573611649250113
+    second: chr_lefia_combat_2
+  - first:
+      213: 8235706291208400342
+    second: chr_lefia_combat_3
+  - first:
+      213: -9021368578896814226
+    second: chr_lefia_combat_4
+  - first:
+      213: -8856862251779304044
+    second: chr_lefia_combat_5
+  - first:
+      213: -8938007760463954403
+    second: chr_lefia_combat_6
+  - first:
+      213: 2027403018043411618
+    second: chr_lefia_combat_7
+  - first:
+      213: 1860746789846690940
+    second: chr_lefia_combat_8
+  - first:
+      213: -432991636403681750
+    second: chr_lefia_combat_9
+  - first:
+      213: -6533711782870580541
+    second: chr_lefia_combat_10
+  - first:
+      213: 148674203899734938
+    second: chr_lefia_combat_11
+  - first:
+      213: -7851295582153590165
+    second: chr_lefia_combat_12
+  - first:
+      213: 5502409006718369701
+    second: chr_lefia_combat_13
+  - first:
+      213: -5702914620158742370
+    second: chr_lefia_combat_14
+  - first:
+      213: -2088074375442994297
+    second: chr_lefia_combat_15
+  - first:
+      213: -1971693536154494008
+    second: chr_lefia_combat_16
+  - first:
+      213: -5873604013436345680
+    second: chr_lefia_combat_17
+  - first:
+      213: -8761100132065844865
+    second: chr_lefia_combat_18
+  - first:
+      213: -6996111586820238397
+    second: chr_lefia_combat_19
+  - first:
+      213: 1096341352224126829
+    second: chr_lefia_combat_20
+  - first:
+      213: 728033411417223943
+    second: chr_lefia_combat_21
+  - first:
+      213: 1826577093870467537
+    second: chr_lefia_combat_22
+  - first:
+      213: -6967497407619884727
+    second: chr_lefia_combat_23
+  - first:
+      213: -6832466762908252134
+    second: chr_lefia_combat_24
+  - first:
+      213: -8690240938262701917
+    second: chr_lefia_combat_25
+  - first:
+      213: -6917692807345762880
+    second: chr_lefia_combat_26
+  - first:
+      213: 7570781503303740098
+    second: chr_lefia_combat_27
+  - first:
+      213: 4437547815981080083
+    second: chr_lefia_combat_28
+  - first:
+      213: -7467268708208404730
+    second: chr_lefia_combat_29
+  - first:
+      213: 8838201142099362536
+    second: chr_lefia_combat_30
+  - first:
+      213: -2000348198211529596
+    second: chr_lefia_combat_31
+  - first:
+      213: 8104234709130162053
+    second: chr_lefia_combat_32
+  - first:
+      213: 4416560563147134988
+    second: chr_lefia_combat_33
+  - first:
+      213: 6046252191534343738
+    second: chr_lefia_combat_34
+  - first:
+      213: -7991842048268254239
+    second: chr_lefia_combat_35
+  - first:
+      213: 1638770965134109117
+    second: chr_lefia_combat_36
+  - first:
+      213: 2814961644339373839
+    second: chr_lefia_combat_37
+  - first:
+      213: 624014940043500098
+    second: chr_lefia_combat_38
+  - first:
+      213: -5373217669952858164
+    second: chr_lefia_combat_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: chr_lefia_combat_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 191
+        width: 37
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04c6ab3da3cf20b0800000000000000
+      internalID: -5751163050331290611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_1
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 191
+        width: 37
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b84bb0dec1a2856f0800000000000000
+      internalID: -695759838704323445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_2
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 191
+        width: 37
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbc4184d9b8e607f0800000000000000
+      internalID: -646573611649250113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_3
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 191
+        width: 37
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dd2de9bc3b1b4270800000000000000
+      internalID: 8235706291208400342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_4
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 191
+        width: 37
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6f1cf22319adc280800000000000000
+      internalID: -9021368578896814226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_5
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 191
+        width: 47
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 495d02a25ba161580800000000000000
+      internalID: -8856862251779304044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_6
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 191
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1e7cd52c41d5f380800000000000000
+      internalID: -8938007760463954403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_7
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 191
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ac4803ad48c22c10800000000000000
+      internalID: 2027403018043411618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_8
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 191
+        width: 44
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ca2c1c853b2d910800000000000000
+      internalID: 1860746789846690940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_9
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 191
+        width: 44
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2681799664bdf9f0800000000000000
+      internalID: -432991636403681750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_10
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 127
+        width: 37
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c2073520c79355a0800000000000000
+      internalID: -6533711782870580541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_11
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 127
+        width: 37
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b25b69662301200800000000000000
+      internalID: 148674203899734938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_12
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 127
+        width: 37
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6a342714489a0390800000000000000
+      internalID: -7851295582153590165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_13
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 127
+        width: 37
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5afbb5ea6db7c5c40800000000000000
+      internalID: 5502409006718369701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_14
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 127
+        width: 37
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e907e094e5d2bd0b0800000000000000
+      internalID: -5702914620158742370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_15
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 127
+        width: 47
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78bef1b2b6ba503e0800000000000000
+      internalID: -2088074375442994297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_16
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 127
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cbd393ec2323a4e0800000000000000
+      internalID: -1971693536154494008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_17
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 127
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b261dbf444cc7ea0800000000000000
+      internalID: -5873604013436345680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_18
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 127
+        width: 44
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f71669229d15a6680800000000000000
+      internalID: -8761100132065844865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_19
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 127
+        width: 44
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c3d59a2491d8ee90800000000000000
+      internalID: -6996111586820238397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_20
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 63
+        width: 26
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d67f3e3b6acf63f00800000000000000
+      internalID: 1096341352224126829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_21
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 63
+        width: 26
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 703b328c78e7a1a00800000000000000
+      internalID: 728033411417223943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_22
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 63
+        width: 26
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d9b303703e495910800000000000000
+      internalID: 1826577093870467537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_23
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 63
+        width: 26
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9499c5de50a7e4f90800000000000000
+      internalID: -6967497407619884727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_24
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 63
+        width: 26
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a18c039dda33e21a0800000000000000
+      internalID: -6832466762908252134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_25
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 63
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a85b46d8ef066780800000000000000
+      internalID: -8690240938262701917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_26
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 63
+        width: 35
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd81e01b0b6fff90800000000000000
+      internalID: -6917692807345762880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_27
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 63
+        width: 35
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ca64806aa1d01960800000000000000
+      internalID: 7570781503303740098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_28
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 63
+        width: 26
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31edc5d3a36559d30800000000000000
+      internalID: 4437547815981080083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_29
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 63
+        width: 26
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60719d45caeee5890800000000000000
+      internalID: -7467268708208404730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_30
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 0
+        width: 26
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e2c848ac1997aa70800000000000000
+      internalID: 8838201142099362536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_31
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 0
+        width: 26
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 484528a79e55d34e0800000000000000
+      internalID: -2000348198211529596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_32
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 0
+        width: 26
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58f2816a786087070800000000000000
+      internalID: 8104234709130162053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_33
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 0
+        width: 26
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c085267ae66ca4d30800000000000000
+      internalID: 4416560563147134988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_34
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 0
+        width: 26
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a36e4d2755a98e350800000000000000
+      internalID: 6046252191534343738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_35
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 0
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e3c0fbeff5471190800000000000000
+      internalID: -7991842048268254239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_36
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 0
+        width: 35
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db9ea0d92851eb610800000000000000
+      internalID: 1638770965134109117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_37
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 0
+        width: 35
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f07a23383b0c01720800000000000000
+      internalID: 2814961644339373839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_38
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 29
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24a54d32842f8a800800000000000000
+      internalID: 624014940043500098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_lefia_combat_39
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 0
+        width: 26
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc79b996ffe7e65b0800000000000000
+      internalID: -5373217669952858164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      chr_lefia_combat_0: -5751163050331290611
+      chr_lefia_combat_1: -695759838704323445
+      chr_lefia_combat_10: -6533711782870580541
+      chr_lefia_combat_11: 148674203899734938
+      chr_lefia_combat_12: -7851295582153590165
+      chr_lefia_combat_13: 5502409006718369701
+      chr_lefia_combat_14: -5702914620158742370
+      chr_lefia_combat_15: -2088074375442994297
+      chr_lefia_combat_16: -1971693536154494008
+      chr_lefia_combat_17: -5873604013436345680
+      chr_lefia_combat_18: -8761100132065844865
+      chr_lefia_combat_19: -6996111586820238397
+      chr_lefia_combat_2: -646573611649250113
+      chr_lefia_combat_20: 1096341352224126829
+      chr_lefia_combat_21: 728033411417223943
+      chr_lefia_combat_22: 1826577093870467537
+      chr_lefia_combat_23: -6967497407619884727
+      chr_lefia_combat_24: -6832466762908252134
+      chr_lefia_combat_25: -8690240938262701917
+      chr_lefia_combat_26: -6917692807345762880
+      chr_lefia_combat_27: 7570781503303740098
+      chr_lefia_combat_28: 4437547815981080083
+      chr_lefia_combat_29: -7467268708208404730
+      chr_lefia_combat_3: 8235706291208400342
+      chr_lefia_combat_30: 8838201142099362536
+      chr_lefia_combat_31: -2000348198211529596
+      chr_lefia_combat_32: 8104234709130162053
+      chr_lefia_combat_33: 4416560563147134988
+      chr_lefia_combat_34: 6046252191534343738
+      chr_lefia_combat_35: -7991842048268254239
+      chr_lefia_combat_36: 1638770965134109117
+      chr_lefia_combat_37: 2814961644339373839
+      chr_lefia_combat_38: 624014940043500098
+      chr_lefia_combat_39: -5373217669952858164
+      chr_lefia_combat_4: -9021368578896814226
+      chr_lefia_combat_5: -8856862251779304044
+      chr_lefia_combat_6: -8938007760463954403
+      chr_lefia_combat_7: 2027403018043411618
+      chr_lefia_combat_8: 1860746789846690940
+      chr_lefia_combat_9: -432991636403681750
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

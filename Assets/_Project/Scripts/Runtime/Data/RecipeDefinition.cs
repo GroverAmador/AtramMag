@@ -19,5 +19,6 @@ namespace AtramMag
         public StationType station;
         public List<ItemAmount> inputs = new List<ItemAmount>();
         public ItemAmount output = new ItemAmount();
+        [Tooltip("La receta solo aparece con esta bandera (p. ej. destilación avanzada de Barthélemy)")] public string requiredFlag;
     }
 }

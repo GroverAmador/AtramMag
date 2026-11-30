@@ -1,3 +1,27 @@
+# atramMag — campaña completa (arte placeholder)
+
+**Jugar desde el principio:** abre `Scenes/MainMenu.unity` y pulsa Play (también es la primera escena de la build).
+**Build de Windows:** menú **AtramMag › Build › Windows (final)** → `Builds/Windows/atramMag.exe`. La versión de desarrollo conserva F1/F2/F5/F9.
+**UI Toolkit:** menú, opciones y créditos en `Assets/_Project/UI` (tema propio `AtramMagTheme.tss`, PanelSettings en `UI/Resources/UI`).
+
+
+**Jugar:** menú **AtramMag › Acto 1 › Abrir escena inicial** (`Scenes/Acto1/A1_T01_LaCarta.unity`) y Play.
+Cada escena del acto también se puede abrir y probar por separado (sin banderas previas).
+**Acto 4:** abre `Scenes/Acto4/A4_T01_Frontera.unity` (o llega desde Porres por «Ruta a Hidros» tras el Acto 3). Final del juego y epílogo.
+**Acto 3:** abre `Scenes/Acto3/A3_T01_Ascenso.unity` (o llega desde Cilic por «Ruta a Porres» tras el Acto 2).
+**Acto 2:** abre `Scenes/Acto2/A2_T01_RutaArena.unity` (o llega desde Liverz tras el Acto 1 por la «Ruta a Cilic»). Arte del Acto 2 sin generar: formas básicas tintadas; los nombres esperados están en `Docs/Decisiones_Guion_y_Diseno.md`.
+Recorrido del Acto 1: La carta (2D) → Lodes (3D) → La maga desconocida (2D) → Lodes → Camino Real (3D) → Detención e
+interrogatorio (2D) → Liverz (3D) → Puesto de investigación (3D, jefe) → Primera lente y despedida (2D) → Liverz.
+
+- Guion: `Data/Acto1/Resources/Guion/guion_acto1.json` (menú **AtramMag › Guion › Validar** muestra el informe).
+- Datos: `Scripts/Runtime/Content/Act1Content.cs` · zonas: `Act1Zones.cs` · decisiones: `Docs/Decisiones_Guion_y_Diseno.md`.
+- **Arte placeholder** en `Art/Resources/Sprites/` con el nombre definitivo (`chr_`, `enm_`, `ptr_<hablante>_<expresión>`,
+  `bg_`, `itm_`). Para sustituirlo, sobrescribe el PNG con el mismo nombre. Regenerar: `node Tools/Placeholders/generate_placeholders.js`.
+- **Música**: `Resources/Audio/Music/mus_<zona>_exploracion` / `_combate` (opcional; si falta suena un bucle sintético).
+- Guardado: 3 ranuras + automática (pestaña Opciones del inventario). Partidas: menú **AtramMag › Acto 1 › Borrar partidas guardadas**.
+
+---
+
 # atramMag — Prototipo funcional de sistemas
 
 Prototipo del ciclo central (GDD XV). Todo el contenido es **placeholder** (`[PH]`, `isPlaceholder = true`).

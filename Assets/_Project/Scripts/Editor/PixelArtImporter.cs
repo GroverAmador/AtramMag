@@ -10,11 +10,13 @@ namespace AtramMag.EditorTools
     /// <summary>
     /// Ajustes de importación pixel art para Assets/_Project/Art/Sprites:
     /// filtro Point, sin compresión, sin mipmaps. PPU por escala para que el cuadro mida siempre 2 unidades:
-    ///   Exploration (cuadro 24 px) -> PPU 12 · Combat (cuadro 64 px) -> PPU 32.
+    ///   Exploration (cuadro 24 px) -> PPU 12 · Combat (cuadro 64 px) -> PPU 32 · NPC/Enemies placeholder -> PPU 32.
+    /// Todo el arte vive bajo una carpeta Resources para cargarse por nombre (ArtLibrary). Para sustituir un
+    /// placeholder, sobrescribe el PNG con el mismo nombre.
     /// </summary>
     public class PixelArtImporter : AssetPostprocessor
     {
-        public const string Root = "Assets/_Project/Art/Sprites/";
+        public const string Root = "Assets/_Project/Art/Resources/Sprites/";
 
         void OnPreprocessTexture()
         {
@@ -25,8 +27,12 @@ namespace AtramMag.EditorTools
             ti.textureCompression = TextureImporterCompression.Uncompressed;
             ti.mipmapEnabled = false;
             ti.alphaIsTransparency = true;
-            ti.spritePixelsPerUnit = assetPath.Contains("/Exploration/") ? 12f : assetPath.Contains("/Combat/") ? 32f : 16f;
-            if (assetPath.Contains("/Characters/")) ti.spriteImportMode = SpriteImportMode.Multiple;
+            ti.spritePixelsPerUnit = assetPath.Contains("/Exploration/") ? 12f : assetPath.Contains("/Combat/") ? 32f
+                : (assetPath.Contains("/NPC/") || assetPath.Contains("/Enemies/")) ? 32f : 16f;
+            // Hojas animadas: Multiple (cortadas por manifest). Placeholders y retratos: Single con pivote en los pies.
+            bool sheet = assetPath.Contains("/Exploration/") || assetPath.Contains("/Combat/");
+            ti.spriteImportMode = sheet ? SpriteImportMode.Multiple : SpriteImportMode.Single;
+            if (!sheet) { var s = new TextureImporterSettings(); ti.ReadTextureSettings(s); s.spriteAlignment = (int)SpriteAlignment.BottomCenter; ti.SetTextureSettings(s); }
         }
 
         [Serializable] class SpriteEntry { public string name; public int x, y, w, h; }

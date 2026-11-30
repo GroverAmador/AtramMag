@@ -1,0 +1,411 @@
+{
+  "scenes": [
+    {
+      "id": "a3_c01_ascenso", "chapter": "1", "title": "Ascenso entre tormentas", "format": "2D_transicion",
+      "location": "Corrientes sobre las montañas", "trigger": "salir_por_la_ruta_a_porres",
+      "unityScene": "A3_T01_Ascenso", "background": "bg_a3_t01_tormenta",
+      "actors": ["fler", "lefia"], "setup": [{ "actor": "fler", "position": "centro_izquierda", "facing": "derecha" }, { "actor": "lefia", "position": "izquierda", "facing": "derecha" }],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.2 },
+        { "type": "Title", "text": "Acto 3\n<size=20>Las cumbres de Porres y la ubicación final</size>", "duration": 3.0 },
+        { "type": "Dialogue", "dialogueId": "a3_c01_d01" },
+        { "type": "StartQuest", "quest": "q_a3_c01_ascenso" },
+        { "type": "FadeOut", "duration": 1.0 },
+        { "type": "LoadScene", "scene": "a3_c01_llegada" }
+      ],
+      "notes": "Fler y Lefia suben aprovechando corrientes de tormenta. Porres aparece colgada entre nubes."
+    },
+    {
+      "id": "a3_c01_llegada", "chapter": "1", "title": "Los muelles del cielo", "format": "3D_conversacion",
+      "location": "Muelles aéreos de Porres", "trigger": "llegar_a_porres",
+      "unityScene": "A3_Porres", "spawn": "muelle_aereo", "actors": ["fler", "lefia"],
+      "steps": [{ "type": "FadeIn", "duration": 1.0 }, { "type": "Dialogue", "dialogueId": "a3_c01_d02" }, { "type": "Autosave" }],
+      "notes": "Una columna de viento sube a la plaza alta. Primera corriente."
+    },
+    {
+      "id": "a3_c02_ciudad_suspendida", "chapter": "2", "title": "La ciudad suspendida", "format": "2D_transicion",
+      "location": "Hangar de Serafina", "trigger": "llegar_a_la_plaza_alta",
+      "unityScene": "A3_T02_CiudadSuspendida", "background": "bg_a3_t02_hangar",
+      "actors": ["fler", "lefia", "serafina"],
+      "setup": [{ "actor": "fler", "position": "centro_izquierda", "facing": "derecha" }, { "actor": "lefia", "position": "izquierda", "facing": "derecha" }, { "actor": "serafina", "position": "derecha", "facing": "izquierda" }],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.0 },
+        { "type": "Dialogue", "dialogueId": "a3_c02_d01" },
+        { "type": "StartQuest", "quest": "q_a3_c03_licencia" },
+        { "type": "FadeOut", "duration": 0.8 },
+        { "type": "LoadScene", "scene": "A3_Porres", "spawn": "hangar" }
+      ],
+      "notes": "Serafina: aviadora, directa, ríe fuerte. Mira a Lefia un segundo más de la cuenta."
+    },
+    {
+      "id": "a3_c03_licencia_fin", "chapter": "3", "title": "Licencia de vuelo", "format": "3D_conversacion",
+      "location": "Hangar de Serafina", "trigger": "superar_los_anillos",
+      "unityScene": "A3_Porres", "spawn": "hangar", "actors": ["fler", "serafina"],
+      "steps": [
+        { "type": "Dialogue", "dialogueId": "a3_c03_d01" },
+        { "type": "GiveItem", "item": "licencia_vuelo" },
+        { "type": "GiveItem", "item": "tinta_vendaval", "count": 2 },
+        { "type": "GiveItem", "item": "muesca_blanco", "count": 1 },
+        { "type": "StartQuest", "quest": "q_a3_c04_torre" }
+      ],
+      "notes": "Serafina entrega la licencia y la manda a la torre de corrientes."
+    },
+    {
+      "id": "a3_c04_cima", "chapter": "4", "title": "La cima de la torre", "format": "3D_cinematica",
+      "location": "Cima de la torre de corrientes", "trigger": "llegar_a_la_cima",
+      "unityScene": "A3_Torre_Corrientes", "spawn": "cima", "actors": ["fler", "lefia"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a3_c04_d01" }, { "type": "SetFlag", "flag": "a3_torre_completada" }],
+      "notes": "Vista de las llanuras de tormenta. Un ojo de nubes gira al norte."
+    },
+    {
+      "id": "a3_c05_mejora_aviso", "chapter": "5", "title": "La segunda mejora", "format": "3D_conversacion",
+      "location": "Hangar de Serafina", "trigger": "volver_de_la_torre",
+      "unityScene": "A3_Porres", "spawn": "hangar", "actors": ["fler", "serafina"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a3_c05_d01" }, { "type": "StartQuest", "quest": "q_a3_c05_mejora" }, { "type": "Autosave" }],
+      "notes": "Serafina puede rehacer el equipo de Fler para las alturas."
+    },
+    {
+      "id": "a3_c06_ecos", "chapter": "6", "title": "Ecos de la Aguja", "format": "3D_cinematica",
+      "location": "Plaza alta de Porres", "trigger": "completar_la_mejora",
+      "unityScene": "A3_Porres", "spawn": "plaza_alta", "actors": ["fler", "lefia", "serafina"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a3_c06_d01" }, { "type": "StartQuest", "quest": "q_a3_c07_archivo" }],
+      "notes": "La Aguja apunta a dos sitios a la vez: el archivo de la ciudad y una grieta en el cielo."
+    },
+    {
+      "id": "a3_c07_archivo_fin", "chapter": "7", "title": "El archivo de los tres comandantes", "format": "3D_conversacion",
+      "location": "Archivo de Porres", "trigger": "reunir_los_legajos",
+      "unityScene": "A3_Archivo", "spawn": "sala", "actors": ["fler", "lefia", "npc_archivero_porres"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a3_c07_d01" }, { "type": "SetFlag", "flag": "a3_archivo_leido" }, { "type": "StartQuest", "quest": "q_a3_c08_grieta" }, { "type": "Autosave" }],
+      "notes": "Mutwill existe desde hace treinta años. Tres comandantes, una fundadora que firma «A.»."
+    },
+    {
+      "id": "a3_c08_llegada", "chapter": "8", "title": "La grieta espacial", "format": "3D_conversacion",
+      "location": "Borde de la grieta", "trigger": "llegar_a_la_grieta",
+      "unityScene": "A3_Grieta_Espacial", "spawn": "entrada", "actors": ["fler", "lefia"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a3_c08_d01" }],
+      "notes": "El horizonte se dobla. Fragmentos de roca flotan en ángulos imposibles."
+    },
+    {
+      "id": "a3_c10_aviso", "chapter": "10", "title": "La ruta de los nidos", "format": "3D_conversacion",
+      "location": "Hangar de Serafina", "trigger": "volver_de_la_grieta",
+      "unityScene": "A3_Porres", "spawn": "hangar", "actors": ["fler", "serafina"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a3_c10_aviso" }],
+      "notes": "Serafina señala las llanuras de tormenta."
+    },
+    {
+      "id": "a3_c09_eleccion", "chapter": "9", "title": "La elección espacial", "format": "3D_cinematica",
+      "location": "Altar de la grieta espacial", "trigger": "llegar_al_altar",
+      "unityScene": "A3_Grieta_Espacial", "spawn": "altar", "actors": ["fler", "lefia"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "a3_c09_d01" }],
+      "notes": "Dos glifos imposibles flotan sobre el altar. Solo uno puede grabarse en la Aguja de Fler."
+    },
+    {
+      "id": "a3_c09_fisura", "chapter": "9", "title": "Fisura Gravitacional", "format": "3D_conversacion",
+      "location": "Altar de la grieta espacial", "trigger": "elegir_fisura",
+      "unityScene": "A3_Grieta_Espacial", "spawn": "altar", "actors": ["fler", "lefia"],
+      "steps": [
+        { "type": "GiveNotch", "item": "muesca_espacial", "special": "fisura_gravitacional", "name": "Fisura Gravitacional", "margin": "Pentagon", "crest": "Spiral", "ink": "tinta_espacial", "slot": 4 },
+        { "type": "Dialogue", "dialogueId": "a3_c09_d02" },
+        { "type": "SetFlag", "flag": "a3_espacial_elegido" },
+        { "type": "StartQuest", "quest": "q_a3_c10_nidos" },
+        { "type": "Autosave" }
+      ],
+      "notes": "El espacio se pliega hacia un punto."
+    },
+    {
+      "id": "a3_c09_teletransporte", "chapter": "9", "title": "Teletransporte Absoluto", "format": "3D_conversacion",
+      "location": "Altar de la grieta espacial", "trigger": "elegir_teletransporte",
+      "unityScene": "A3_Grieta_Espacial", "spawn": "altar", "actors": ["fler", "lefia"],
+      "steps": [
+        { "type": "GiveNotch", "item": "muesca_espacial", "special": "teletransporte_absoluto", "name": "Teletransporte Absoluto", "margin": "Pentagon", "crest": "Point", "ink": "tinta_espacial", "slot": 4 },
+        { "type": "Dialogue", "dialogueId": "a3_c09_d02" },
+        { "type": "SetFlag", "flag": "a3_espacial_elegido" },
+        { "type": "StartQuest", "quest": "q_a3_c10_nidos" },
+        { "type": "Autosave" }
+      ],
+      "notes": "Fler aparece al otro lado del altar sin haber dado un paso."
+    },
+    {
+      "id": "a3_c11_traicion", "chapter": "11", "title": "La traición de los registros", "format": "2D_transicion",
+      "location": "Hangar de Serafina, de noche", "trigger": "volver_de_los_nidos",
+      "unityScene": "A3_T03_TraicionRegistros", "background": "bg_a3_t03_hangar_noche",
+      "actors": ["fler", "serafina", "lefia"],
+      "setup": [{ "actor": "fler", "position": "centro_izquierda", "facing": "derecha" }, { "actor": "serafina", "position": "derecha", "facing": "izquierda" }, { "actor": "lefia", "position": "fuera" }],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.0 },
+        { "type": "Dialogue", "dialogueId": "a3_c11_d01" },
+        { "type": "MoveActor", "actor": "lefia", "to": "izquierda", "duration": 1.2 },
+        { "type": "Dialogue", "dialogueId": "a3_c11_d02" },
+        { "type": "SetFlag", "flag": "a3_ojo_tormenta_abierto" },
+        { "type": "StartQuest", "quest": "q_a3_c12_vespera" },
+        { "type": "FadeOut", "duration": 0.8 },
+        { "type": "LoadScene", "scene": "A3_Porres", "spawn": "hangar" }
+      ],
+      "notes": "Primera sospecha seria sobre Lefia. Serafina habla en voz baja; Lefia llega y la conversación se corta."
+    },
+    {
+      "id": "a3_c12_vespera", "chapter": "12", "title": "Lady Vespera", "format": "3D_cinematica",
+      "location": "El ojo de la tormenta", "trigger": "entrar_en_el_ojo",
+      "unityScene": "A3_Llanuras_Tormenta", "spawn": "ojo", "actors": ["fler", "lefia", "vespera"],
+      "steps": [
+        { "type": "ShowActor", "actor": "vespera" },
+        { "type": "Dialogue", "dialogueId": "a3_c12_d01" },
+        { "type": "HideActor", "actor": "vespera" },
+        { "type": "SetFlag", "flag": "a3_vespera_iniciada" }
+      ],
+      "notes": "Plataformas flotantes en el centro de la tormenta. Vespera flota y dirige los rayos."
+    },
+    {
+      "id": "a3_c12_tercera_lente", "chapter": "12", "title": "La tercera lente", "format": "2D_transicion",
+      "location": "El ojo de la tormenta, en calma", "trigger": "derrotar_a_vespera",
+      "unityScene": "A3_T04_TerceraLente", "background": "bg_a3_t04_ojo_calma",
+      "actors": ["fler", "lefia", "vespera"],
+      "setup": [{ "actor": "fler", "position": "izquierda", "facing": "derecha" }, { "actor": "lefia", "position": "centro_izquierda", "facing": "derecha" }, { "actor": "vespera", "position": "derecha", "facing": "izquierda" }],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.0 },
+        { "type": "Dialogue", "dialogueId": "a3_c12_d02" },
+        { "type": "HideActor", "actor": "vespera" },
+        { "type": "GiveItem", "item": "lente_resonancia_3" },
+        { "type": "SetFlag", "flag": "a3_tercera_lente_obtenida" },
+        { "type": "FadeOut", "duration": 1.2 },
+        { "type": "LoadScene", "scene": "a3_c13_ubicacion_hidros" }
+      ],
+      "notes": "Vespera se deja caer entre las nubes; deja la lente sobre la plataforma."
+    },
+    {
+      "id": "a3_c13_ubicacion_hidros", "chapter": "13", "title": "La ubicación de Hidros", "format": "2D_transicion",
+      "location": "Mirador más alto de Porres", "trigger": "completar_a3_c12",
+      "unityScene": "A3_T05_UbicacionHidros", "background": "bg_a3_t05_mirador",
+      "actors": ["fler", "lefia", "serafina"],
+      "setup": [{ "actor": "fler", "position": "centro", "facing": "derecha" }, { "actor": "lefia", "position": "izquierda", "facing": "derecha" }, { "actor": "serafina", "position": "derecha", "facing": "izquierda" }],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.0 },
+        { "type": "Dialogue", "dialogueId": "a3_c13_d01" },
+        { "type": "SetFlag", "flag": "acto3_completado" },
+        { "type": "SetFlag", "flag": "acto4_desbloqueado" },
+        { "type": "Autosave" },
+        { "type": "FadeOut", "duration": 2.0 },
+        { "type": "Title", "text": "Fin del Acto 3\n<size=20>La Aguja, completa, señala la frontera helada de Hidros</size>", "duration": 4.0 },
+        { "type": "LoadScene", "scene": "A3_Porres", "spawn": "plaza_alta" }
+      ],
+      "notes": "Las tres lentes giran y la Aguja traza un punto exacto en el norte helado. Lefia sonríe un instante de más."
+    }
+  ],
+  "dialogues": [
+    { "id": "a3_c01_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "sorprendida", "text": "¡Las corrientes nos suben solas! No gasto apenas maná." },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "El viento de tormenta empuja hacia arriba. Úsalo y guarda el maná para cuando no lo haya." },
+        { "speakerId": "fler", "expression": "curiosa", "text": "¿Y aquello que cuelga entre las nubes es una ciudad?" },
+        { "speakerId": "lefia", "expression": "neutral", "text": "Porres. Sus plataformas se sostienen con corrientes, igual que nosotras ahora." }
+      ] },
+    { "id": "a3_c01_d02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_c01_ascenso", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "lefia", "expression": "neutral", "text": "Esas columnas brillantes son corrientes ascendentes. Entra en una y te subirá, aunque no vueles." },
+        { "speakerId": "lefia", "expression": "neutral", "text": "La plaza alta está arriba. Serafina tiene su hangar allí." }
+      ] },
+    { "id": "a3_c02_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_c03_licencia", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "serafina", "expression": "feliz", "text": "¡La hija de Guilhem, viva y de una pieza! Serafina, del Cielo. Bienvenida a la ciudad que no toca el suelo." },
+        { "speakerId": "fler", "expression": "feliz", "text": "Tu carta llegó a Cilic. Dijiste que conociste a mi padre." },
+        { "speakerId": "serafina", "expression": "seria", "text": "Me ayudó a reparar las corrientes de la torre. Hace doce años. Hablaba de ti todo el tiempo." },
+        { "speakerId": "serafina", "expression": "neutral", "text": "¿Y tu acompañante? ...Tu cara me suena, maga." },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Tengo una cara muy corriente. Lefia, para servirte." },
+        { "speakerId": "serafina", "expression": "neutral", "text": "Mm. Primero lo primero: aquí nadie vuela sin licencia. Atraviesa mis seis anillos y hablamos." }
+      ] },
+    { "id": "a3_c03_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_c03_licencia", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "serafina", "expression": "feliz", "text": "¡No te has estrellado ni una vez! Aquí tienes tu licencia." },
+        { "speakerId": "serafina", "expression": "neutral", "text": "Tu padre arregló la torre de corrientes. Hoy vuelve a fallar: tres sellos de viento están apagados." },
+        { "speakerId": "serafina", "expression": "neutral", "text": "Toma tinta de vendaval y una muesca. Traza algo de viento y enciende los sellos." }
+      ] },
+    { "id": "serafina_charla", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "serafina", "expression": "neutral", "text": "Si te quedas sin maná en el aire, busca una corriente. Las corrientes no cobran." }] },
+    { "id": "a3_c04_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_c04_torre", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "sorprendida", "text": "Desde aquí se ve todo... Y allí, al norte, la tormenta gira como un ojo." },
+        { "speakerId": "lefia", "expression": "pensativa", "text": "El ojo de la tormenta. Nadie entra ahí por gusto. Volvamos con Serafina." }
+      ] },
+    { "id": "a3_c05_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_c05_mejora", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "serafina", "expression": "feliz", "text": "Torre encendida. Te debo algo: rehago tu equipo para las alturas." },
+        { "speakerId": "serafina", "expression": "neutral", "text": "Necesito dos hilos de tormenta de las llanuras y dos núcleos de corriente de las aves de la torre." }
+      ] },
+    { "id": "q_a3_mejora_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_c05_mejora", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "serafina", "expression": "neutral", "text": "Dos hilos de tormenta, dos núcleos de corriente. Las mariposas eléctricas y las aves te los darán." }] },
+    { "id": "q_a3_mejora_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_c05_mejora", "flagsOnFinish": ["a3_mejora_completa"],
+      "lines": [
+        { "speakerId": "serafina", "expression": "feliz", "text": "Túnica de tormenta, sombrero de vigía y mis botas viejas. Vuelan con la mitad de maná. Cuídalas." },
+        { "speakerId": "fler", "expression": "feliz", "text": "¿Tus botas? Serafina, no puedo..." },
+        { "speakerId": "serafina", "expression": "seria", "text": "Puedes. Tu padre me dio mucho más. Equípalas con [E]." }
+      ] },
+    { "id": "a3_c06_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "sorprendida", "text": "La Aguja tiembla... señala a dos sitios. Al archivo de la ciudad, y a esa grieta que hay en el cielo." },
+        { "speakerId": "serafina", "expression": "seria", "text": "El archivo guarda copias de los registros de la Guardia. Y la grieta... nadie se acerca a la grieta." },
+        { "speakerId": "lefia", "expression": "neutral", "text": "Empieza por el archivo. Los papeles no muerden." }
+      ] },
+    { "id": "q_a3_archivo_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_c07_archivo", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_archivero_porres", "expression": "", "text": "Los legajos sobre esa organización están desperdigados por las estanterías altas. Tres, si no recuerdo mal." }] },
+    { "id": "a3_c07_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_c07_archivo", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "sorprendida", "text": "Mutwill aparece aquí hace treinta años. Siempre tres comandantes. Y una fundadora que firma solo «A.»." },
+        { "speakerId": "npc_archivero_porres", "expression": "", "text": "Treinta años y ni la Guardia lo sabía. Alguien se ha tomado muchas molestias en que nadie atara cabos." },
+        { "speakerId": "lefia", "expression": "pensativa", "text": "Una inicial no dice mucho. La mitad de los magos del continente firman con iniciales." },
+        { "speakerId": "fler", "expression": "decidida", "text": "Puede. Pero la Aguja también señalaba la grieta. Vamos allí." }
+      ] },
+    { "id": "archivero_charla", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_archivero_porres", "expression": "", "text": "Silencio en el archivo, por favor. Las corrientes ya hacen bastante ruido." }] },
+    { "id": "a3_c08_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_c08_grieta", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "lefia", "expression": "seria", "text": "El espacio se dobla aquí. Esas anomalías alimentan a los guardianes: ciérralas con cualquier hechizo." }
+      ] },
+    { "id": "a3_c09_d01", "requiredFlags": [], "blockedByFlags": ["a3_espacial_elegido"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "sorprendida", "text": "Dos glifos que no son de ningún margen ni cresta... La Aguja vibra con los dos." },
+        { "speakerId": "lefia", "expression": "seria", "text": "Magia espacial. Solo podrás grabar uno: el otro se desvanecerá para siempre. Elige con calma." },
+        { "speakerId": "fler", "expression": "decidida", "text": "...",
+          "choices": [
+            { "text": "Fisura Gravitacional", "nextLine": 3, "setFlag": "a3_eleccion_fisura" },
+            { "text": "Teletransporte Absoluto", "nextLine": 4, "setFlag": "a3_eleccion_teletransporte" }
+          ] },
+        { "speakerId": "fler", "expression": "decidida", "text": "La fisura. Que el espacio venga a mí.", "endsDialogue": true },
+        { "speakerId": "fler", "expression": "decidida", "text": "El teletransporte. Ir donde haga falta, sin paredes.", "endsDialogue": true }
+      ] },
+    { "id": "a3_c09_d02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "lefia", "expression": "pensativa", "text": "Está grabado en una muesca de la bolsa, espacio [5]. No hay otra igual en el mundo." },
+        { "speakerId": "lefia", "expression": "calculadora", "text": "Interesante elección." },
+        { "speakerId": "fler", "expression": "curiosa", "text": "¿Interesante?" },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Dice mucho de ti. Vamos: Serafina querrá saber qué has encontrado." }
+      ] },
+    { "id": "a3_c10_aviso", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_c10_nidos", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "serafina", "expression": "seria", "text": "Las llanuras de tormenta están plagadas de mariposas eléctricas. Mutwill las caza por su hilo. Despeja la ruta de los nidos." }] },
+    { "id": "a3_c11_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "serafina", "expression": "seria", "text": "Fler, en voz baja. He comparado tu expediente de la Guardia con las copias del archivo." },
+        { "speakerId": "serafina", "expression": "seria", "text": "Alguien reescribió el informe del robo. Las páginas falsas usan una tinta rara: umbra mezclada con polvo de luz." },
+        { "speakerId": "fler", "expression": "preocupada", "text": "Ese brillo verde oscuro... El escudo que me salvó en Lodes tenía ese mismo color." },
+        { "speakerId": "serafina", "expression": "seria", "text": "Esa mezcla solo la enseñaba una escuela antigua. No digo nada más. Solo... ten los ojos abiertos." }
+      ] },
+    { "id": "a3_c11_d02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_c12_vespera", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "lefia", "expression": "neutral", "text": "¿Secretos de aviadoras? Os he oído hablar de tintas." },
+        { "speakerId": "fler", "expression": "preocupada", "text": "Lefia... ¿qué tinta usaste en Lodes, en el escudo?" },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Umbra y luz. Muchos magos de mi generación la usan; es estable. ¿Por qué?" },
+        { "speakerId": "fler", "expression": "neutral", "text": "...Por nada. Curiosidad." },
+        { "speakerId": "serafina", "expression": "neutral", "text": "Basta de tintas. El ojo de la tormenta se ha abierto: la comandante Vespera está allí. Id ya." }
+      ] },
+    { "id": "a3_c12_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_c12_vespera", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "vespera", "expression": "neutral", "text": "La pequeña calígrafa. Balthazar cayó, Kaelen se ahogó en su hambre. Y aun así vienes." },
+        { "speakerId": "fler", "expression": "decidida", "text": "Vengo por la tercera lente, y por mi padre." },
+        { "speakerId": "vespera", "expression": "amenazante", "text": "Tu padre. Qué tierno. Esta tormenta te enseñará cuánto pesa el cielo." },
+        { "speakerId": "lefia", "expression": "seria", "text": "Fler, las plataformas no aguantarán. ¡Usa las corrientes cuando caiga el suelo!" }
+      ] },
+    { "id": "a3_vespera_fase2", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "vespera", "expression": "amenazante", "text": "¡Que se rompa el suelo! ¡Vuela, si sabes!" }] },
+    { "id": "a3_vespera_fase3", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "vespera", "expression": "amenazante", "text": "¡Rayo y viento, a mí!" }] },
+    { "id": "a3_c12_d02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "vespera", "expression": "derrotado", "text": "Tres lentes... en manos de la niña. Era justo lo que ella quería." },
+        { "speakerId": "fler", "expression": "enfadada", "text": "¿Ella? ¿Quién? ¡Responde!" },
+        { "speakerId": "vespera", "expression": "derrotado", "text": "Mírala bien la próxima vez que te sonría." },
+        { "speakerId": "lefia", "expression": "seria", "text": "¡Fler, se deja caer! ...Se ha perdido entre las nubes. Ha dejado la lente." }
+      ] },
+    { "id": "a3_c13_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "sorprendida", "text": "Las tres lentes giran juntas... La Aguja ya no tiembla. Marca un punto exacto, al norte: Hidros." },
+        { "speakerId": "serafina", "expression": "seria", "text": "La frontera helada. Allí no llegan las corrientes. Tendrás que ir a pie y con cuidado." },
+        { "speakerId": "lefia", "expression": "calculadora", "text": "Por fin." },
+        { "speakerId": "fler", "expression": "curiosa", "text": "¿Lefia?" },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Por fin sabemos dónde está tu padre. Después de tanto camino... me alegro por ti, Fler." },
+        { "speakerId": "fler", "expression": "decidida", "text": "Voy a buscarlo. Y esta vez, sin rodeos." }
+      ] },
+
+    { "id": "q_a3_nidos_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_nidos_tormenta", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_vigia_tormenta", "expression": "", "text": "Tres nidos de tormenta y un alfa que los protege. Destrúyelos y el hilo que dejen es tuyo.",
+        "choices": [{ "text": "Destruiré los nidos", "nextLine": -1, "setFlag": "q_a3_nidos_activa", "startQuestId": "q_a3_nidos_tormenta" }, { "text": "Ahora no", "nextLine": -1 }] }] },
+    { "id": "q_a3_nidos_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_nidos_tormenta", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_vigia_tormenta", "expression": "", "text": "Los nidos brillan en las rocas del este. El alfa aparece cuando rompes el último." }] },
+    { "id": "q_a3_nidos_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_nidos_tormenta", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_vigia_tormenta", "expression": "", "text": "Las llanuras respiran. Llévate este hilo refinado; el alfa lo tejía para sí." }] },
+    { "id": "q_a3_nidos_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_nidos_tormenta", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_vigia_tormenta", "expression": "", "text": "Sin nidos, las tormentas son solo tormentas." }] },
+    { "id": "vigia_tormenta_charla", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_vigia_tormenta", "expression": "", "text": "Las mariposas eléctricas parecen bonitas hasta que te rozan." }] },
+
+    { "id": "q_a3_ave_d01", "requiredFlags": ["a3_licencia_superada"], "blockedByFlags": [], "relatedQuestId": "q_a3_ave_rota", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_mecanico_porres", "expression": "", "text": "Un ave enorme rompe las corrientes de la torre a picotazos. Si la cazas, las rutas volverán a ser seguras.",
+        "choices": [{ "text": "Cazaré el ave", "nextLine": -1, "setFlag": "q_a3_ave_activa", "startQuestId": "q_a3_ave_rota" }, { "text": "Ahora no", "nextLine": -1 }] }] },
+    { "id": "q_a3_ave_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_ave_rota", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_mecanico_porres", "expression": "", "text": "Anida en lo alto de la torre. Vuela alto y apunta bien." }] },
+    { "id": "q_a3_ave_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_ave_rota", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_mecanico_porres", "expression": "", "text": "¡Las corrientes vuelven a fluir rectas! Toma estos núcleos refinados." }] },
+    { "id": "q_a3_ave_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_ave_rota", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_mecanico_porres", "expression": "", "text": "Ahora ajusto las corrientes con una mano y con la otra me tomo un té." }] },
+
+    { "id": "q_a3_cristales_d01", "requiredFlags": ["a3_licencia_superada"], "blockedByFlags": [], "relatedQuestId": "q_a3_cristales_altura", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_minera_altura", "expression": "", "text": "Hay cristales de maná en las plataformas sueltas, alrededor de la ciudad. Yo ya no tengo edad para volar. ¿Me traes cuatro?",
+        "choices": [{ "text": "Traeré los cristales", "nextLine": -1, "setFlag": "q_a3_cristales_activa", "startQuestId": "q_a3_cristales_altura" }, { "text": "Ahora no", "nextLine": -1 }] }] },
+    { "id": "q_a3_cristales_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_cristales_altura", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_minera_altura", "expression": "", "text": "Cuatro cristales. Las plataformas brillan de noche, y de día... bueno, búscalas." }] },
+    { "id": "q_a3_cristales_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_cristales_altura", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_minera_altura", "expression": "", "text": "¡Preciosos! Ten, reactivos y monedas: un trato justo entre gente de altura." }] },
+    { "id": "q_a3_cristales_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_cristales_altura", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_minera_altura", "expression": "", "text": "Con esos cristales iluminaremos media plaza." }] },
+
+    { "id": "q_a3_santuario_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_santuario", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_custodio_santuario", "expression": "", "text": "El santuario guarda polvo de luz, pero sus sellos de viento se apagaron. Enciéndelos y el espejo hará el resto.",
+        "choices": [{ "text": "Encenderé los sellos", "nextLine": -1, "setFlag": "", "startQuestId": "q_a3_santuario" }, { "text": "Ahora no", "nextLine": -1 }] }] },
+    { "id": "q_a3_santuario_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_santuario", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_custodio_santuario", "expression": "", "text": "Tres sellos de viento, luego el espejo. El viento abre; la luz decide." }] },
+    { "id": "q_a3_santuario_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_santuario", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_custodio_santuario", "expression": "", "text": "El santuario vuelve a brillar. Tómalo: polvo de luz, el que nadie había podido recoger en años." }] },
+    { "id": "q_a3_santuario_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_santuario", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_custodio_santuario", "expression": "", "text": "La luz contra la sombra, siempre. Recuérdalo." }] },
+
+    { "id": "q_a3_respira_d01", "requiredFlags": ["a3_archivo_leido"], "blockedByFlags": [], "relatedQuestId": "q_a3_grieta_respira", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_investigadora_grieta", "expression": "", "text": "La grieta respira: abre y cierra pequeñas anomalías. Ciérralas y vence a su guardián; te daré algo único.",
+        "choices": [{ "text": "Cerraré las anomalías", "nextLine": -1, "setFlag": "q_a3_respira_activa", "startQuestId": "q_a3_grieta_respira" }, { "text": "Ahora no", "nextLine": -1 }] }] },
+    { "id": "q_a3_respira_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_grieta_respira", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_investigadora_grieta", "expression": "", "text": "Tres anomalías pequeñas al oeste. El guardián despierta con la última." }] },
+    { "id": "q_a3_respira_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_grieta_respira", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_investigadora_grieta", "expression": "", "text": "Un fragmento de anomalía. No hay otro igual: no lo vendas, no lo pierdas." }] },
+    { "id": "q_a3_respira_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_grieta_respira", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_investigadora_grieta", "expression": "", "text": "La grieta duerme. Por ahora." }] },
+
+    { "id": "q_a3_prueba_d01", "requiredFlags": ["a3_licencia_superada"], "blockedByFlags": [], "relatedQuestId": "q_a3_prueba_serafina", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "serafina", "expression": "feliz", "text": "¿Te crees buena piloto? Ocho anillos en lo más alto de Porres. Si los cruzas todos, te daré algo de mi taller.",
+        "choices": [{ "text": "Acepto la prueba", "nextLine": -1, "setFlag": "q_a3_prueba_activa", "startQuestId": "q_a3_prueba_serafina" }, { "text": "Ahora no", "nextLine": -1 }] }] },
+    { "id": "q_a3_prueba_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_prueba_serafina", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "serafina", "expression": "neutral", "text": "Los anillos altos están sobre la plaza. Usa las corrientes para ahorrar maná." }] },
+    { "id": "q_a3_prueba_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_prueba_serafina", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "serafina", "expression": "feliz", "text": "¡Ja! Igual que tu padre, que nunca supo aterrizar pero volaba como nadie. Toma, te lo has ganado." }] },
+    { "id": "q_a3_prueba_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a3_prueba_serafina", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "serafina", "expression": "neutral", "text": "Cuando vuelvas de Hidros, haremos una carrera. Tu padre incluido." }] },
+
+    { "id": "lefia_a3_charla_1", "requiredFlags": [], "blockedByFlags": ["a3_licencia_superada"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Serafina es de las que miran mucho. Haz los anillos y la tendrás de tu parte." }] },
+    { "id": "lefia_a3_charla_2", "requiredFlags": ["a3_licencia_superada"], "blockedByFlags": ["a3_espacial_elegido"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "lefia", "expression": "neutral", "text": "Torre, archivo, grieta... La Aguja nos está guiando bien. Muy bien." }] },
+    { "id": "lefia_a3_charla_3", "requiredFlags": ["a3_espacial_elegido"], "blockedByFlags": ["a3_tercera_lente_obtenida"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "lefia", "expression": "pensativa", "text": "Has estado callada desde que hablaste con Serafina. ¿Te preocupa algo?" }] },
+    { "id": "lefia_a3_charla_4", "requiredFlags": ["a3_tercera_lente_obtenida"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Hidros nos espera. Prepárate bien: el frío no perdona a nadie." }] },
+
+    { "id": "amb_porres_01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_porres1", "expression": "", "text": "Aquí los niños aprenden a volar antes que a andar. Bueno, casi." }] },
+    { "id": "amb_porres_02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_porres2", "expression": "", "text": "Las tormentas del norte llevan meses sin calmarse. Dicen que alguien las alimenta." }] },
+    { "id": "amb_porres_03", "requiredFlags": ["a3_tercera_lente_obtenida"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_porres2", "expression": "", "text": "¡El ojo de la tormenta se ha cerrado! Hoy se ve el sol por primera vez en semanas." }] },
+    { "id": "amb_porres_tendero", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_tendero_porres", "expression": "", "text": "Núcleos, hilos, tintas de altura. Todo atado, que aquí arriba se vuela." }] },
+    { "id": "amb_mecanico", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_mecanico_porres", "expression": "", "text": "Sin licencia, ni te acerques a mis corrientes." }] },
+    { "id": "amb_minera", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_minera_altura", "expression": "", "text": "Cuando tengas licencia, vuelve. Tengo un trabajo para alguien con alas." }] }
+  ]
+}

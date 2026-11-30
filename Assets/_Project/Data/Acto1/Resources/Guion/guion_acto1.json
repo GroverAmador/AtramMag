@@ -1,0 +1,645 @@
+{
+  "scenes": [
+    {
+      "id": "a1_c01_la_carta", "chapter": "1", "title": "La carta", "format": "2D_transicion",
+      "location": "Cubierta del barco rumbo al continente", "trigger": "inicio_del_juego",
+      "unityScene": "A1_T01_LaCarta", "background": "bg_a1_t01_barco",
+      "actors": ["fler"], "setup": [{ "actor": "fler", "position": "centro_izquierda", "facing": "derecha" }],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.5 },
+        { "type": "Title", "text": "Acto 1\n<size=20>El juicio y la sombra de la Guardia</size>", "duration": 3.0 },
+        { "type": "GiveItem", "item": "carta_guilhem" },
+        { "type": "GiveItem", "item": "aguja_sangre" },
+        { "type": "Dialogue", "dialogueId": "a1_c01_d01" },
+        { "type": "FadeOut", "duration": 1.0 },
+        { "type": "LoadScene", "scene": "a1_c02_llegada_lodes" }
+      ],
+      "notes": "Atardecer en alta mar. Sonido de olas y gaviotas. Fler observa el continente con la carta arrugada de su padre."
+    },
+    {
+      "id": "a1_c02_llegada_lodes", "chapter": "2", "title": "Llegada a Lodes", "format": "3D_conversacion",
+      "location": "Muelle principal de Lodes", "trigger": "al_desembarcar",
+      "unityScene": "A1_Lodes_Puerto", "spawn": "muelle",
+      "actors": ["fler", "npc_marinero"],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.0 },
+        { "type": "Dialogue", "dialogueId": "a1_c02_d01" },
+        { "type": "SetFlag", "flag": "a1_tutorial_movimiento_completado" },
+        { "type": "StartQuest", "quest": "q_a1_c02_llegada" },
+        { "type": "Autosave" }
+      ],
+      "notes": "Bullicio de puerto. El marinero ayuda a desembarcar a Fler. Tutorial de movimiento e interacción."
+    },
+    {
+      "id": "a1_c03_la_bestia_descontrolada", "chapter": "3", "title": "La bestia descontrolada", "format": "3D_cinematica",
+      "location": "Plaza exterior del puerto de Lodes", "trigger": "acercarse_a_la_salida_del_puerto",
+      "unityScene": "A1_Lodes_Puerto", "spawn": "plaza",
+      "actors": ["fler", "lefia_rescate"],
+      "steps": [
+        { "type": "Dialogue", "dialogueId": "a1_c03_d01" },
+        { "type": "ShowActor", "actor": "lefia_rescate" },
+        { "type": "Dialogue", "dialogueId": "a1_c03_d02" },
+        { "type": "GiveNotch", "item": "muesca_lefia", "margin": "Circle", "crest": "Point", "ink": "tinta_base", "name": "Descarga de Lefia", "slot": 0 },
+        { "type": "SetFlag", "flag": "a1_tutorial_combate_iniciado" },
+        { "type": "StartQuest", "quest": "q_a1_c03_bestia" }
+      ],
+      "notes": "Aparece una Criatura de Maná alterada. Lefia interviene con un hechizo defensivo, presta a Fler una muesca ya grabada y la guía en el combate."
+    },
+    {
+      "id": "a1_c04_la_maga_desconocida", "chapter": "4", "title": "La maga desconocida", "format": "2D_transicion",
+      "location": "Plaza de Lodes (tras el combate)", "trigger": "derrotar_bestia_lodes",
+      "unityScene": "A1_T02_LaMagaDesconocida", "background": "bg_a1_t02_plaza_lodes",
+      "actors": ["fler", "lefia"],
+      "setup": [{ "actor": "fler", "position": "izquierda" }, { "actor": "lefia", "position": "derecha" }],
+      "steps": [
+        { "type": "FadeIn", "duration": 0.8 },
+        { "type": "Dialogue", "dialogueId": "a1_c04_d01" },
+        { "type": "SetFlag", "flag": "a1_lefia_se_une" },
+        { "type": "StartQuest", "quest": "q_a1_c05_rumores" },
+        { "type": "FadeOut", "duration": 0.8 },
+        { "type": "LoadScene", "scene": "A1_Lodes_Puerto", "spawn": "plaza" }
+      ],
+      "notes": "Lefia examina la Aguja de Sangre con curiosidad contenida y muestra saber demasiado sobre ella."
+    },
+    {
+      "id": "a1_c05_rumores_guilhem", "chapter": "5", "title": "Rumores sobre Guilhem", "format": "3D_conversacion",
+      "location": "Mercado de Lodes", "trigger": "completar_q_a1_c05_rumores",
+      "unityScene": "A1_Lodes_Puerto", "spawn": "mercado",
+      "actors": ["fler", "lefia"],
+      "steps": [
+        { "type": "Dialogue", "dialogueId": "a1_c05_fin" },
+        { "type": "SetFlag", "flag": "a1_rumores_recolectados" },
+        { "type": "StartQuest", "quest": "q_a1_c06_camino" },
+        { "type": "Autosave" }
+      ],
+      "notes": "Fler y Lefia reúnen lo que han oído: opiniones divididas entre alquimista brillante y prófugo peligroso. Deciden ir a Liverz."
+    },
+    {
+      "id": "a1_c06_camino_a_liverz", "chapter": "6", "title": "El camino a la capital", "format": "3D_conversacion",
+      "location": "Camino Real entre Lodes y Liverz", "trigger": "cruzar_la_puerta_norte_de_lodes",
+      "unityScene": "A1_Camino_Liverz", "spawn": "desde_lodes",
+      "actors": ["fler", "lefia"],
+      "steps": [
+        { "type": "Dialogue", "dialogueId": "a1_c06_d01" }
+      ],
+      "notes": "Camino rural con patrullas. Lefia habla de reactivos y destilación."
+    },
+    {
+      "id": "a1_c07_la_detencion", "chapter": "7", "title": "La detención", "format": "2D_transicion",
+      "location": "Puerta Principal de Liverz", "trigger": "llegar_a_las_puertas_de_liverz",
+      "unityScene": "A1_T03_Detencion", "background": "bg_a1_t03_puerta_liverz",
+      "actors": ["fler", "lefia", "npc_guardia_puerta", "npc_guardia_mago"],
+      "setup": [
+        { "actor": "fler", "position": "centro_izquierda", "facing": "derecha" },
+        { "actor": "lefia", "position": "izquierda", "facing": "derecha" },
+        { "actor": "npc_guardia_puerta", "position": "derecha", "facing": "izquierda" },
+        { "actor": "npc_guardia_mago", "position": "fuera" }
+      ],
+      "steps": [
+        { "type": "FadeIn", "duration": 0.5 },
+        { "type": "Dialogue", "dialogueId": "a1_c07_d01" },
+        { "type": "MoveActor", "actor": "npc_guardia_mago", "to": "centro_derecha", "duration": 0.8 },
+        { "type": "Dialogue", "dialogueId": "a1_c07_d02" },
+        { "type": "MoveActor", "actor": "fler", "to": "fuera", "duration": 1.6 },
+        { "type": "FadeOut", "duration": 0.8 },
+        { "type": "LoadScene", "scene": "a1_c08_el_interrogatorio" }
+      ],
+      "notes": "Un arco reflectante de la Guardia Mágica reacciona a la firma rúnica de Fler. Arresto repentino pero ordenado."
+    },
+    {
+      "id": "a1_c08_el_interrogatorio", "chapter": "8", "title": "El interrogatorio", "format": "2D_transicion",
+      "location": "Cuartel General de la Guardia Mágica", "trigger": "inicio_escena_cuartel",
+      "unityScene": "A1_T04_Interrogatorio", "background": "bg_a1_t04_sala_interrogatorio",
+      "actors": ["fler", "vaelen"],
+      "setup": [{ "actor": "fler", "position": "izquierda" }, { "actor": "vaelen", "position": "derecha" }],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.0 },
+        { "type": "Dialogue", "dialogueId": "a1_c08_d01" },
+        { "type": "SetFlag", "flag": "a1_pacto_vaelen_aceptado" },
+        { "type": "GiveItem", "item": "orden_investigacion" },
+        { "type": "StartQuest", "quest": "q_a1_encontrar_guilhem" },
+        { "type": "StartQuest", "quest": "q_a1_c09_libreta" },
+        { "type": "FadeOut", "duration": 1.0 },
+        { "type": "LoadScene", "scene": "A1_Liverz", "spawn": "cuartel" }
+      ],
+      "notes": "Vaelen interroga a Fler, explica la acusación y ofrece libertad condicional a cambio de cooperación."
+    },
+    {
+      "id": "a1_c08_reencuentro", "chapter": "8", "title": "Fuera del cuartel", "format": "3D_conversacion",
+      "location": "Puerta del cuartel de la Guardia (Liverz)", "trigger": "salir_del_cuartel",
+      "unityScene": "A1_Liverz", "spawn": "cuartel",
+      "actors": ["fler", "lefia"],
+      "steps": [
+        { "type": "Dialogue", "dialogueId": "a1_c08_reencuentro_d01" },
+        { "type": "Autosave" }
+      ],
+      "notes": "Lefia espera a Fler en la puerta del cuartel. Pista sutil: la dejaron pasar sin problemas."
+    },
+    {
+      "id": "a1_c09_la_primera_libreta", "chapter": "9", "title": "La primera libreta", "format": "3D_conversacion",
+      "location": "Taller de Alquimia de la Guardia Mágica", "trigger": "entrar_al_taller_de_liverz",
+      "unityScene": "A1_Liverz", "spawn": "taller",
+      "actors": ["fler", "npc_instructor"],
+      "steps": [
+        { "type": "ClearFlag", "flag": "muesca_equipada" },
+        { "type": "Dialogue", "dialogueId": "a1_c09_d01" },
+        { "type": "GiveItem", "item": "tinta_base", "count": 1 },
+        { "type": "GiveItem", "item": "muesca_blanco", "count": 1 },
+        { "type": "GiveItem", "item": "papel_conjuro", "count": 1 },
+        { "type": "GiveItem", "item": "piedra_farita", "count": 1 },
+        { "type": "SetFlag", "flag": "a1_libreta_entregada" }
+      ],
+      "notes": "El Maestro Mael entrega la libreta de trazado, la primera tinta (solo da para un hechizo) y una muesca en blanco; la herrería del taller queda disponible."
+    },
+    {
+      "id": "a1_c10_la_primera_pista_mutwill", "chapter": "10", "title": "La sombra de Mutwill", "format": "3D_conversacion",
+      "location": "Plaza Central de Liverz", "trigger": "salir_del_taller",
+      "unityScene": "A1_Liverz", "spawn": "plaza",
+      "actors": ["fler", "lefia", "vaelen"],
+      "steps": [
+        { "type": "Dialogue", "dialogueId": "a1_c10_d01" },
+        { "type": "SetFlag", "flag": "a1_pista_mutwill_desbloqueada" },
+        { "type": "StartQuest", "quest": "q_a1_c11_oleadas" },
+        { "type": "Autosave" }
+      ],
+      "notes": "Un informe de emergencia llega a Vaelen: un puesto de investigación ha sido atacado por encapuchados con insignias desconocidas."
+    },
+    {
+      "id": "a1_c11_llegada_puesto", "chapter": "11", "title": "El puesto en llamas", "format": "3D_conversacion",
+      "location": "Puesto de Investigación de las Afueras", "trigger": "llegar_al_puesto",
+      "unityScene": "A1_Puesto_Investigacion", "spawn": "entrada",
+      "actors": ["fler", "lefia"],
+      "steps": [
+        { "type": "Dialogue", "dialogueId": "a1_c11_llegada_d01" },
+        { "type": "SetFlag", "flag": "a1_puesto_oleadas" }
+      ],
+      "notes": "Humo, tiendas quemadas y miembros de Mutwill registrando el puesto. Primer combate contra Mutwill."
+    },
+    {
+      "id": "a1_c11_asalto_puesto_investigacion", "chapter": "11", "title": "Asalto al Puesto de Investigación", "format": "3D_cinematica",
+      "location": "Arena central del puesto", "trigger": "superar_oleadas_y_entrar_en_la_arena",
+      "unityScene": "A1_Puesto_Investigacion", "spawn": "arena",
+      "actors": ["fler", "lefia", "mutwill_cmd1"],
+      "steps": [
+        { "type": "ShowActor", "actor": "mutwill_cmd1" },
+        { "type": "Dialogue", "dialogueId": "a1_c11_d01" },
+        { "type": "HideActor", "actor": "mutwill_cmd1" },
+        { "type": "SetFlag", "flag": "a1_jefe_mutwill_cmd1_iniciado" },
+        { "type": "StartQuest", "quest": "q_a1_c11_balthazar" }
+      ],
+      "notes": "Combate de jefe contra Balthazar, teniente de Mutwill. Estructuras en llamas."
+    },
+    {
+      "id": "a1_c12_primera_lente", "chapter": "12", "title": "La Primera Lente de Resonancia", "format": "2D_transicion",
+      "location": "Ruinas del Puesto de Investigación", "trigger": "derrotar_mutwill_cmd1",
+      "unityScene": "A1_T05_PrimeraLente", "background": "bg_a1_t05_ruinas_puesto",
+      "actors": ["fler", "lefia", "mutwill_cmd1"],
+      "setup": [
+        { "actor": "fler", "position": "izquierda", "facing": "derecha" },
+        { "actor": "lefia", "position": "centro_izquierda", "facing": "derecha" },
+        { "actor": "mutwill_cmd1", "position": "derecha", "facing": "izquierda" }
+      ],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.0 },
+        { "type": "Dialogue", "dialogueId": "a1_c12_d00" },
+        { "type": "HideActor", "actor": "mutwill_cmd1" },
+        { "type": "GiveItem", "item": "lente_resonancia_1" },
+        { "type": "Dialogue", "dialogueId": "a1_c12_d01" },
+        { "type": "SetFlag", "flag": "a1_primera_lente_obtenida" },
+        { "type": "FadeOut", "duration": 1.5 },
+        { "type": "LoadScene", "scene": "a1_cierre_partida_cilic" }
+      ],
+      "notes": "Balthazar huye malherido. Fler recoge la lente de cristal magmático y la incrusta en la Aguja: un haz apunta al sudoeste."
+    },
+    {
+      "id": "a1_cierre_partida_cilic", "chapter": "12", "title": "Rumbo a las Arenas", "format": "2D_transicion",
+      "location": "Puerta Sudoeste de Liverz", "trigger": "completar_a1_c12",
+      "unityScene": "A1_T06_DespedidaCilic", "background": "bg_a1_t06_puerta_sudoeste",
+      "actors": ["fler", "lefia", "vaelen"],
+      "setup": [
+        { "actor": "vaelen", "position": "derecha", "facing": "izquierda" },
+        { "actor": "fler", "position": "centro_izquierda", "facing": "derecha" },
+        { "actor": "lefia", "position": "izquierda", "facing": "derecha" }
+      ],
+      "steps": [
+        { "type": "FadeIn", "duration": 1.0 },
+        { "type": "Dialogue", "dialogueId": "a1_cierre_d01" },
+        { "type": "SetFlag", "flag": "acto1_completado" },
+        { "type": "SetFlag", "flag": "acto2_desbloqueado" },
+        { "type": "Autosave" },
+        { "type": "FadeOut", "duration": 2.0 },
+        { "type": "Title", "text": "Fin del Acto 1\n<size=20>La Aguja señala hacia las arenas de Cilic</size>", "duration": 4.0 },
+        { "type": "LoadScene", "scene": "A1_Liverz", "spawn": "puerta_sudoeste" }
+      ],
+      "notes": "Despedida de Vaelen. Lefia insiste en acompañar a Fler. Tras el rótulo, el jugador vuelve a Liverz para terminar secundarias (la ruta a Cilic llegará con el Acto 2)."
+    },
+    {
+      "id": "a1_sec_bestia_post", "chapter": "secundaria", "title": "El camino viejo, despejado", "format": "3D_conversacion",
+      "location": "Encrucijada del Camino Viejo", "trigger": "derrotar_jabali",
+      "unityScene": "A1_Camino_Liverz", "spawn": "encrucijada",
+      "actors": ["fler", "lefia"],
+      "steps": [{ "type": "Dialogue", "dialogueId": "q_a1_bestia_post" }],
+      "notes": "Consecuencia visible: el atajo del camino viejo queda abierto."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "a1_c01_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": ["a1_carta_leida"],
+      "lines": [
+        { "speakerId": "fler", "expression": "neutral", "text": "«Fler, si estás leyendo esto, el sello se ha roto y mi tiempo se agota. Cruza el mar hacia el continente.»" },
+        { "speakerId": "fler", "expression": "triste", "text": "Diez años en silencio... y todo lo que me dejas es un mensaje críptico y una brújula de latón que ni siquiera gira." },
+        { "speakerId": "fler", "expression": "curiosa", "text": "«La Aguja te guiará cuando esté completa.» ¿Completa? Le faltan piezas por todas partes, padre." },
+        { "speakerId": "fler", "expression": "decidida", "text": "No vine a buscar excusas. Vine a obtener respuestas de tu propia boca." }
+      ]
+    },
+    {
+      "id": "a1_c02_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_c02_llegada", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "npc_marinero", "expression": "", "text": "¡Cuidado con la pasarela, señorita! Bienvenida a Lodes, la joya portuaria del continente." },
+        { "speakerId": "fler", "expression": "curiosa", "text": "Gracias. ¿Sabe dónde puedo preguntar por alguien que vivió aquí hace años?" },
+        { "speakerId": "npc_marinero", "expression": "", "text": "En el mercado se sabe todo. Camina con [W][A][S][D] y habla con la gente con [F]. ¡Y no te alejes de la plaza al anochecer!" }
+      ]
+    },
+    {
+      "id": "a1_c03_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "sorprendida", "text": "¡¿Qué es esa sombra que viene desde los acantilados?! ¡Se mueve demasiado rápido!" },
+        { "speakerId": "fler", "expression": "preocupada", "text": "No tengo con qué defenderme... ¡ni siquiera sé usar magia de verdad!" }
+      ]
+    },
+    {
+      "id": "a1_c03_d02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_c03_bestia", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "lefia", "expression": "seria", "text": "¡Atrás! Es una bestia de maná inestable. Mi escudo la frenará un momento." },
+        { "speakerId": "lefia", "expression": "neutral", "text": "Toma esta muesca: ya lleva un hechizo grabado. Está en tu bolsa, espacio [1]." },
+        { "speakerId": "lefia", "expression": "neutral", "text": "Apunta con el ratón y pulsa [Clic Izquierdo] para lanzarlo. Cada disparo gasta maná; se recupera solo." },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Si intenta arrollarte, pulsa [Shift Izquierdo] para esquivar. Y fíjate: brilla justo antes de atacar." }
+      ]
+    },
+    {
+      "id": "a1_c04_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": ["a1_lefia_se_une"],
+      "lines": [
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Buen temple para ser tu primera vez en este suelo. Me llamo Lefia." },
+        { "speakerId": "fler", "expression": "neutral", "text": "Soy Fler. Gracias por la ayuda... No esperaba criaturas tan agresivas nada más llegar." },
+        { "speakerId": "lefia", "expression": "pensativa", "text": "El maná del continente está revuelto últimamente. Veo que llevas algo interesante colgado del cuello..." },
+        { "speakerId": "fler", "expression": "sorprendida", "text": "¿Esta brújula? Es de mi padre, Guilhem. Me escribió una carta y vine a buscarlo." },
+        { "speakerId": "lefia", "expression": "seria", "text": "Una aguja de resonancia de linaje... Le faltan las lentes, ¿verdad? Tres huecos, uno por lente." },
+        { "speakerId": "fler", "expression": "curiosa", "text": "¿Cómo sabes que son tres? Apenas me ha dado tiempo a sacarla." },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "He estudiado arqueología mágica muchos años; estos artefactos siguen un patrón. Nada más." },
+        { "speakerId": "lefia", "expression": "neutral", "text": "Quédate la muesca por ahora. Y si buscas a tu padre, empieza por el mercado: la gente de puerto recuerda nombres." },
+        { "speakerId": "fler", "expression": "decidida", "text": "Entonces preguntaré. ¿Vienes conmigo?" },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Viajaba hacia la capital de todos modos. Permíteme acompañarte; este lugar puede ser implacable." }
+      ]
+    },
+    {
+      "id": "a1_c05_d01", "requiredFlags": ["a1_lefia_se_une"], "blockedByFlags": [], "relatedQuestId": "q_a1_c05_rumores", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "neutral", "text": "Disculpe, busco información sobre un erudito llamado Guilhem." },
+        { "speakerId": "npc_comerciante_lodes", "expression": "", "text": "¡¿Guilhem?! Muchacha, no digas ese nombre tan alto. Algunos lo recuerdan como el mejor alquimista que tuvo la ciudad..." },
+        { "speakerId": "npc_anciano_lodes", "expression": "", "text": "¡Un traidor, eso es lo que es! La Guardia Mágica puso precio a su cabeza por lo del depósito de la capital." },
+        { "speakerId": "fler", "expression": "preocupada", "text": "¿Un traidor? Mi padre jamás haría algo que pusiera en peligro a inocentes..." },
+        { "speakerId": "npc_comerciante_lodes", "expression": "", "text": "Yo solo digo que compraba carbón y agua por barriles, y que pagaba bien. El resto, pregúntalo lejos de mi puesto." }
+      ]
+    },
+    {
+      "id": "a1_c05_d02", "requiredFlags": ["a1_lefia_se_une"], "blockedByFlags": [], "relatedQuestId": "q_a1_c05_rumores", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "npc_pescadora_lodes", "expression": "", "text": "¿Guilhem? Curó a mi hermano de unas fiebres de maná cuando nadie más quiso tocarlo. No cobró nada." },
+        { "speakerId": "fler", "expression": "curiosa", "text": "¿Era médico?" },
+        { "speakerId": "npc_pescadora_lodes", "expression": "", "text": "Investigador, decía él. Pasaba las noches escribiendo en el faro. Luego un día se fue a la capital y no volvió." }
+      ]
+    },
+    {
+      "id": "a1_c05_d03", "requiredFlags": ["a1_lefia_se_une"], "blockedByFlags": [], "relatedQuestId": "q_a1_c05_rumores", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "npc_guardia_portuario", "expression": "", "text": "Ese nombre figura en los avisos de la Guardia Mágica. Busca y captura. Órdenes directas de Liverz." },
+        { "speakerId": "fler", "expression": "preocupada", "text": "¿Qué se supone que hizo?" },
+        { "speakerId": "npc_guardia_portuario", "expression": "", "text": "No me corresponde decirlo. Si quieres respuestas, sigue el Camino Real hasta la capital. La puerta norte está abierta." }
+      ]
+    },
+    {
+      "id": "a1_c05_fin", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_c05_rumores", "flagsOnFinish": ["a1_rumores_recolectados"],
+      "lines": [
+        { "speakerId": "fler", "expression": "preocupada", "text": "Un sanador, un genio, un traidor... Cada persona me ha contado un padre distinto." },
+        { "speakerId": "lefia", "expression": "pensativa", "text": "Los genios suelen dejar versiones de sí mismos repartidas por ahí. Dicen que firmaba sus fórmulas con una espiral, ¿no?" },
+        { "speakerId": "fler", "expression": "sorprendida", "text": "...Sí. ¿Cómo sabes eso?" },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Lo mencionó la pescadora, creo. O lo leí en algún tratado. Este oficio está lleno de nombres repetidos." },
+        { "speakerId": "fler", "expression": "decidida", "text": "Todos señalan a la capital. Vamos a Liverz por la puerta norte." }
+      ]
+    },
+    {
+      "id": "a1_c06_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_c06_camino", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "lefia", "expression": "neutral", "text": "El Camino Real tiene patrullas, pero los zorros de matorral no respetan uniformes. Revisa tu equipo con [E]." },
+        { "speakerId": "fler", "expression": "neutral", "text": "Tengo la muesca que me prestaste, la carta y la Aguja. Poco más." },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Recoge agua limpia y carbón por el camino: con ellos se destila tinta base. Sin tinta, una libreta no sirve de nada." },
+        { "speakerId": "lefia", "expression": "pensativa", "text": "Y si ves a un cazador en la encrucijada, escúchalo. Los caminos viejos guardan cosas que los nuevos esconden." }
+      ]
+    },
+    {
+      "id": "a1_c07_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "npc_guardia_puerta", "expression": "", "text": "¡Alto en nombre de la Guardia Mágica! Identifíquense antes de cruzar el arco reflectante." },
+        { "speakerId": "fler", "expression": "neutral", "text": "Me llamo Fler. Vengo del otro lado del mar." },
+        { "speakerId": "npc_guardia_puerta", "expression": "", "text": "¡El sensor de linaje ha marcado escarlata! Firma mágica idéntica al expediente 402. ¡Queda detenida!" }
+      ]
+    },
+    {
+      "id": "a1_c07_d02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "npc_guardia_mago", "expression": "", "text": "Sin resistencia, por favor. El comandante Vaelen quiere verla en persona." },
+        { "speakerId": "lefia", "expression": "preocupada", "text": "Fler, mantén la calma. No te resistas; deja que te lleven ante su superior. Estaré cerca." },
+        { "speakerId": "fler", "expression": "enfadada", "text": "¡Ni siquiera sé de qué me acusan!" }
+      ]
+    },
+    {
+      "id": "a1_c08_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": ["a1_pacto_vaelen_aceptado"],
+      "lines": [
+        { "speakerId": "vaelen", "expression": "severo", "text": "Así que la hija del fugitivo Guilhem cruza nuestras puertas por su propio pie." },
+        { "speakerId": "fler", "expression": "enfadada", "text": "¡No me he entregado! Y no sé nada de lo que acusan a mi padre." },
+        { "speakerId": "vaelen", "expression": "neutral", "text": "Hace tres lunas, tu padre rompió el sello de la bóveda y sustrajo el AtramMag, la sustancia primordial que custodiamos." },
+        { "speakerId": "fler", "expression": "sorprendida", "text": "¿El AtramMag? ¿La tinta con la que se escribieron las leyes del mundo? Creía que era un mito." },
+        { "speakerId": "vaelen", "expression": "dudoso", "text": "Muchos lo creían. Y él era el único que conocía la bóveda tan bien como sus guardianes. Eso es lo que me inquieta." },
+        { "speakerId": "vaelen", "expression": "neutral", "text": "No pareces una criminal, Fler. Te ofrezco un trato: una orden de investigación bajo mi supervisión." },
+        { "speakerId": "vaelen", "expression": "severo", "text": "Buscarás a Guilhem y recuperarás la sustancia. Si fallas o huyes, serás juzgada en su lugar." },
+        { "speakerId": "fler", "expression": "decidida", "text": "...Acepto. Encontraré a mi padre y descubriré la verdad.",
+          "choices": [
+            { "text": "Aceptar el pacto formalmente", "nextLine": 8, "setFlag": "a1_pacto_formal", "startQuestId": "" },
+            { "text": "Exigir garantías", "nextLine": 9, "setFlag": "a1_exigio_garantias", "startQuestId": "" }
+          ] },
+        { "speakerId": "vaelen", "expression": "neutral", "text": "Bien. El taller del cuartel te dará herramientas: empieza por el Maestro Mael.", "next": 10 },
+        { "speakerId": "vaelen", "expression": "dudoso", "text": "¿Garantías? Tienes mi palabra de que nadie te tocará mientras cooperes. No es poco, viniendo de mí.", "next": 10 },
+        { "speakerId": "vaelen", "expression": "cansado", "text": "Esta orden te identifica. Muéstrala si te detienen de nuevo. Puedes retirarte.", "endsDialogue": true }
+      ]
+    },
+    {
+      "id": "a1_c08_reencuentro_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Ahí estás. Te han soltado antes de lo que esperaba." },
+        { "speakerId": "fler", "expression": "sorprendida", "text": "¿Te han dejado esperar en la puerta del cuartel?" },
+        { "speakerId": "lefia", "expression": "neutral", "text": "Dije que era tu tutora de viaje. Los guardias de turno son más amables de lo que parecen." },
+        { "speakerId": "fler", "expression": "neutral", "text": "Me han dado una orden de investigación. Y debo ver a un tal Maestro Mael, en el taller." }
+      ]
+    },
+    {
+      "id": "a1_c09_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_c09_libreta", "flagsOnFinish": ["a1_libreta_entregada"],
+      "lines": [
+        { "speakerId": "instructor", "expression": "explicando", "text": "El comandante me pidió que te equipara. Soy Mael, maestro de este taller. Esta es tu libreta de trazado." },
+        { "speakerId": "instructor", "expression": "neutral", "text": "Un hechizo se dibuja en dos trazos: primero el Margen, por fuera, que da la potencia; luego la Cresta, dentro, que da la forma." },
+        { "speakerId": "instructor", "expression": "explicando", "text": "Círculo, cuadrado o pentágono para el margen. Punto, estrella, arco o espiral para la cresta. Abre la libreta con [E]." },
+        { "speakerId": "instructor", "expression": "explicando", "text": "Toma este vial de tinta base. Solo rinde para UN hechizo. Piensa bien su estructura antes de trazarlo." },
+        { "speakerId": "fler", "expression": "curiosa", "text": "¿Y cómo lo uso en pleno combate sin pararme a dibujar?" },
+        { "speakerId": "instructor", "expression": "explicando", "text": "Lo grabas en una muesca en la herrería del taller. Te doy una en blanco. Luego colócala en tu bolsa, espacios [1] a [5]." },
+        { "speakerId": "instructor", "expression": "feliz", "text": "La muesca de tu amiga te ha servido, pero un mago debe escribir su propia magia. Adelante." }
+      ]
+    },
+    {
+      "id": "a1_c09_activa", "requiredFlags": ["a1_libreta_entregada"], "blockedByFlags": ["a1_primer_hechizo_creado"], "relatedQuestId": "q_a1_c09_libreta", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "instructor", "expression": "explicando", "text": "Libreta con [E]: margen primero, cresta dentro, elige la tinta y crea. Después, la herrería; y por último, a la bolsa." }
+      ]
+    },
+    {
+      "id": "a1_mael_hecho", "requiredFlags": ["a1_primer_hechizo_creado"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "instructor", "expression": "feliz", "text": "Buen trazo. Cuando se te acabe la tinta, la mesa de destilación es tuya: agua purificada y carbón para la base." }
+      ]
+    },
+    {
+      "id": "a1_c10_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": ["a1_pista_mutwill_desbloqueada"],
+      "lines": [
+        { "speakerId": "vaelen", "expression": "cansado", "text": "Fler. Malas noticias: el puesto de investigación de las afueras ha sido arrasado esta mañana." },
+        { "speakerId": "vaelen", "expression": "severo", "text": "Encapuchados con una insignia que no figura en ningún archivo. Buscaban documentos. Los de tu padre, entre otros." },
+        { "speakerId": "lefia", "expression": "seria", "text": "Se hacen llamar Mutwill. He oído ese nombre en las rutas del sur: reclutan magos exiliados." },
+        { "speakerId": "vaelen", "expression": "dudoso", "text": "Sabes mucho para ser una viajera, maga Lefia." },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Viajar mucho es lo que tiene, comandante. Se oyen cosas en las posadas." },
+        { "speakerId": "vaelen", "expression": "severo", "text": "Ve al puesto, Fler. Detén al oficial al mando y averigua qué relación tienen con tu padre. La puerta este te llevará." }
+      ]
+    },
+    {
+      "id": "a1_c11_llegada_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_c11_oleadas", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "fler", "expression": "preocupada", "text": "Siguen aquí... Están registrando las tiendas como si buscaran algo concreto." },
+        { "speakerId": "lefia", "expression": "seria", "text": "Espadachines delante, magos detrás. Encárgate primero de los magos: castigan a quien se queda quieto." },
+        { "speakerId": "lefia", "expression": "neutral", "text": "Cambia de hechizo con [1]-[5] y usa [Clic Derecho] para teletransportarte una distancia corta si te rodean." }
+      ]
+    },
+    {
+      "id": "a1_c11_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_c11_balthazar", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "mutwill_cmd1", "expression": "amenazante", "text": "Vaya, vaya. La cachorra del gran Guilhem viene a ofrecerse en bandeja. Soy Balthazar." },
+        { "speakerId": "fler", "expression": "enfadada", "text": "¿Quiénes sois y qué buscáis destruyendo los puestos de la Guardia?" },
+        { "speakerId": "mutwill_cmd1", "expression": "amenazante", "text": "Buscamos la aguja que llevas al cuello. Y a quien la fabricó. ¡Entrégala o arde con este puesto!" },
+        { "speakerId": "lefia", "expression": "seria", "text": "Fler, concéntrate. Sus ataques de fuego se marcan en el suelo: sal del círculo con [Shift]." }
+      ]
+    },
+    {
+      "id": "a1_c11_fase2", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "mutwill_cmd1", "expression": "amenazante", "text": "¡A mí, hermanos! ¡Que no salga de aquí!" }]
+    },
+    {
+      "id": "a1_c11_fase3", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "mutwill_cmd1", "expression": "amenazante", "text": "¡Basta de juegos! ¡Que el magma lo decida!" }]
+    },
+    {
+      "id": "a1_c12_d00", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "mutwill_cmd1", "expression": "derrotado", "text": "Esto... no cambia nada. Los tres que nos guían... tendrán lo que buscan." },
+        { "speakerId": "mutwill_cmd1", "expression": "derrotado", "text": "Quédate tu cristal, cachorra. Te arrastrará hasta donde queremos que vayas." }
+      ]
+    },
+    {
+      "id": "a1_c12_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": ["a1_primera_lente_obtenida"],
+      "lines": [
+        { "speakerId": "fler", "expression": "sorprendida", "text": "Ha huido... y ha dejado caer esto. Un cristal carmesí. Encaja en uno de los huecos de la Aguja." },
+        { "speakerId": "lefia", "expression": "pensativa", "text": "Una Lente de Resonancia. Colócala, Fler. Con cuidado." },
+        { "speakerId": "fler", "expression": "sorprendida", "text": "¡La Aguja se mueve sola! Proyecta un hilo de luz... hacia el sudoeste, más allá del desierto." },
+        { "speakerId": "lefia", "expression": "pensativa", "text": "Hacia las arenas de Cilic. La señal es débil; faltan dos lentes para afinarla." },
+        { "speakerId": "fler", "expression": "curiosa", "text": "No he dicho nada de Cilic." },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Al sudoeste no hay otra cosa que arena y Cilic. Buen trabajo, Fler: la pista de tu padre sigue viva." }
+      ]
+    },
+    {
+      "id": "a1_cierre_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "vaelen", "expression": "neutral", "text": "Has cumplido tu primera tarea, Fler. Tu orden de investigación sigue vigente al otro lado de la frontera." },
+        { "speakerId": "vaelen", "expression": "dudoso", "text": "Una cosa más. Si encuentras a tu padre, quiero oír su versión antes que la del tribunal." },
+        { "speakerId": "fler", "expression": "sorprendida", "text": "¿Duda de que sea culpable, comandante?" },
+        { "speakerId": "vaelen", "expression": "severo", "text": "Dudo de todo lo que no he visto. Ve con cuidado." },
+        { "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Iré contigo, Fler. Un desierto lleno de ruinas no es lugar para viajar sola." },
+        { "speakerId": "fler", "expression": "feliz", "text": "Gracias, Lefia. Vamos a descubrir qué esconde mi padre en Cilic." }
+      ]
+    },
+    {
+      "id": "q_a1_mat_d01", "requiredFlags": ["a1_primer_hechizo_creado"], "blockedByFlags": [], "relatedQuestId": "q_a1_material_primera_tinta", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "instructor", "expression": "explicando", "text": "Esa tinta ya está gastada. Si quieres más, tráeme 3 carbones rúnicos y 1 vial de agua purificada." },
+        { "speakerId": "instructor", "expression": "neutral", "text": "Hay carbón y fuentes en el Camino Real y en las afueras de Lodes. Te enseñaré a destilarla.",
+          "choices": [
+            { "text": "Traeré los materiales", "nextLine": -1, "setFlag": "", "startQuestId": "q_a1_material_primera_tinta" },
+            { "text": "Ahora no", "nextLine": -1, "setFlag": "", "startQuestId": "" }
+          ] }
+      ]
+    },
+    { "id": "q_a1_mat_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_material_primera_tinta", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "instructor", "expression": "neutral", "text": "Tres carbones rúnicos y un vial de agua purificada. Los puntos de recolección brillan en tu minimapa." }] },
+    { "id": "q_a1_mat_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_material_primera_tinta", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "instructor", "expression": "feliz", "text": "Perfecto. Mira: agua y carbón en la mesa de destilación, y obtienes tinta base. Te dejo dos viales hechos." },
+        { "speakerId": "instructor", "expression": "explicando", "text": "Para tintas con elemento necesitarás además un material de criatura y un reactivo vital. Eso, más adelante." }
+      ] },
+    { "id": "q_a1_mat_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_material_primera_tinta", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "instructor", "expression": "neutral", "text": "La mesa de destilación y la herrería están a tu disposición mientras tengas esa orden." }] },
+
+    {
+      "id": "q_a1_plaga_d01", "requiredFlags": ["a1_lefia_se_une"], "blockedByFlags": [], "relatedQuestId": "q_a1_plaga_almacenes", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "npc_capataz", "expression": "", "text": "¡Esas sabandijas de maná se están comiendo la madera de las cajas! Y las que escupen esporas son peores." },
+        { "speakerId": "npc_capataz", "expression": "", "text": "Limpia los almacenes del este y te pagaré bien. Dicen que hay una enorme al fondo, la madre de todas.",
+          "choices": [
+            { "text": "Yo me encargo", "nextLine": -1, "setFlag": "q_a1_plaga_activa", "startQuestId": "q_a1_plaga_almacenes" },
+            { "text": "Ahora no", "nextLine": -1, "setFlag": "", "startQuestId": "" }
+          ] }
+      ]
+    },
+    { "id": "q_a1_plaga_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_plaga_almacenes", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_capataz", "expression": "", "text": "¿Todavía oyes roer? Entonces aún quedan. ¡La grande está al fondo del último almacén!" }] },
+    { "id": "q_a1_plaga_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_plaga_almacenes", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_capataz", "expression": "", "text": "¡Silencio por fin! Toma tu paga, y este papel de conjuro que nadie del puerto sabe usar." }] },
+    { "id": "q_a1_plaga_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_plaga_almacenes", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_capataz", "expression": "", "text": "Los almacenes están tranquilos gracias a ti. Si alguna vez necesitas un barco, pregunta por mí." }] },
+
+    {
+      "id": "q_a1_bestia_d01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_bestia_camino_viejo", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "npc_cazador", "expression": "", "text": "Un jabalí de fuego ronda el camino viejo. Gemelo, lo llaman: cuando se enfada, arde por los dos costados." },
+        { "speakerId": "npc_cazador", "expression": "", "text": "Sigue las marcas quemadas hacia el este. Si lo abates, el atajo del camino viejo volverá a ser seguro.",
+          "choices": [
+            { "text": "Lo cazaré", "nextLine": -1, "setFlag": "q_a1_bestia_aceptada", "startQuestId": "q_a1_bestia_camino_viejo" },
+            { "text": "Todavía no", "nextLine": -1, "setFlag": "", "startQuestId": "" }
+          ] }
+      ]
+    },
+    { "id": "q_a1_bestia_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_bestia_camino_viejo", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_cazador", "expression": "", "text": "Cuando el jabalí brille de rojo, apártate: la tierra arde a su alrededor. El hielo le duele más que nada." }] },
+    { "id": "q_a1_bestia_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_bestia_camino_viejo", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_cazador", "expression": "", "text": "¡Lo has conseguido! Toma: agua, carbón y un reactivo. Material de tinta de sobra para una principiante." }] },
+    { "id": "q_a1_bestia_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_bestia_camino_viejo", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_cazador", "expression": "", "text": "Los viajeros ya vuelven a usar el camino viejo. Te deben una, aunque no lo sepan." }] },
+    {
+      "id": "q_a1_bestia_post", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_bestia_camino_viejo", "flagsOnFinish": ["a1_atajo_camino_viejo"],
+      "lines": [
+        { "speakerId": "fler", "expression": "feliz", "text": "Se acabó. Las rocas que tapaban el atajo estaban medio fundidas por su fuego; ya se puede pasar." },
+        { "speakerId": "lefia", "expression": "pensativa", "text": "Un animal así no se vuelve loco solo. Algo está agitando el maná de toda la región." }
+      ]
+    },
+
+    {
+      "id": "q_a1_papeles_d01", "requiredFlags": ["a1_pista_mutwill_desbloqueada"], "blockedByFlags": [], "relatedQuestId": "q_a1_papeles_quemados", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "npc_archivista", "expression": "", "text": "El puesto atacado guardaba copias de nuestro archivo. Algunas eran de tu padre, si no me equivoco." },
+        { "speakerId": "npc_archivista", "expression": "", "text": "El fuego habrá dejado pergaminos a medias por el suelo. Tráeme cuatro fragmentos y veré qué puedo reconstruir.",
+          "choices": [
+            { "text": "Buscaré los fragmentos", "nextLine": -1, "setFlag": "q_a1_papeles_aceptada", "startQuestId": "q_a1_papeles_quemados" },
+            { "text": "Ahora no", "nextLine": -1, "setFlag": "", "startQuestId": "" }
+          ] }
+      ]
+    },
+    { "id": "q_a1_papeles_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_papeles_quemados", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_archivista", "expression": "", "text": "Cuatro fragmentos, del puesto de investigación. Con menos no puedo hacer nada." }] },
+    {
+      "id": "q_a1_papeles_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_papeles_quemados", "flagsOnFinish": ["a1_pista_papeles"],
+      "lines": [
+        { "speakerId": "npc_archivista", "expression": "", "text": "Veamos... Es un registro de préstamos del archivo. Tu padre consultó planos de la bóveda una y otra vez." },
+        { "speakerId": "npc_archivista", "expression": "", "text": "La última anotación es curiosa: «revisar el sello por dentro». No por fuera. Por dentro." },
+        { "speakerId": "fler", "expression": "curiosa", "text": "¿Por qué querría alguien revisar un sello desde dentro?" },
+        { "speakerId": "npc_archivista", "expression": "", "text": "Ni idea. Pero no es la letra de un ladrón con prisa. Toma esto por las molestias." }
+      ]
+    },
+    { "id": "q_a1_papeles_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_papeles_quemados", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_archivista", "expression": "", "text": "Guardaré la copia reconstruida. Si encuentras más papeles de tu padre, ya sabes dónde estoy." }] },
+
+    {
+      "id": "q_a1_cargamento_d01", "requiredFlags": [], "blockedByFlags": ["a1_cargamento_combate", "a1_cargamento_explorar"], "relatedQuestId": "q_a1_cargamento_combate", "flagsOnFinish": [],
+      "lines": [
+        { "speakerId": "npc_mercader", "expression": "", "text": "Unos saqueadores me asaltaron y escondieron mi alijo de piedras de Farita junto a su campamento, al oeste." },
+        { "speakerId": "npc_mercader", "expression": "", "text": "Hay un sendero por el barranco que rodea el campamento. O puedes ir de frente, si tienes valor. ¿Me ayudas?",
+          "choices": [
+            { "text": "Iré de frente", "nextLine": -1, "setFlag": "a1_cargamento_combate", "startQuestId": "q_a1_cargamento_combate" },
+            { "text": "Iré por el barranco", "nextLine": -1, "setFlag": "a1_cargamento_explorar", "startQuestId": "q_a1_cargamento_explorar" },
+            { "text": "Ahora no", "nextLine": -1, "setFlag": "", "startQuestId": "" }
+          ] }
+      ]
+    },
+    { "id": "q_a1_cargamento_activa", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_cargamento_combate", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_mercader", "expression": "", "text": "El alijo es una caja con mi sello. Sin ella no puedo seguir hasta Liverz." }] },
+    { "id": "q_a1_cargamento_entrega", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_cargamento_combate", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_mercader", "expression": "", "text": "¡Mi Farita! Toma un par de piedras: sirven para grabar muescas. Las herrerías las piden siempre." }] },
+    { "id": "q_a1_cargamento_hecho", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "q_a1_cargamento_combate", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_mercader", "expression": "", "text": "Si pasas por Liverz, busca mi puesto. Te haré precio de amiga." }] },
+
+    { "id": "lefia_charla_lodes", "requiredFlags": ["a1_lefia_se_une"], "blockedByFlags": ["a1_rumores_recolectados"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "lefia", "expression": "neutral", "text": "La gente del mercado habla si le preguntas con educación. Prueba con los puestos y con la guardia del muelle." }] },
+    { "id": "lefia_charla_camino", "requiredFlags": ["a1_rumores_recolectados"], "blockedByFlags": ["a1_pacto_vaelen_aceptado"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "lefia", "expression": "sonrisa_amable", "text": "Liverz está al norte, siguiendo el Camino Real. No te preocupes por el tiempo: los caminos también enseñan." }] },
+    { "id": "lefia_charla_liverz", "requiredFlags": ["a1_pacto_vaelen_aceptado"], "blockedByFlags": ["a1_pista_mutwill_desbloqueada"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "lefia", "expression": "neutral", "text": "El taller está al oeste de la plaza. Una libreta propia te sentará mejor que mi muesca, créeme." }] },
+    { "id": "lefia_charla_puesto", "requiredFlags": ["a1_pista_mutwill_desbloqueada"], "blockedByFlags": ["a1_primera_lente_obtenida"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "lefia", "expression": "seria", "text": "La puerta este lleva al puesto. Prepara bien tu bolsa de muescas antes de salir." }] },
+    { "id": "lefia_charla_final", "requiredFlags": ["a1_primera_lente_obtenida"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "lefia", "expression": "pensativa", "text": "Dos lentes más. Me pregunto quién las tendrá... Termina lo que tengas pendiente aquí; Cilic no se moverá." }] },
+
+    { "id": "amb_lodes_01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_lodes1", "expression": "", "text": "Dicen que el mar trae cada día criaturas más raras desde que los sellos de la capital se debilitaron." }] },
+    { "id": "amb_lodes_02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_lodes2", "expression": "", "text": "La Guardia Mágica ha duplicado el peaje marítimo. ¡Pronto no podremos ni vender pescado!" }] },
+    { "id": "amb_lodes_03", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_nino_lodes", "expression": "", "text": "¡Mi abuela dice que en el faro vivía un brujo que hablaba con las gaviotas! Yo creo que solo escribía mucho." }] },
+    { "id": "amb_lodes_04", "requiredFlags": ["a1_bestia_lodes_derrotada"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_lodes1", "expression": "", "text": "¿Viste a esa maga de verde en la plaza? Apareció justo a tiempo. Qué suerte tuviste, muchacha." }] },
+    { "id": "amb_lodes_05", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_marinero", "expression": "", "text": "El barco vuelve a zarpar en una semana. Si cambias de idea sobre el continente, ya sabes dónde encontrarme." }] },
+    { "id": "amb_lodes_06", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_lodes2", "expression": "", "text": "Los almacenes del este huelen a madera podrida. El capataz anda buscando a alguien que sepa de magia." }] },
+    { "id": "amb_lodes_07", "requiredFlags": ["a1_rumores_recolectados"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_pescadora_lodes", "expression": "", "text": "Si encuentras a Guilhem, dile que el faro sigue en pie. Él sabrá lo que significa." }] },
+    { "id": "amb_lodes_08", "requiredFlags": ["a1_rumores_recolectados"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_guardia_portuario", "expression": "", "text": "La puerta norte da al Camino Real. Ojo con los zorros de matorral: muerden más de lo que parece." }] },
+    { "id": "amb_lodes_comerciante", "requiredFlags": ["a1_rumores_recolectados"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_comerciante_lodes", "expression": "", "text": "Ya te dije lo que sé. Y baja la voz, que el anciano tiene el oído fino para ese nombre." }] },
+
+    { "id": "amb_comerciante_pre", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_comerciante_lodes", "expression": "", "text": "¡Especias, cuerdas, agua purificada del manantial! Si no compras, deja sitio, muchacha." }] },
+    { "id": "amb_anciano_lodes", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_anciano_lodes", "expression": "", "text": "En mis tiempos la magia se pedía con permiso. Ahora cualquiera traza un garabato y se cree erudito." }] },
+    { "id": "amb_pescadora_pre", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_pescadora_lodes", "expression": "", "text": "Hoy el mar está raro. Las redes salen con escamas que brillan... y no son de pez." }] },
+    { "id": "amb_capataz_pre", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_capataz", "expression": "", "text": "Si no sabes de magia, no me hagas perder el tiempo. Tengo un problema que no se arregla con escobas." }] },
+
+    { "id": "amb_liverz_01", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_liverz1", "expression": "", "text": "El comandante Vaelen es estricto, pero es el único que evita que la ciudad se venga abajo." }] },
+    { "id": "amb_liverz_02", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_liverz2", "expression": "", "text": "¿Has oído hablar de Mutwill? Dicen que reclutan magos exiliados de todas las regiones." }] },
+    { "id": "amb_liverz_03", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_liverz1", "expression": "", "text": "Desde el robo de la bóveda, la Guardia revisa hasta los carros de verdura. Tres lunas así ya." }] },
+    { "id": "amb_liverz_04", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_liverz2", "expression": "", "text": "Mi primo trabajaba en el depósito central. Dice que la noche del robo los sellos no se rompieron: se abrieron." }] },
+    { "id": "amb_liverz_05", "requiredFlags": ["a1_pista_mutwill_desbloqueada"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_guardia_mago", "expression": "", "text": "Han atacado el puesto de las afueras. Si vas hacia allí, la puerta este está abierta solo para quien lleva orden." }] },
+    { "id": "amb_liverz_06", "requiredFlags": ["a1_primera_lente_obtenida"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_ciudadano_liverz1", "expression": "", "text": "¡Eh, tú eres la del puesto! Dicen que hiciste huir a un comandante de esos encapuchados." }] },
+    { "id": "amb_liverz_tendero", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_tendero_liverz", "expression": "", "text": "Bienvenida a la tienda mágica. Tinta, papel de conjuro, Farita... Todo con licencia de la Guardia." }] },
+    { "id": "amb_vaelen_espera", "requiredFlags": ["a1_pacto_vaelen_aceptado"], "blockedByFlags": ["a1_primer_hechizo_creado"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "vaelen", "expression": "neutral", "text": "El taller está al oeste de la plaza. Mael te espera. No me hagas repetirlo." }] },
+    { "id": "amb_vaelen_puesto", "requiredFlags": ["a1_pista_mutwill_desbloqueada"], "blockedByFlags": ["a1_primera_lente_obtenida"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "vaelen", "expression": "severo", "text": "El puesto, Fler. Por la puerta este. Cada hora que pasa, Mutwill se lleva más papeles." }] },
+    { "id": "amb_vaelen_final", "requiredFlags": ["a1_primera_lente_obtenida"], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "vaelen", "expression": "cansado", "text": "La ruta a Cilic sale por la puerta sudoeste. Cuando estés lista, no antes." }] },
+    { "id": "amb_guardia_puerta_norte", "requiredFlags": [], "blockedByFlags": ["a1_rumores_recolectados"], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_guardia_portuario", "expression": "", "text": "¿Al Camino Real? Primero averigua a dónde vas. Nadie sale de Lodes a ciegas con criaturas sueltas." }] },
+    { "id": "amb_investigador", "requiredFlags": [], "blockedByFlags": [], "relatedQuestId": "", "flagsOnFinish": [],
+      "lines": [{ "speakerId": "npc_investigador", "expression": "", "text": "Se llevaron cajas enteras de documentos... y quemaron el resto. Solo buscaban un apellido, lo juro." }] }
+  ]
+}

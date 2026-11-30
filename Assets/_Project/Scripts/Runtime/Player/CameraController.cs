@@ -58,9 +58,9 @@ namespace AtramMag
             bool blocked = GameServices.GameplayBlocked;
             if (IsCombat && !blocked)
             {
-                Vector2 d = InputReader.MouseDelta * GameServices.Balance.mouseSensitivity;
+                Vector2 d = InputReader.MouseDelta * GameSettings.MouseSensitivity;   // F-02: ajuste del jugador
                 _combatYaw += d.x;
-                _combatPitch = Mathf.Clamp(_combatPitch - d.y, minPitch, maxPitch);
+                _combatPitch = Mathf.Clamp(_combatPitch + (GameSettings.InvertY ? d.y : -d.y), minPitch, maxPitch);
             }
             else if (!IsCombat && !blocked)
             {

@@ -24,6 +24,14 @@ namespace AtramMag
         }
 
         public void Clear(string flag) => _flags.Remove(flag);
+
+        /// <summary>Número de banderas activas que empiezan por el prefijo (objetivos "a2_diana_*").</summary>
+        public int CountPrefix(string prefix)
+        {
+            int n = 0;
+            foreach (var f in _flags) if (f.StartsWith(prefix)) n++;
+            return n;
+        }
         public List<string> ToList() => new List<string>(_flags);
         public void Load(List<string> flags) { _flags.Clear(); if (flags != null) foreach (var f in flags) _flags.Add(f); }
     }

@@ -31,6 +31,7 @@ namespace AtramMag
         void Awake()
         {
             _white = Texture2D.whiteTexture;
+            _showHelp = InputReader.DebugEnabled;   // F-04: la ayuda de depuración no aparece en la build final
             GameEvents.Notification += t => { _notes.Add((t, Time.unscaledTime)); if (_notes.Count > 6) _notes.RemoveAt(0); };
             _interaction = GetComponent<InteractionDriver>();
         }
@@ -49,7 +50,9 @@ namespace AtramMag
 
         public void Open(PanelId p) { Panel = p; GameServices.Audio?.PlaySfx(SfxId.UiClick); }
         public void Close() { Panel = PanelId.None; _textFocus = false; _clearFocus = true; GameServices.BlockInputUntilFrame = Time.frameCount + 1; }
-        public void OpenStation(StationType s) { _station = s; Open(PanelId.Station); }
+        public void OpenStation(StationType s, List<string> allowed = null, string title = null) { _station = s; _stationRecipes = allowed; _stationTitle = title; Open(PanelId.Station); }
+        List<string> _stationRecipes;
+        string _stationTitle;
         public void OpenShop(string shopId) { _shopId = shopId; Open(PanelId.Shop); }
 
         void EnsureStyles()
@@ -140,9 +143,9 @@ namespace AtramMag
             {
                 var r = new Rect(20, 140, 330, 210);
                 Fill(r, new Color(0, 0, 0, 0.45f));
-                GUI.Label(new Rect(r.x + 8, r.y + 4, r.width - 16, r.height), "<b>Prototipo atramMag</b> (F1 oculta)\n" +
+                GUI.Label(new Rect(r.x + 8, r.y + 4, r.width - 16, r.height), "<b>atramMag</b> (F1 oculta)\n" +
                     "WASD mover · Shift dash · Clic der. teletransporte\n1-5 hechizo · Clic izq. lanzar\nE inventario / libreta / muescas · Espacio/Ctrl vuelo (botas)\n" +
-                    "<color=#ffd>Provisionales:</color> F interactuar · Esc cerrar\nF2 modo cámara · F5 guardar · F9 cargar\n\n" +
+                    "F interactuar · Esc cerrar\n<color=#ffd>Depuración:</color> F2 cámara · F5 guardar · F9 cargar\n\n" +
                     "Ciclo: libreta → herrería (muesca) → combate → material → destilación → misión", _small);
             }
         }
@@ -183,7 +186,9 @@ namespace AtramMag
                 if (cd > 0f && total2 > 0f) Fill(new Rect(r.x, r.y, r.width, r.height * (cd / total2)), new Color(0, 0, 0, 0.6f));
                 bool afford = GameServices.Mana.Has(st.manaCost);
                 GUI.Label(new Rect(r.x + 4, r.y + 2, r.width, 18), $"<b>{i + 1}</b>", _small);
-                GUI.Label(new Rect(r.x, r.y + 16, r.width, 36), $"<size=11>{SpellBookManager.Localize(spell.crest)}\n{SpellBookManager.Localize(spell.margin)}</size>", _center);
+                string l1 = string.IsNullOrEmpty(spell.specialId) ? SpellBookManager.Localize(spell.crest) : "Espacial";
+                string l2 = string.IsNullOrEmpty(spell.specialId) ? SpellBookManager.Localize(spell.margin) : "único";
+                GUI.Label(new Rect(r.x, r.y + 16, r.width, 36), $"<size=11>{l1}\n{l2}</size>", _center);
                 GUI.Label(new Rect(r.x, r.y + r.height - 20, r.width, 18), $"<size=11><color={(afford ? "#adf" : "#f66")}>{st.manaCost:0} MP</color></size>", _center);
             }
             var cur = caster.GetSpell(caster.Selected);
@@ -245,11 +250,11 @@ namespace AtramMag
         void DrawBossBar()
         {
             EnemyController boss = null;
-            foreach (var e in EnemyController.All) if (e != null && e.def != null && e.def.isMiniBoss && e.Engaged) { boss = e; break; }
+            foreach (var e in EnemyController.All) if (e != null && e.def != null && (e.def.isMiniBoss || e.def.isBoss) && e.Engaged) { boss = e; break; }
             if (boss == null) return;
             var r = new Rect(W / 2f - 250, 24, 500, 26);
             Bar(r, boss.Health.current / boss.Health.max, boss.InPhase2 ? new Color(0.9f, 0.2f, 0.5f) : new Color(0.8f, 0.4f, 0.1f),
-                $"{boss.def.displayName}{(boss.InPhase2 ? " — Fase 2" : "")}");
+                $"{boss.def.displayName}{(boss.InPhase2 ? " — " + boss.PhaseName : "")}");
         }
 
         // ------------------------------------------------------------------ Diálogo
@@ -267,6 +272,7 @@ namespace AtramMag
             {
                 var pr = new Rect(r.x + 16, r.y + 16, 130, 158);
                 var sprite = spk.GetPortrait(line.expression);
+                if (sprite == null) sprite = ArtLibrary.Portrait(spk.portraitId, line.expression);
                 if (sprite != null) GUI.DrawTexture(pr, sprite.texture, ScaleMode.ScaleToFit);
                 else
                 {

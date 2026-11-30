@@ -24,13 +24,17 @@ namespace AtramMag
         public static SaveManager Save;
         public static PlayerController Player;
         public static CameraController Camera;
+        public static SceneFlow Flow;
+        public static ScriptSceneRunner Runner;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Reset()
+        static void Reset() => Clear();
+
+        public static void Clear()
         {
             Db = null; Flags = null; Inventory = null; Equipment = null; SpellBook = null; Caster = null; Crafting = null; NotchForge = null; Mana = null;
             Quests = null; Dialogue = null; Sequences = null; UI = null; Audio = null; Map = null; Save = null;
-            Player = null; Camera = null; BlockInputUntilFrame = 0;
+            Player = null; Camera = null; Flow = null; Runner = null; BlockInputUntilFrame = 0;
             GameEvents.ClearAll();
         }
 
@@ -39,6 +43,6 @@ namespace AtramMag
 
         /// <summary>True cuando la jugabilidad debe ignorar la entrada (paneles, diálogos, escenas).</summary>
         public static bool GameplayBlocked =>
-            (UI != null && UI.IsPanelOpen) || (Dialogue != null && Dialogue.IsActive) || (Sequences != null && Sequences.IsPlaying) || Time.frameCount <= BlockInputUntilFrame;
+            (UI != null && UI.IsPanelOpen) || (Dialogue != null && Dialogue.IsActive) || (Sequences != null && Sequences.IsPlaying) || (Flow != null && Flow.IsLoading) || Time.frameCount <= BlockInputUntilFrame;
     }
 }

@@ -88,6 +88,16 @@ namespace AtramMag
         [Tooltip("Al vaciar un espacio de hechizo, ¿se devuelve la muesca en blanco? (pendiente de diseño)")]
         public bool returnBlankNotchOnUnequip = true;
 
+        [Header("Progresión")]
+        [Tooltip("Bandera que desbloquea la pestaña Libreta (vacío = siempre disponible). Acto 1: a1_libreta_entregada.")]
+        public string notebookUnlockFlag;
+        [Tooltip("Bandera que permite volar con equipo de vuelo (vacío = siempre). Acto 2: a2_vuelo_aprendido (Lefia, cap. 9).")]
+        public string flightUnlockFlag;
+
+        [Header("Destilación avanzada (GDD V.7)")]
+        [Tooltip("Rendimiento por calidad del material principal: Común, Refinada, Pura")]
+        public int[] distillYieldByQuality = { 1, 2, 3 };
+
         [Header("Prototipo")]
         public bool giveDebugStartKit = true;
         public int startingCoins = 50;

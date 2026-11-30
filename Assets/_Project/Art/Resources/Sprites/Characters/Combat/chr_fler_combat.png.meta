@@ -1,0 +1,1157 @@
+fileFormatVersion: 2
+guid: fbba7635aae30cb40b5b1b286ebb136d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7212685023276421945
+    second: chr_fler_combat_0
+  - first:
+      213: -6589365838055290440
+    second: chr_fler_combat_1
+  - first:
+      213: 6677330716567294172
+    second: chr_fler_combat_2
+  - first:
+      213: -6375056279291416854
+    second: chr_fler_combat_3
+  - first:
+      213: -4688369567598950865
+    second: chr_fler_combat_4
+  - first:
+      213: -2208767271489006530
+    second: chr_fler_combat_5
+  - first:
+      213: -8101025497534713293
+    second: chr_fler_combat_6
+  - first:
+      213: -8865296670059567584
+    second: chr_fler_combat_7
+  - first:
+      213: -1458002417280803976
+    second: chr_fler_combat_8
+  - first:
+      213: -710601143509301980
+    second: chr_fler_combat_9
+  - first:
+      213: 1627212492224517679
+    second: chr_fler_combat_10
+  - first:
+      213: 2556425636967694636
+    second: chr_fler_combat_11
+  - first:
+      213: 3490350848824763656
+    second: chr_fler_combat_12
+  - first:
+      213: -5086891971611147641
+    second: chr_fler_combat_13
+  - first:
+      213: 8865373017695617613
+    second: chr_fler_combat_14
+  - first:
+      213: 3183839303698380535
+    second: chr_fler_combat_15
+  - first:
+      213: 7649016707298013916
+    second: chr_fler_combat_16
+  - first:
+      213: 4820633855006927872
+    second: chr_fler_combat_17
+  - first:
+      213: -766351317685783827
+    second: chr_fler_combat_18
+  - first:
+      213: 2939513099726245958
+    second: chr_fler_combat_19
+  - first:
+      213: 1861148066387375624
+    second: chr_fler_combat_20
+  - first:
+      213: -4090097756713581402
+    second: chr_fler_combat_21
+  - first:
+      213: 2994222620765132269
+    second: chr_fler_combat_22
+  - first:
+      213: -5002455479354099194
+    second: chr_fler_combat_23
+  - first:
+      213: -8988293804503415623
+    second: chr_fler_combat_24
+  - first:
+      213: 1628634430234267851
+    second: chr_fler_combat_25
+  - first:
+      213: 8442580821675730872
+    second: chr_fler_combat_26
+  - first:
+      213: -4988898147344600009
+    second: chr_fler_combat_27
+  - first:
+      213: 2002888114345500376
+    second: chr_fler_combat_28
+  - first:
+      213: -5807447562019585869
+    second: chr_fler_combat_29
+  - first:
+      213: -3636117917496695206
+    second: chr_fler_combat_30
+  - first:
+      213: 1746238803318966873
+    second: chr_fler_combat_31
+  - first:
+      213: -8212115748023848673
+    second: chr_fler_combat_32
+  - first:
+      213: 4310120342367103187
+    second: chr_fler_combat_33
+  - first:
+      213: -7334874094605537905
+    second: chr_fler_combat_34
+  - first:
+      213: 6872899987938825321
+    second: chr_fler_combat_35
+  - first:
+      213: 3087205494591549086
+    second: chr_fler_combat_36
+  - first:
+      213: -5313166876298693742
+    second: chr_fler_combat_37
+  - first:
+      213: -7100269245244384669
+    second: chr_fler_combat_38
+  - first:
+      213: 5277906823247493612
+    second: chr_fler_combat_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: chr_fler_combat_0
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 191
+        width: 29
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 933db2170da981460800000000000000
+      internalID: 7212685023276421945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_1
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 191
+        width: 29
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9ce97aeaedd84a0800000000000000
+      internalID: -6589365838055290440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_2
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 191
+        width: 29
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd05cc0a8e4aaac50800000000000000
+      internalID: 6677330716567294172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_3
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 191
+        width: 29
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee26b927104787a0800000000000000
+      internalID: -6375056279291416854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_4
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 191
+        width: 29
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f264383e7b09feeb0800000000000000
+      internalID: -4688369567598950865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_5
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 191
+        width: 42
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34936f7ed1e851e0800000000000000
+      internalID: -2208767271489006530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_6
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 191
+        width: 45
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 332bf072b30639f80800000000000000
+      internalID: -8101025497534713293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_7
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 191
+        width: 45
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02665a026a328f480800000000000000
+      internalID: -8865296670059567584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_8
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 191
+        width: 41
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87b115cb68224cbe0800000000000000
+      internalID: -1458002417280803976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_9
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 191
+        width: 41
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425442066007326f0800000000000000
+      internalID: -710601143509301980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_10
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 127
+        width: 29
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f26de1de325059610800000000000000
+      internalID: 1627212492224517679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_11
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 127
+        width: 29
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c214922829f3a7320800000000000000
+      internalID: 2556425636967694636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_12
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 127
+        width: 29
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 805eea5ba97307030800000000000000
+      internalID: 3490350848824763656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_13
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 127
+        width: 29
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 782c45d04bab769b0800000000000000
+      internalID: -5086891971611147641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_14
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 127
+        width: 29
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d428411f9c1280b70800000000000000
+      internalID: 8865373017695617613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_15
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 127
+        width: 42
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f67ede5af44f2c20800000000000000
+      internalID: 3183839303698380535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_16
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 127
+        width: 45
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd2b6874b24c62a60800000000000000
+      internalID: 7649016707298013916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_17
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 127
+        width: 45
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00ce8e743f456e240800000000000000
+      internalID: 4820633855006927872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_18
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 127
+        width: 41
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de2bf20798f5d55f0800000000000000
+      internalID: -766351317685783827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_19
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 127
+        width: 41
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6405ac9079f3bc820800000000000000
+      internalID: 2939513099726245958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_20
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 63
+        width: 21
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 806bc6b3e4024d910800000000000000
+      internalID: 1861148066387375624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_21
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 63
+        width: 21
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a40772b2cd0d37c0800000000000000
+      internalID: -4090097756713581402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_22
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 63
+        width: 21
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de515290c9d9d8920800000000000000
+      internalID: 2994222620765132269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_23
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 63
+        width: 21
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a7464ee35b39ab0800000000000000
+      internalID: -5002455479354099194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_24
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 63
+        width: 21
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b4cab5286a234380800000000000000
+      internalID: -8988293804503415623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_25
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 63
+        width: 28
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc0951ba2621a9610800000000000000
+      internalID: 1628634430234267851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_26
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 63
+        width: 32
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b7e18fc6821a2570800000000000000
+      internalID: 8442580821675730872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_27
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 63
+        width: 32
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 734bbea319fd3cab0800000000000000
+      internalID: -4988898147344600009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_28
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 63
+        width: 23
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8de5a64d020bbcb10800000000000000
+      internalID: 2002888114345500376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_29
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 63
+        width: 22
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b04d16263dc76fa0800000000000000
+      internalID: -5807447562019585869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_30
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 0
+        width: 21
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a562d2ed40ae98dc0800000000000000
+      internalID: -3636117917496695206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_31
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 0
+        width: 21
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95a84dc80f2eb3810800000000000000
+      internalID: 1746238803318966873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_32
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 0
+        width: 21
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f11b5a0ac34b80e80800000000000000
+      internalID: -8212115748023848673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_33
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 0
+        width: 21
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d8e9f98d9f90db30800000000000000
+      internalID: 4310120342367103187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_34
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 0
+        width: 21
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d62de6fda453a90800000000000000
+      internalID: -7334874094605537905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_35
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 0
+        width: 29
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96451e5ff12716f50800000000000000
+      internalID: 6872899987938825321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_36
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 0
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e63c56a05f7da20800000000000000
+      internalID: 3087205494591549086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_37
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 0
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29338d950e6d346b0800000000000000
+      internalID: -5313166876298693742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_38
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 0
+        width: 26
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36ad3938db6c67d90800000000000000
+      internalID: -7100269245244384669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chr_fler_combat_39
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 0
+        width: 23
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce9f64dca44ee3940800000000000000
+      internalID: 5277906823247493612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      chr_fler_combat_0: 7212685023276421945
+      chr_fler_combat_1: -6589365838055290440
+      chr_fler_combat_10: 1627212492224517679
+      chr_fler_combat_11: 2556425636967694636
+      chr_fler_combat_12: 3490350848824763656
+      chr_fler_combat_13: -5086891971611147641
+      chr_fler_combat_14: 8865373017695617613
+      chr_fler_combat_15: 3183839303698380535
+      chr_fler_combat_16: 7649016707298013916
+      chr_fler_combat_17: 4820633855006927872
+      chr_fler_combat_18: -766351317685783827
+      chr_fler_combat_19: 2939513099726245958
+      chr_fler_combat_2: 6677330716567294172
+      chr_fler_combat_20: 1861148066387375624
+      chr_fler_combat_21: -4090097756713581402
+      chr_fler_combat_22: 2994222620765132269
+      chr_fler_combat_23: -5002455479354099194
+      chr_fler_combat_24: -8988293804503415623
+      chr_fler_combat_25: 1628634430234267851
+      chr_fler_combat_26: 8442580821675730872
+      chr_fler_combat_27: -4988898147344600009
+      chr_fler_combat_28: 2002888114345500376
+      chr_fler_combat_29: -5807447562019585869
+      chr_fler_combat_3: -6375056279291416854
+      chr_fler_combat_30: -3636117917496695206
+      chr_fler_combat_31: 1746238803318966873
+      chr_fler_combat_32: -8212115748023848673
+      chr_fler_combat_33: 4310120342367103187
+      chr_fler_combat_34: -7334874094605537905
+      chr_fler_combat_35: 6872899987938825321
+      chr_fler_combat_36: 3087205494591549086
+      chr_fler_combat_37: -5313166876298693742
+      chr_fler_combat_38: -7100269245244384669
+      chr_fler_combat_39: 5277906823247493612
+      chr_fler_combat_4: -4688369567598950865
+      chr_fler_combat_5: -2208767271489006530
+      chr_fler_combat_6: -8101025497534713293
+      chr_fler_combat_7: -8865296670059567584
+      chr_fler_combat_8: -1458002417280803976
+      chr_fler_combat_9: -710601143509301980
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

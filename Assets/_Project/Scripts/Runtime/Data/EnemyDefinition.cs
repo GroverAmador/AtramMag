@@ -45,12 +45,19 @@ namespace AtramMag
         public float preferredDistance = 6f;
         public bool ranged;
         public float hoverHeight = 0f;
+        [Tooltip("Vuela: no le afecta la gravedad (se mantiene a la altura de aparición). Arenas aéreas.")] public bool flying;
 
         [Header("Mini jefe")]
         public bool isMiniBoss;
         [Tooltip("Fase 2 al bajar de este porcentaje de vida")] [Range(0f, 1f)] public float phase2Threshold = 0.5f;
         public float phase2SpeedMultiplier = 1.4f;
         public float areaAttackRadius = 4f;
+
+        [Header("Jefe (varias fases)")]
+        [Tooltip("Jefe principal de acto: barra de jefe y fases de 'phases'")] public bool isBoss;
+        [Tooltip("Fases adicionales ordenadas por umbral descendente. Si está vacío y isMiniBoss, se usa phase2Threshold.")]
+        public List<BossPhase> phases = new List<BossPhase>();
+        [Tooltip("Probabilidad base de ataque en área (jefes y mini jefes)")] [Range(0f, 1f)] public float areaAttackChance = 0.25f;
 
         [Header("Botín")]
         public List<LootEntry> loot = new List<LootEntry>();
@@ -60,5 +67,22 @@ namespace AtramMag
         [Header("Visual placeholder")]
         public Color color = Color.red;
         public float scale = 1f;
+        [Tooltip("Sprite por convención: Art/Resources/Sprites/Enemies/enm_<spriteId>. Vacío = id")] public string spriteId;
+    }
+
+    [Serializable]
+    public class BossPhase
+    {
+        [Tooltip("La fase empieza al bajar de este porcentaje de vida")] [Range(0f, 1f)] public float threshold = 0.5f;
+        public string name = "Fase 2";
+        public float speedMultiplier = 1.3f;
+        [Range(0f, 1f)] public float areaAttackChance = 0.5f;
+        [Tooltip("Multiplicador del tiempo entre ataques (<1 = más agresivo)")] public float cooldownMultiplier = 0.75f;
+        [Tooltip("Invoca refuerzos al entrar en la fase (vacío = ninguno)")] public string summonEnemyId;
+        public int summonCount;
+        [Tooltip("Ráfaga de proyectiles en abanico tras el ataque normal (0 = sin ráfaga)")] public int volleyProjectiles;
+        [Tooltip("Diálogo breve (bark) al entrar en la fase")] public string barkDialogueId;
+        [Tooltip("Bandera que se activa al entrar en la fase")] public string flagOnEnter;
+        [Tooltip("Multiplicador de daño recibido durante la fase (p. ej. 0,3 = casi invulnerable)")] public float damageTakenMultiplier = 1f;
     }
 }

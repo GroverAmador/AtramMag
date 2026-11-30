@@ -93,6 +93,7 @@ namespace AtramMag
             if (s == null || s.IsEmpty) return false;
             var def = GameServices.Db.Item(s.itemId);
             if (def != null && def.type == ItemType.KeyItem) { error = "Los objetos clave no se pueden borrar."; return false; }
+            if (s.spell != null && !string.IsNullOrEmpty(s.spell.specialId)) { error = "La muesca espacial es única: no se puede borrar."; return false; }
             return true;
         }
 

@@ -29,6 +29,7 @@ namespace AtramMag
             GameEvents.ItemCrafted += (id, n) => Increment(ObjectiveType.Craft, id, n);
             GameEvents.ZoneReached += id => Increment(ObjectiveType.Reach, id, 1);
             GameEvents.InventoryChanged += _ => EvaluateAll();
+            GameEvents.FlagSet += _ => EvaluateAll();
         }
 
         QuestDefinition Def(string id) => GameServices.Db.Quest(id);
@@ -79,6 +80,11 @@ namespace AtramMag
             if (!_progress.TryGetValue(questId, out var p)) return 0;
             var o = Def(questId).objectives[index];
             if (o.type == ObjectiveType.Collect) return Mathf.Min(o.requiredCount, GameServices.Inventory.Count(o.targetId));
+            if (o.type == ObjectiveType.Flag)
+            {
+                if (o.targetId != null && o.targetId.EndsWith("*")) return Mathf.Min(o.requiredCount, GameServices.Flags.CountPrefix(o.targetId.TrimEnd('*')));
+                return GameServices.Flags.Has(o.targetId) ? o.requiredCount : 0;
+            }
             return index < p.counts.Count ? p.counts[index] : 0;
         }
 

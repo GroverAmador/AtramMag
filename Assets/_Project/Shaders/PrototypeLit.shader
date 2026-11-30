@@ -39,8 +39,8 @@ Shader "AtramMag/PrototypeLit"
                 if (_GridScale > 0)
                 {
                     float2 g = abs(frac(i.wpos.xz / _GridScale) - 0.5);
-                    float line = step(0.47, max(g.x, g.y));
-                    c.rgb *= lerp(1, 0.8, line);
+                    float gridLine = step(0.47, max(g.x, g.y));
+                    c.rgb *= lerp(1, 0.8, gridLine);
                 }
                 c.a = 1;
                 return c;
