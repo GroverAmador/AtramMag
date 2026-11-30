@@ -48,7 +48,7 @@
 | `Scripts/Runtime/Player` | `PlayerController` (dash, teletransporte, vuelo), `CameraController` (prototipo) |
 | `Scripts/Runtime/Combat` | `Health`, `StatusEffectHost`, `EnemyController`, `EnemySpawner` |
 | `Scripts/Runtime/Quests` · `Dialogue` | `QuestManager`; `DialogueManager` (blips), `SceneSequenceManager`, `TransitionSceneBootstrap` (escenas 2D por pasos) |
-| `Scripts/Runtime/Save` · `Audio` · `UI` · `World` | Guardado JSON v2; audio sintético placeholder; UI **IMGUI provisional**; interactuables, minimapa, visuales placeholder |
+| `Scripts/Runtime/Save` · `Audio` · `UI` · `World` | Guardado JSON v2; audio sintético placeholder; UI en **UI Toolkit** (`UIManager` + `UIHud` + `UIPanels`, estilos en `UI/Resources/UI/GameUI.uss`); interactuables, minimapa, visuales placeholder |
 | `Scripts/Runtime/Prototype` | `PlaceholderContent` (datos de prueba), `PrototypeBootstrap` (escena de laboratorio 3D) |
 | `Scripts/Editor` | Menús de prototipo, sincronización de Build Settings, importador pixel art |
 | `Scenes` | `Lab_Prototype` (3D), `Transition2D_Prototype` (2D) |
@@ -111,10 +111,12 @@
 ### 4.2 Verificación pendiente en Unity
 - [x] **V-01** Abrir el proyecto: compila sin errores tras los últimos cambios (inventario/bolsa, GameCore, `PixelArtImporter`, sprites).
   > Verificado en Unity 6000.5.5f1: compila sin errores (se corrigió un error previo del shader PrototypeLit: `line` es palabra reservada en HLSL y dejaba la geometría en magenta).
-- [ ] **V-02** `Transition2D_Prototype` → diálogo con elección → carga `Lab_Prototype` conservando inventario y banderas.
+- [x] **V-02** `Transition2D_Prototype` → diálogo con elección → carga `Lab_Prototype` conservando inventario y banderas.
+  > Verificado en Play (2026-11-30): elección «Continuar» → `Lab_Prototype` con jugador, monedas y banderas conservadas (`ph_transicion_aceptada`, `ph_transicion_vista` y una bandera de prueba). Ojo: por F-04 las escenas del prototipo están desactivadas en Build Settings; para repetir la prueba hay que activarlas temporalmente (menú «AtramMag › Prototipo › Registrar escenas»).
 - [ ] **V-03** Ciclo completo en `Lab_Prototype`: crear hechizo → grabar muesca → colocarla en la bolsa → lanzar → derrotar enemigo → material → destilar → completar misión de cacería → guardar y cargar.
 - [ ] **V-04** Combate en un equipo más potente: rendimiento con 10+ enemigos y ajustes de cámara (el responsable lo probará).
-- [ ] **V-05** Menú **AtramMag › Arte › Cortar hojas de personajes**: sprites cortados con pivote en los pies.
+- [x] **V-05** Menú **AtramMag › Arte › Cortar hojas de personajes**: sprites cortados con pivote en los pies.
+  > Ejecutado (2026-11-30): 128 sprites (Fler y Lefia, exploración 24 + combate 40 cada una) con nombres del manifest y pivote en los pies (los `.meta` tenían antes un corte automático con pivote abajo a la izquierda). Ninguna escena ni prefab referenciaba los cortes antiguos.
 
 ---
 
@@ -126,8 +128,8 @@
   > Progreso: el código ya pide las animaciones `dash`, `teleport` y `defeat` (respaldo a idle). Faltan los cuadros en las hojas.
 - [ ] **B-03** ⛔ (D-5) Cerrar la cámara de combate a partir del prototipo; exponer sensibilidad en opciones.
 - [ ] **B-04** ⛔ (D-8) Cambiar a Universal Renderer y sustituir los shaders de prototipo por materiales URP.
-- [~] **B-05** Migrar la UI de IMGUI a UI Toolkit (HUD, inventario, libreta, herrería, destilación, tienda, misiones, mapa, opciones, diálogo) reutilizando `InventoryTransfer`, `SpellBookManager`, etc. *Acepta:* paridad funcional y escala correcta a 1080p/1440p.
-  > Progreso: el menú principal, la carga de partidas, las opciones (vídeo, audio, control y remapeo) y los créditos ya son UI Toolkit (`Assets/_Project/UI`, tema propio `AtramMagTheme.tss`). El HUD y los paneles del juego (inventario, libreta, herrería, destilación, tienda, misiones, mapa, diálogo) siguen en IMGUI.
+- [x] **B-05** Migrar la UI de IMGUI a UI Toolkit (HUD, inventario, libreta, herrería, destilación, tienda, misiones, mapa, opciones, diálogo) reutilizando `InventoryTransfer`, `SpellBookManager`, etc. *Acepta:* paridad funcional y escala correcta a 1080p/1440p.
+  > Toda la interfaz es UI Toolkit; ya no queda IMGUI en el código de juego. `UIManager` (núcleo, capas, entrada, notificaciones), `UIHud` (vida/maná, movilidad, monedas, bolsa de muescas con recarga, minimapa con Painter2D, misiones, barra de jefe, retícula, aviso [F], diálogo con retrato y opciones, fundido/«Cargando…»/rótulos de `SceneFlow`) y `UIPanels` (inventario con arrastrar y soltar y confirmación de borrado, libreta con lienzo de dibujo, misiones, mapa continental, opciones y ranuras, herrería, destilación, tienda). Escala por `PanelSettings` (referencia 1920×1080, Scale With Screen Size): 1080p y 1440p comparten el mismo diseño. Probado en Play (Liverz y `A1_T02`) con eventos de puntero simulados: arrastrar muesca a la bolsa, borrar con confirmación, dibujar círculo+punto (reconocido) y crear hechizo, elegir opción de diálogo, abrir herrería, destilación y tienda; 0 errores en consola y 16 pruebas EditMode en verde. Falta una pasada con ratón real y en un monitor de 1440p.
 - [~] **B-06** Separar componentes en un archivo por clase (`Interactables.cs`, `MapManager.cs`, `SpellEffects.cs`...) para poder añadirlos desde el Inspector; convertir NPC, estaciones y spawners en prefabs.
   > 18 componentes separados en su propio archivo (Interactables, SpellEffects, Damage, MapManager...). Los NPC/estaciones se construyen por código con `ZoneBuilder`; prefabs pendientes cuando haya arte 3D.
 - [x] **B-07** Importador de guion: lee el JSON de escenas/diálogos (formato de `Docs/Contexto_Narrativo_Acto1_para_Guion.txt`, sección 9) y crea `DialogueDefinition`, hablantes y secuencias 2D/3D. Informe de ids faltantes.
@@ -452,3 +454,5 @@
 | 2026-11-30 | A3-01…A3-91, D-10 | Acto 3 completo: 6 zonas 3D sobre plataformas y 5 transiciones, corrientes de viento, anillos de vuelo, segunda mejora, hechizos espaciales en muesca única, Lady Vespera en arena aérea. Recorrido completo en Play sin errores; 14 pruebas EditMode en verde. |
 | 2026-11-30 | A4-01…A4-91, D-6, D-11 | Acto 4 completo: 4 zonas 3D y 5 escenas 2D, magia irregular por zonas, comandante sin rostro, guardián antiguo, Lefia la Arquitecta con reglas por fase, pluma antigua, diario de Guilhem y epílogo. Recorrido completo en Play sin errores; 16 pruebas EditMode en verde. Pendiente: sección 10 (cierre) y B-05 (UI Toolkit). |
 | 2026-11-30 | F-01, F-02, F-04, B-10, B-12 (F-03, F-05, B-05 en curso) | Cierre: menú principal, opciones y créditos en UI Toolkit; ajustes persistentes y remapeo; depuración fuera de la build final; prueba de rendimiento; build de Windows sin errores. |
+| 2026-11-30 | B-05 | HUD, diálogo, inventario, libreta, misiones, mapa, opciones, herrería, destilación, tienda y fundidos de escena migrados de IMGUI a UI Toolkit (`UIManager`/`UIHud`/`UIPanels` + `GameUI.uss`). `SceneFlow` ya no dibuja con OnGUI (expone `TitleAlpha`). Probado en Play con eventos de puntero simulados; 0 errores; 16 pruebas EditMode en verde. |
+| 2026-11-30 | V-02, V-05 | Verificados en Unity: transición 2D del prototipo → laboratorio conservando inventario y banderas; hojas de Fler y Lefia recortadas por manifest con pivote en los pies. |

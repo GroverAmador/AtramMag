@@ -2,7 +2,7 @@
 
 **Jugar desde el principio:** abre `Scenes/MainMenu.unity` y pulsa Play (también es la primera escena de la build).
 **Build de Windows:** menú **AtramMag › Build › Windows (final)** → `Builds/Windows/atramMag.exe`. La versión de desarrollo conserva F1/F2/F5/F9.
-**UI Toolkit:** menú, opciones y créditos en `Assets/_Project/UI` (tema propio `AtramMagTheme.tss`, PanelSettings en `UI/Resources/UI`).
+**UI Toolkit:** toda la interfaz (menú, opciones, créditos, HUD, diálogo y paneles del juego) en `Assets/_Project/UI` (tema propio `AtramMagTheme.tss`, `GameUI.uss` y PanelSettings en `UI/Resources/UI`).
 
 
 **Jugar:** menú **AtramMag › Acto 1 › Abrir escena inicial** (`Scenes/Acto1/A1_T01_LaCarta.unity`) y Play.
@@ -65,4 +65,4 @@ Definidos en el GDD: WASD, clic izq. (lanzar), clic der. (mini teletransporte), 
 | Player | `PlayerController` (dash, teletransporte, vuelo), `CameraController` (prototipo 2.5D) |
 | Combat | `Health`, `StatusEffectHost`, `EnemyController`, `EnemySpawner` |
 | Quests / Dialogue | `QuestManager`, `DialogueManager` (blips), `SceneSequenceManager` |
-| Save / Audio / UI / World | Guardado JSON, audio sintético, IMGUI provisional, interactuables, minimapa |
+| Save / Audio / UI / World | Guardado JSON, audio sintético, interfaz en UI Toolkit (GameUI.uss), interactuables, minimapa |

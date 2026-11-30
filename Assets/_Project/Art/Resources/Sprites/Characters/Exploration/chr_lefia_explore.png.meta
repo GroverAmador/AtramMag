@@ -169,529 +169,529 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: chr_lefia_explore_0
+      name: lefia_explore_idle_down_0
       rect:
         serializedVersion: 2
-        x: 4
+        x: 0
         y: 72
-        width: 17
+        width: 24
         height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 10c2a39ab6a778fd0800000000000000
-      internalID: -2339766878576432127
+      spriteID: f93aea8bd5ec45c4988a43c0b0b0e51a
+      internalID: 1393408632
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_1
+      name: lefia_explore_idle_down_1
       rect:
         serializedVersion: 2
-        x: 28
+        x: 24
         y: 72
-        width: 17
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5721f6624e031adc0800000000000000
-      internalID: -3629566068228418955
+      spriteID: d3577e09dd7db914499564119b29492e
+      internalID: 1111450073
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_2
+      name: lefia_explore_walk_down_0
       rect:
         serializedVersion: 2
-        x: 52
+        x: 48
         y: 72
-        width: 17
+        width: 24
         height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 33e132ae8b8ba3da0800000000000000
-      internalID: -5964251652157137357
+      spriteID: 091cac478e74ad542846e50c86ff9e15
+      internalID: 878339450
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_3
+      name: lefia_explore_walk_down_1
       rect:
         serializedVersion: 2
-        x: 76
-        y: 73
-        width: 17
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ec9c820029d963380800000000000000
-      internalID: -8991826355605157426
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chr_lefia_explore_4
-      rect:
-        serializedVersion: 2
-        x: 76
-        y: 49
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 29d60ed1519550a50800000000000000
-      internalID: 6486688785527500178
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chr_lefia_explore_5
-      rect:
-        serializedVersion: 2
-        x: 100
+        x: 72
         y: 72
-        width: 17
+        width: 24
         height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b9af75af64d955d00800000000000000
-      internalID: 960847023686810267
+      spriteID: d2aabdc95b191a0498dbc36123e9f074
+      internalID: 1104430771
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_6
+      name: lefia_explore_walk_down_2
       rect:
         serializedVersion: 2
-        x: 124
-        y: 73
-        width: 17
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 388791b25be812070800000000000000
-      internalID: 8079896115242694787
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chr_lefia_explore_7
-      rect:
-        serializedVersion: 2
-        x: 124
-        y: 49
-        width: 16
+        x: 96
+        y: 72
+        width: 24
         height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 06155f16d2def9bd0800000000000000
-      internalID: -2621115678933560992
+      spriteID: e96ad2676ec7f564bba98496e2b34569
+      internalID: -1316975439
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_8
+      name: lefia_explore_walk_down_3
       rect:
         serializedVersion: 2
-        x: 4
+        x: 120
+        y: 72
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aedb69c8dc2c84147be283c4cc27ba1f
+      internalID: 1575646088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_idle_left_0
+      rect:
+        serializedVersion: 2
+        x: 0
         y: 48
-        width: 16
+        width: 24
         height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 134a2aa82f73d8ab0800000000000000
-      internalID: -5004282096091225039
+      spriteID: 6065ad931aeb9124a84d9a35392c8b6a
+      internalID: 1714701318
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_9
+      name: lefia_explore_idle_left_1
       rect:
         serializedVersion: 2
-        x: 4
-        y: 24
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4fb4939600654dd20800000000000000
-      internalID: 3302358986534767604
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chr_lefia_explore_10
-      rect:
-        serializedVersion: 2
-        x: 28
+        x: 24
         y: 48
-        width: 16
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7b8717f0e87aaf290800000000000000
-      internalID: -7855782371408119625
+      spriteID: 0db910b590863db4a87c8e402fdc0f7d
+      internalID: 1166159857
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_11
+      name: lefia_explore_walk_left_0
       rect:
         serializedVersion: 2
-        x: 52
+        x: 48
         y: 48
-        width: 16
+        width: 24
         height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6cb5bbd4163e43dc0800000000000000
-      internalID: -3660050590089913402
+      spriteID: c74fecbe8675aeb4d9f1a8bfabd6819b
+      internalID: -1831328881
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_12
+      name: lefia_explore_walk_left_1
       rect:
         serializedVersion: 2
-        x: 52
-        y: 24
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 542f13f846a031a10800000000000000
-      internalID: 1878856896559051333
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chr_lefia_explore_13
-      rect:
-        serializedVersion: 2
-        x: 76
-        y: 25
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b42c5241a38965a00800000000000000
-      internalID: 744950163589939787
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chr_lefia_explore_14
-      rect:
-        serializedVersion: 2
-        x: 100
+        x: 72
         y: 48
-        width: 16
+        width: 24
         height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 02c5df6bd15490dc0800000000000000
-      internalID: -3672328027217503200
+      spriteID: 8982a3531d24fee4ea524e590de0d85b
+      internalID: 1291435631
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_15
+      name: lefia_explore_walk_left_2
       rect:
         serializedVersion: 2
-        x: 100
+        x: 96
+        y: 48
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22e24c282a8855949b279aff89c8b064
+      internalID: -421282411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_walk_left_3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 48
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aec0d5f26b268624884b3a1f11b0f9aa
+      internalID: -2078802611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_idle_right_0
+      rect:
+        serializedVersion: 2
+        x: 0
         y: 24
-        width: 16
+        width: 24
         height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 86547d3bab76d4c70800000000000000
-      internalID: 8956929285488592232
+      spriteID: d4c20e3382756e04c8d944e8c442d2dc
+      internalID: -1304616575
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_16
+      name: lefia_explore_idle_right_1
       rect:
         serializedVersion: 2
-        x: 124
-        y: 25
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 97c5cd6ad5486d520800000000000000
-      internalID: 2726512162185698425
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chr_lefia_explore_17
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 0
-        width: 17
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d737ece652a9f2ca0800000000000000
-      internalID: -6039439089717054595
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chr_lefia_explore_18
-      rect:
-        serializedVersion: 2
-        x: 28
+        x: 24
         y: 24
-        width: 16
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 726d4e08609e87e20800000000000000
-      internalID: 3348682537091520039
+      spriteID: ce5d016653865b5448df20bab44770a6
+      internalID: 1100113846
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_19
+      name: lefia_explore_walk_right_0
       rect:
         serializedVersion: 2
-        x: 52
+        x: 48
+        y: 24
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf3fe7b0bd15e7746823d8b1c73911f9
+      internalID: 2130345397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_walk_right_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 24
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9831b30276194f84fa384879547081fe
+      internalID: 1456293444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_walk_right_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 24
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5ae38ed37e61b642ab8526552b1d147
+      internalID: -886474433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_walk_right_3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 24
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 720755fc0bf75654bad828b6315d4a82
+      internalID: -1206455801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_idle_up_0
+      rect:
+        serializedVersion: 2
+        x: 0
         y: 0
-        width: 17
+        width: 24
         height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 12e00b5e82ec7b850800000000000000
-      internalID: 6392804871123242529
+      spriteID: 547fb40d711f70a44a74b64c711afe18
+      internalID: -485772443
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_20
+      name: lefia_explore_idle_up_1
       rect:
         serializedVersion: 2
-        x: 76
-        y: 1
-        width: 17
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d7301da9ea1a22c10800000000000000
-      internalID: 2027360553563915133
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chr_lefia_explore_21
-      rect:
-        serializedVersion: 2
-        x: 100
+        x: 24
         y: 0
-        width: 17
+        width: 24
         height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9655b702097f26b60800000000000000
-      internalID: 7738019308168238441
+      spriteID: edb6e1228a29b2d42985d9e78c91dfa4
+      internalID: -304183428
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_22
+      name: lefia_explore_walk_up_0
       rect:
         serializedVersion: 2
-        x: 124
-        y: 1
-        width: 17
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2fef9b5c9d17d2740800000000000000
-      internalID: 5128880730784005874
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: chr_lefia_explore_23
-      rect:
-        serializedVersion: 2
-        x: 28
+        x: 48
         y: 0
-        width: 17
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 76a0a674c51a0cb70800000000000000
-      internalID: 8917304679900777063
+      spriteID: 499fbc46a9b37cd4584d6f18dfe3f1c5
+      internalID: 732252506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_walk_up_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a22ef6aa8413b8f41a7f23a8cf6fd7fb
+      internalID: -912441957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_walk_up_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2b29cf26d88ed44eb9417b9901332da
+      internalID: 383862986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_walk_up_3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 24
+        height: 24
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e98343c8336a684480ecb1a28d5bd88
+      internalID: 1094726611
       vertices: []
       indices: 
       edges: []
@@ -700,7 +700,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 6abf2b07ba0f1154aa009a3c1363e1ac
     internalID: 0
     vertices: []
     indices: 
@@ -710,30 +710,30 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      chr_lefia_explore_0: -2339766878576432127
-      chr_lefia_explore_1: -3629566068228418955
-      chr_lefia_explore_10: -7855782371408119625
-      chr_lefia_explore_11: -3660050590089913402
-      chr_lefia_explore_12: 1878856896559051333
-      chr_lefia_explore_13: 744950163589939787
-      chr_lefia_explore_14: -3672328027217503200
-      chr_lefia_explore_15: 8956929285488592232
-      chr_lefia_explore_16: 2726512162185698425
-      chr_lefia_explore_17: -6039439089717054595
-      chr_lefia_explore_18: 3348682537091520039
-      chr_lefia_explore_19: 6392804871123242529
-      chr_lefia_explore_2: -5964251652157137357
-      chr_lefia_explore_20: 2027360553563915133
-      chr_lefia_explore_21: 7738019308168238441
-      chr_lefia_explore_22: 5128880730784005874
-      chr_lefia_explore_23: 8917304679900777063
-      chr_lefia_explore_3: -8991826355605157426
-      chr_lefia_explore_4: 6486688785527500178
-      chr_lefia_explore_5: 960847023686810267
-      chr_lefia_explore_6: 8079896115242694787
-      chr_lefia_explore_7: -2621115678933560992
-      chr_lefia_explore_8: -5004282096091225039
-      chr_lefia_explore_9: 3302358986534767604
+      lefia_explore_idle_down_0: 1393408632
+      lefia_explore_idle_down_1: 1111450073
+      lefia_explore_idle_left_0: 1714701318
+      lefia_explore_idle_left_1: 1166159857
+      lefia_explore_idle_right_0: -1304616575
+      lefia_explore_idle_right_1: 1100113846
+      lefia_explore_idle_up_0: -485772443
+      lefia_explore_idle_up_1: -304183428
+      lefia_explore_walk_down_0: 878339450
+      lefia_explore_walk_down_1: 1104430771
+      lefia_explore_walk_down_2: -1316975439
+      lefia_explore_walk_down_3: 1575646088
+      lefia_explore_walk_left_0: -1831328881
+      lefia_explore_walk_left_1: 1291435631
+      lefia_explore_walk_left_2: -421282411
+      lefia_explore_walk_left_3: -2078802611
+      lefia_explore_walk_right_0: 2130345397
+      lefia_explore_walk_right_1: 1456293444
+      lefia_explore_walk_right_2: -886474433
+      lefia_explore_walk_right_3: -1206455801
+      lefia_explore_walk_up_0: 732252506
+      lefia_explore_walk_up_1: -912441957
+      lefia_explore_walk_up_2: 383862986
+      lefia_explore_walk_up_3: 1094726611
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

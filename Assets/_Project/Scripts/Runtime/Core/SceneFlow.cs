@@ -23,6 +23,8 @@ namespace AtramMag
         public string LoadingText { get; private set; }
         public string TitleText { get; private set; }
         float _titleAlpha;
+        /// <summary>Opacidad del rótulo centrado. El fundido, la carga y el rótulo los dibuja UIManager (UI Toolkit).</summary>
+        public float TitleAlpha => _titleAlpha;
 
         public static string CurrentScene => SceneManager.GetActiveScene().name;
 
@@ -88,28 +90,5 @@ namespace AtramMag
             TitleText = null; _titleAlpha = 0f;
         }
 
-        GUIStyle _style;
-        void OnGUI()
-        {
-            GUI.depth = -1000;
-            if (Fade > 0.001f)
-            {
-                var old = GUI.color; GUI.color = new Color(0f, 0f, 0f, Fade);
-                GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
-                GUI.color = old;
-            }
-            if (_style == null) _style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 28, richText = true, wordWrap = true };
-            _style.fontSize = Mathf.RoundToInt(28 * Mathf.Max(0.6f, Screen.height / 900f));
-            if (!string.IsNullOrEmpty(LoadingText))
-            {
-                _style.normal.textColor = new Color(1f, 1f, 1f, 0.8f);
-                GUI.Label(new Rect(0, Screen.height * 0.8f, Screen.width - 40, 60), LoadingText, _style);
-            }
-            if (!string.IsNullOrEmpty(TitleText))
-            {
-                _style.normal.textColor = new Color(1f, 0.92f, 0.75f, _titleAlpha);
-                GUI.Label(new Rect(40, Screen.height * 0.35f, Screen.width - 80, Screen.height * 0.3f), TitleText, _style);
-            }
-        }
     }
 }
