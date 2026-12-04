@@ -75,6 +75,7 @@ namespace AtramMag
     {
         [Tooltip("La fase empieza al bajar de este porcentaje de vida")] [Range(0f, 1f)] public float threshold = 0.5f;
         public string name = "Fase 2";
+        [Tooltip("Sprite de la fase. Vacío conserva el aspecto anterior.")] public string spriteId;
         public float speedMultiplier = 1.3f;
         [Range(0f, 1f)] public float areaAttackChance = 0.5f;
         [Tooltip("Multiplicador del tiempo entre ataques (<1 = más agresivo)")] public float cooldownMultiplier = 0.75f;

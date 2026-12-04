@@ -1,27 +1,27 @@
 ================================================================================
- atramMag — ESPECIFICACIÓN PIXEL ART DE PERSONAJES (v1)
- Sustituye el apartado 0 de "Assets_Necesarios_Acto1.txt" (la referencia de 128 px queda anulada).
+ atramMag — ESPECIFICACIÓN PIXEL ART DE PERSONAJES (v2)
+ Complementa las especificaciones de arte de "Assets_Necesarios_Acto1.txt".
 ================================================================================
 
 1. ESCALAS (dos niveles de detalle)
 --------------------------------------------------------------------------------
                        Exploración / escenas 2D        Combate (escenas 3D de enfrentamiento)
- Cuadro                24 x 24 px                       64 x 64 px
- Altura del personaje  Fler 20 px · Lefia 22 px         Fler 54 px · Lefia 58 px
+ Cuadro                64 x 64 px                       128 x 128 px
+ Altura de referencia  Fler 54 px · Lefia 58 px         Fler 108 px · Lefia 116 px
  Proporción            chibi (cabeza ≈ 45 % altura)     semirrealista (cabeza ≈ 25 % altura)
  Contorno              1 px exterior, color oscuro      1 px exterior, color oscuro
- PPU en Unity          12  (cuadro = 2 unidades)        32  (cuadro = 2 unidades)
+ PPU en Unity          32  (cuadro = 2 unidades)        64  (cuadro = 2 unidades)
  Pivote                pies (bottom-center)             pies (bottom-center)
 
- - Escala de referencia por categoría: todos los NPC adultos de exploración miden 20-22 px; los niños 16 px.
-   En combate, los adultos miden 54-58 px; las criaturas usan cuadros de 64 px (pequeñas) o 96/128 px (jefes).
+ - Los NPC de ambientación usan cuadros de 64 px. Los niños tienen una silueta de unos 43 px.
+   Los enemigos usan cuadros de 128 px, con espacio transparente según el tamaño de cada criatura.
  - Ambas escalas ocupan el mismo tamaño en el mundo (2 unidades), así se puede cambiar de juego de sprites
    entre exploración y combate sin reajustar colisiones.
  - Vista: frontal-cenital estricta (3/4 superior). Sin perspectiva isométrica.
 
 2. PALETA Y SOMBREADO
 --------------------------------------------------------------------------------
- - Máximo 16 colores por personaje (verificado al generar): Fler 16 · Lefia 15 (exploración), 13 (combate).
+ - Máximo 16 colores por personaje en las hojas animadas (verificado al generar).
  - Rampas de 3 tonos por material: sombra (más oscura, tono desplazado hacia azul/violeta), base,
    luz (más clara, tono desplazado hacia amarillo).
  - Luz fija arriba-izquierda. Sombra en el borde inferior-derecho de cada pieza; luz en el borde superior-izquierdo.
@@ -37,31 +37,43 @@
 
 3. HOJAS DE SPRITES
 --------------------------------------------------------------------------------
- Exploración  chr_<personaje>_explore.png  (144 x 96)
-   Filas (de arriba abajo): abajo/frente · izquierda · derecha · arriba/espalda
-   Columnas: idle 0-1 (respiración) · walk 0-3 (paso izq. · paso · paso der. · paso)
- Combate      chr_<personaje>_combat.png   (640 x 256)
-   Filas: frente (lo ven los enemigos) · espalda (cámara sobre el hombro) · derecha · izquierda
-   Columnas: idle 0-3 · cast 0-3 (preparar, alzar, lanzar, sostener) · hit 0-1
+ Exploración  chr_<personaje>_explore.png  (832 x 512)
+   Vistas: abajo/frente · izquierda · derecha · arriba/espalda
+   Secuencia: idle 0-1 · walk 0-3 · cast 0-3 · hit 0-1 · dash 0-2 · teleport 0-3 · defeat 0-3 · talk 0-1
+ Combate      chr_<personaje>_combat.png   (1664 x 1024)
+   Vistas: frente · espalda · derecha · izquierda
+   Secuencia: idle 0-3 · cast 0-3 · hit 0-1 · walk 0-3 · dash 0-2 · teleport 0-3 · defeat 0-3
+ Las primeras 13 columnas ocupan cuatro filas, una por vista. Los cuadros siguientes ocupan otras cuatro filas.
  Nombre de cada sprite: <personaje>_<escala>_<animación>_<vista>_<frame>  (ver characters_manifest.json)
 
- Fotogramas y velocidad sugerida: idle 2 fps (exploración) / 4 fps (combate) · walk 8 fps · cast 12 fps · hit 10 fps.
+ NPC secundarios: NpcAnimations/chr_<id>.png, tira de 8 cuadros de 64 px.
+   Orden: 2 de reposo, 4 de paso y 2 de conversación. Vista frontal orientada a la cámara.
+ Enemigos: EnemyAnimations/enm_<id>.png, 4 columnas y 7 filas de cuadros de 128 px.
+   Filas: reposo, movimiento, anticipación, ataque, guardia, daño y derrota.
+   La fase de furia del Jabalí usa su propia hoja.
+
+ Reproducción: idle 2 fps (exploración) / 4 fps (combate) · walk 8 fps. Los clips puntuales
+ distribuyen sus cuadros durante el tiempo que les asigna el juego.
 
 4. FLUJO DE TRABAJO
 --------------------------------------------------------------------------------
  - Generador: Tools/PixelArt/generate_characters.py (Python 3 + Pillow + numpy).
      python Tools/PixelArt/generate_characters.py
-   Exploración: plantillas pixel a pixel editables en Tools/PixelArt/explore_templates.py (claves de color
-   documentadas en el archivo). Combate: dibujo por piezas con proporciones en PROFILES.
- - Unity: las texturas de Assets/_Project/Art/Sprites se importan solas como pixel art (Point, sin compresión,
+   Ambas escalas se dibujan a resolución nativa por piezas, con proporciones en PROFILES.
+ - Unity: las texturas de Assets/_Project/Art/Resources/Sprites se importan como pixel art (Point, sin compresión,
    PPU por escala). Menú "AtramMag > Arte > Cortar hojas de personajes (manifest)" crea los sprites individuales.
- - Las hojas de COMBATE son una base de animación (proporciones, poses y paleta). Para producción conviene
-   repasarlas a mano (Aseprite) manteniendo tamaño de cuadro, pivote, paleta y nombres.
+ - Fondos 2D del Acto 1: 240 x 135 px, PNG opaco, hasta 36 colores por fondo y filtro Point.
+   Se generaron con ImageGen a partir de descripciones del barco, plaza de Lodes, puerta de Liverz,
+   sala de interrogatorio, puesto en ruinas, salida sudoeste y vista final de Liverz, en estilo pixel art
+   medieval con composición 16:9, planos diferenciados y espacio para los personajes y el diálogo.
+ - Retratos: 512 x 512 px transparentes, dibujados sobre cuadrícula de 128 x 128 y escalados por vecino más cercano.
+ - Iconos de objetos: 128 x 128 px transparentes.
+ - Primeros planos de la carta y la Aguja de Sangre: 960 x 640 px transparentes. Archivos en `Illustrations`,
+   disponibles para montaje en las transiciones.
 
 5. PENDIENTE
 --------------------------------------------------------------------------------
  - Aprobar el diseño de Lefia.
- - Animaciones restantes del GDD: dash, mini teletransporte, derrota (exploración y combate); vuelo (Acto 2).
+ - Conectar la derrota con una secuencia de reaparición y producir la animación de vuelo (Acto 2).
  - 8 direcciones para el jugador si la cámara de combate final lo requiere.
- - Retratos de diálogo, NPC, enemigos e iconos del Acto 1.
 ================================================================================

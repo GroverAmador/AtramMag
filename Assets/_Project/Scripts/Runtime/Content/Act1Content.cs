@@ -161,7 +161,7 @@ namespace AtramMag
             j.spriteId = "jabali_fuego"; j.isMiniBoss = true; j.attackRange = 2.8f; j.areaAttackRadius = 4.5f; j.telegraphTime = 0.9f; j.detectionRange = 15f; j.defense = 1f; j.guardChance = 0.15f;
             j.elementModifiers.Add(new ElementModifier { element = Element.Fire, damageMultiplier = 0.3f });
             j.elementModifiers.Add(new ElementModifier { element = Element.Ice, damageMultiplier = 1.5f });
-            j.phases.Add(new BossPhase { threshold = 0.5f, name = "Fuego gemelo", speedMultiplier = 1.4f, areaAttackChance = 0.6f, cooldownMultiplier = 0.7f, volleyProjectiles = 3 });
+            j.phases.Add(new BossPhase { threshold = 0.5f, name = "Fuego gemelo", spriteId = "jabali_fuego_furia", speedMultiplier = 1.4f, areaAttackChance = 0.6f, cooldownMultiplier = 0.7f, volleyProjectiles = 3 });
             j.loot.Add(new LootEntry { itemId = "glandula_ceniza", chance = 1f }); j.coinsMin = 20; j.coinsMax = 35;
 
             // Saqueadores (A1-33)

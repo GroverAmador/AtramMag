@@ -5,7 +5,7 @@
    "file": "Exploration/chr_fler_explore.png",
    "character": "fler",
    "scale": "explore",
-   "frame": 24,
+   "frame": 64,
    "colors": 16,
    "views": [
     "down",
@@ -21,6 +21,30 @@
     [
      "walk",
      4
+    ],
+    [
+     "cast",
+     4
+    ],
+    [
+     "hit",
+     2
+    ],
+    [
+     "dash",
+     3
+    ],
+    [
+     "teleport",
+     4
+    ],
+    [
+     "defeat",
+     4
+    ],
+    [
+     "talk",
+     2
     ]
    ],
    "sprites": [
@@ -30,59 +54,249 @@
      "view": "down",
      "frame": 0,
      "x": 0,
-     "y": 72,
-     "w": 24,
-     "h": 24
+     "y": 448,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_idle_down_1",
      "anim": "idle",
      "view": "down",
      "frame": 1,
-     "x": 24,
-     "y": 72,
-     "w": 24,
-     "h": 24
+     "x": 64,
+     "y": 448,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_down_0",
      "anim": "walk",
      "view": "down",
      "frame": 0,
-     "x": 48,
-     "y": 72,
-     "w": 24,
-     "h": 24
+     "x": 128,
+     "y": 448,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_down_1",
      "anim": "walk",
      "view": "down",
      "frame": 1,
-     "x": 72,
-     "y": 72,
-     "w": 24,
-     "h": 24
+     "x": 192,
+     "y": 448,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_down_2",
      "anim": "walk",
      "view": "down",
      "frame": 2,
-     "x": 96,
-     "y": 72,
-     "w": 24,
-     "h": 24
+     "x": 256,
+     "y": 448,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_down_3",
      "anim": "walk",
      "view": "down",
      "frame": 3,
-     "x": 120,
-     "y": 72,
-     "w": 24,
-     "h": 24
+     "x": 320,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_down_0",
+     "anim": "cast",
+     "view": "down",
+     "frame": 0,
+     "x": 384,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_down_1",
+     "anim": "cast",
+     "view": "down",
+     "frame": 1,
+     "x": 448,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_down_2",
+     "anim": "cast",
+     "view": "down",
+     "frame": 2,
+     "x": 512,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_down_3",
+     "anim": "cast",
+     "view": "down",
+     "frame": 3,
+     "x": 576,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_hit_down_0",
+     "anim": "hit",
+     "view": "down",
+     "frame": 0,
+     "x": 640,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_hit_down_1",
+     "anim": "hit",
+     "view": "down",
+     "frame": 1,
+     "x": 704,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_dash_down_0",
+     "anim": "dash",
+     "view": "down",
+     "frame": 0,
+     "x": 768,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_dash_down_1",
+     "anim": "dash",
+     "view": "down",
+     "frame": 1,
+     "x": 0,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_dash_down_2",
+     "anim": "dash",
+     "view": "down",
+     "frame": 2,
+     "x": 64,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_down_0",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 0,
+     "x": 128,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_down_1",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 1,
+     "x": 192,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_down_2",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 2,
+     "x": 256,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_down_3",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 3,
+     "x": 320,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_down_0",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 0,
+     "x": 384,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_down_1",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 1,
+     "x": 448,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_down_2",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 2,
+     "x": 512,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_down_3",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 3,
+     "x": 576,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_talk_down_0",
+     "anim": "talk",
+     "view": "down",
+     "frame": 0,
+     "x": 640,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_talk_down_1",
+     "anim": "talk",
+     "view": "down",
+     "frame": 1,
+     "x": 704,
+     "y": 192,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_idle_left_0",
@@ -90,59 +304,249 @@
      "view": "left",
      "frame": 0,
      "x": 0,
-     "y": 48,
-     "w": 24,
-     "h": 24
+     "y": 384,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_idle_left_1",
      "anim": "idle",
      "view": "left",
      "frame": 1,
-     "x": 24,
-     "y": 48,
-     "w": 24,
-     "h": 24
+     "x": 64,
+     "y": 384,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_left_0",
      "anim": "walk",
      "view": "left",
      "frame": 0,
-     "x": 48,
-     "y": 48,
-     "w": 24,
-     "h": 24
+     "x": 128,
+     "y": 384,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_left_1",
      "anim": "walk",
      "view": "left",
      "frame": 1,
-     "x": 72,
-     "y": 48,
-     "w": 24,
-     "h": 24
+     "x": 192,
+     "y": 384,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_left_2",
      "anim": "walk",
      "view": "left",
      "frame": 2,
-     "x": 96,
-     "y": 48,
-     "w": 24,
-     "h": 24
+     "x": 256,
+     "y": 384,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_left_3",
      "anim": "walk",
      "view": "left",
      "frame": 3,
-     "x": 120,
-     "y": 48,
-     "w": 24,
-     "h": 24
+     "x": 320,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_left_0",
+     "anim": "cast",
+     "view": "left",
+     "frame": 0,
+     "x": 384,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_left_1",
+     "anim": "cast",
+     "view": "left",
+     "frame": 1,
+     "x": 448,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_left_2",
+     "anim": "cast",
+     "view": "left",
+     "frame": 2,
+     "x": 512,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_left_3",
+     "anim": "cast",
+     "view": "left",
+     "frame": 3,
+     "x": 576,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_hit_left_0",
+     "anim": "hit",
+     "view": "left",
+     "frame": 0,
+     "x": 640,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_hit_left_1",
+     "anim": "hit",
+     "view": "left",
+     "frame": 1,
+     "x": 704,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_dash_left_0",
+     "anim": "dash",
+     "view": "left",
+     "frame": 0,
+     "x": 768,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_dash_left_1",
+     "anim": "dash",
+     "view": "left",
+     "frame": 1,
+     "x": 0,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_dash_left_2",
+     "anim": "dash",
+     "view": "left",
+     "frame": 2,
+     "x": 64,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_left_0",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 0,
+     "x": 128,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_left_1",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 1,
+     "x": 192,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_left_2",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 2,
+     "x": 256,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_left_3",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 3,
+     "x": 320,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_left_0",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 0,
+     "x": 384,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_left_1",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 1,
+     "x": 448,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_left_2",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 2,
+     "x": 512,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_left_3",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 3,
+     "x": 576,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_talk_left_0",
+     "anim": "talk",
+     "view": "left",
+     "frame": 0,
+     "x": 640,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_talk_left_1",
+     "anim": "talk",
+     "view": "left",
+     "frame": 1,
+     "x": 704,
+     "y": 128,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_idle_right_0",
@@ -150,59 +554,249 @@
      "view": "right",
      "frame": 0,
      "x": 0,
-     "y": 24,
-     "w": 24,
-     "h": 24
+     "y": 320,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_idle_right_1",
      "anim": "idle",
      "view": "right",
      "frame": 1,
-     "x": 24,
-     "y": 24,
-     "w": 24,
-     "h": 24
+     "x": 64,
+     "y": 320,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_right_0",
      "anim": "walk",
      "view": "right",
      "frame": 0,
-     "x": 48,
-     "y": 24,
-     "w": 24,
-     "h": 24
+     "x": 128,
+     "y": 320,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_right_1",
      "anim": "walk",
      "view": "right",
      "frame": 1,
-     "x": 72,
-     "y": 24,
-     "w": 24,
-     "h": 24
+     "x": 192,
+     "y": 320,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_right_2",
      "anim": "walk",
      "view": "right",
      "frame": 2,
-     "x": 96,
-     "y": 24,
-     "w": 24,
-     "h": 24
+     "x": 256,
+     "y": 320,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_right_3",
      "anim": "walk",
      "view": "right",
      "frame": 3,
-     "x": 120,
-     "y": 24,
-     "w": 24,
-     "h": 24
+     "x": 320,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_right_0",
+     "anim": "cast",
+     "view": "right",
+     "frame": 0,
+     "x": 384,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_right_1",
+     "anim": "cast",
+     "view": "right",
+     "frame": 1,
+     "x": 448,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_right_2",
+     "anim": "cast",
+     "view": "right",
+     "frame": 2,
+     "x": 512,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_right_3",
+     "anim": "cast",
+     "view": "right",
+     "frame": 3,
+     "x": 576,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_hit_right_0",
+     "anim": "hit",
+     "view": "right",
+     "frame": 0,
+     "x": 640,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_hit_right_1",
+     "anim": "hit",
+     "view": "right",
+     "frame": 1,
+     "x": 704,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_dash_right_0",
+     "anim": "dash",
+     "view": "right",
+     "frame": 0,
+     "x": 768,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_dash_right_1",
+     "anim": "dash",
+     "view": "right",
+     "frame": 1,
+     "x": 0,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_dash_right_2",
+     "anim": "dash",
+     "view": "right",
+     "frame": 2,
+     "x": 64,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_right_0",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 0,
+     "x": 128,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_right_1",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 1,
+     "x": 192,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_right_2",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 2,
+     "x": 256,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_right_3",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 3,
+     "x": 320,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_right_0",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 0,
+     "x": 384,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_right_1",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 1,
+     "x": 448,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_right_2",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 2,
+     "x": 512,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_right_3",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 3,
+     "x": 576,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_talk_right_0",
+     "anim": "talk",
+     "view": "right",
+     "frame": 0,
+     "x": 640,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_talk_right_1",
+     "anim": "talk",
+     "view": "right",
+     "frame": 1,
+     "x": 704,
+     "y": 64,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_idle_up_0",
@@ -210,59 +804,249 @@
      "view": "up",
      "frame": 0,
      "x": 0,
-     "y": 0,
-     "w": 24,
-     "h": 24
+     "y": 256,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_idle_up_1",
      "anim": "idle",
      "view": "up",
      "frame": 1,
-     "x": 24,
-     "y": 0,
-     "w": 24,
-     "h": 24
+     "x": 64,
+     "y": 256,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_up_0",
      "anim": "walk",
      "view": "up",
      "frame": 0,
-     "x": 48,
-     "y": 0,
-     "w": 24,
-     "h": 24
+     "x": 128,
+     "y": 256,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_up_1",
      "anim": "walk",
      "view": "up",
      "frame": 1,
-     "x": 72,
-     "y": 0,
-     "w": 24,
-     "h": 24
+     "x": 192,
+     "y": 256,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_up_2",
      "anim": "walk",
      "view": "up",
      "frame": 2,
-     "x": 96,
-     "y": 0,
-     "w": 24,
-     "h": 24
+     "x": 256,
+     "y": 256,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "fler_explore_walk_up_3",
      "anim": "walk",
      "view": "up",
      "frame": 3,
-     "x": 120,
+     "x": 320,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_up_0",
+     "anim": "cast",
+     "view": "up",
+     "frame": 0,
+     "x": 384,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_up_1",
+     "anim": "cast",
+     "view": "up",
+     "frame": 1,
+     "x": 448,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_up_2",
+     "anim": "cast",
+     "view": "up",
+     "frame": 2,
+     "x": 512,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_cast_up_3",
+     "anim": "cast",
+     "view": "up",
+     "frame": 3,
+     "x": 576,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_hit_up_0",
+     "anim": "hit",
+     "view": "up",
+     "frame": 0,
+     "x": 640,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_hit_up_1",
+     "anim": "hit",
+     "view": "up",
+     "frame": 1,
+     "x": 704,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_dash_up_0",
+     "anim": "dash",
+     "view": "up",
+     "frame": 0,
+     "x": 768,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_dash_up_1",
+     "anim": "dash",
+     "view": "up",
+     "frame": 1,
+     "x": 0,
      "y": 0,
-     "w": 24,
-     "h": 24
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_dash_up_2",
+     "anim": "dash",
+     "view": "up",
+     "frame": 2,
+     "x": 64,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_up_0",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 0,
+     "x": 128,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_up_1",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 1,
+     "x": 192,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_up_2",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 2,
+     "x": 256,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_teleport_up_3",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 3,
+     "x": 320,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_up_0",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 0,
+     "x": 384,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_up_1",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 1,
+     "x": 448,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_up_2",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 2,
+     "x": 512,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_defeat_up_3",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 3,
+     "x": 576,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_talk_up_0",
+     "anim": "talk",
+     "view": "up",
+     "frame": 0,
+     "x": 640,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "fler_explore_talk_up_1",
+     "anim": "talk",
+     "view": "up",
+     "frame": 1,
+     "x": 704,
+     "y": 0,
+     "w": 64,
+     "h": 64
     }
    ]
   },
@@ -270,8 +1054,8 @@
    "file": "Exploration/chr_lefia_explore.png",
    "character": "lefia",
    "scale": "explore",
-   "frame": 24,
-   "colors": 15,
+   "frame": 64,
+   "colors": 13,
    "views": [
     "down",
     "left",
@@ -286,6 +1070,30 @@
     [
      "walk",
      4
+    ],
+    [
+     "cast",
+     4
+    ],
+    [
+     "hit",
+     2
+    ],
+    [
+     "dash",
+     3
+    ],
+    [
+     "teleport",
+     4
+    ],
+    [
+     "defeat",
+     4
+    ],
+    [
+     "talk",
+     2
     ]
    ],
    "sprites": [
@@ -295,59 +1103,249 @@
      "view": "down",
      "frame": 0,
      "x": 0,
-     "y": 72,
-     "w": 24,
-     "h": 24
+     "y": 448,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_idle_down_1",
      "anim": "idle",
      "view": "down",
      "frame": 1,
-     "x": 24,
-     "y": 72,
-     "w": 24,
-     "h": 24
+     "x": 64,
+     "y": 448,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_down_0",
      "anim": "walk",
      "view": "down",
      "frame": 0,
-     "x": 48,
-     "y": 72,
-     "w": 24,
-     "h": 24
+     "x": 128,
+     "y": 448,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_down_1",
      "anim": "walk",
      "view": "down",
      "frame": 1,
-     "x": 72,
-     "y": 72,
-     "w": 24,
-     "h": 24
+     "x": 192,
+     "y": 448,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_down_2",
      "anim": "walk",
      "view": "down",
      "frame": 2,
-     "x": 96,
-     "y": 72,
-     "w": 24,
-     "h": 24
+     "x": 256,
+     "y": 448,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_down_3",
      "anim": "walk",
      "view": "down",
      "frame": 3,
-     "x": 120,
-     "y": 72,
-     "w": 24,
-     "h": 24
+     "x": 320,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_down_0",
+     "anim": "cast",
+     "view": "down",
+     "frame": 0,
+     "x": 384,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_down_1",
+     "anim": "cast",
+     "view": "down",
+     "frame": 1,
+     "x": 448,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_down_2",
+     "anim": "cast",
+     "view": "down",
+     "frame": 2,
+     "x": 512,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_down_3",
+     "anim": "cast",
+     "view": "down",
+     "frame": 3,
+     "x": 576,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_hit_down_0",
+     "anim": "hit",
+     "view": "down",
+     "frame": 0,
+     "x": 640,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_hit_down_1",
+     "anim": "hit",
+     "view": "down",
+     "frame": 1,
+     "x": 704,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_dash_down_0",
+     "anim": "dash",
+     "view": "down",
+     "frame": 0,
+     "x": 768,
+     "y": 448,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_dash_down_1",
+     "anim": "dash",
+     "view": "down",
+     "frame": 1,
+     "x": 0,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_dash_down_2",
+     "anim": "dash",
+     "view": "down",
+     "frame": 2,
+     "x": 64,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_down_0",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 0,
+     "x": 128,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_down_1",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 1,
+     "x": 192,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_down_2",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 2,
+     "x": 256,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_down_3",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 3,
+     "x": 320,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_down_0",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 0,
+     "x": 384,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_down_1",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 1,
+     "x": 448,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_down_2",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 2,
+     "x": 512,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_down_3",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 3,
+     "x": 576,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_talk_down_0",
+     "anim": "talk",
+     "view": "down",
+     "frame": 0,
+     "x": 640,
+     "y": 192,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_talk_down_1",
+     "anim": "talk",
+     "view": "down",
+     "frame": 1,
+     "x": 704,
+     "y": 192,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_idle_left_0",
@@ -355,59 +1353,249 @@
      "view": "left",
      "frame": 0,
      "x": 0,
-     "y": 48,
-     "w": 24,
-     "h": 24
+     "y": 384,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_idle_left_1",
      "anim": "idle",
      "view": "left",
      "frame": 1,
-     "x": 24,
-     "y": 48,
-     "w": 24,
-     "h": 24
+     "x": 64,
+     "y": 384,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_left_0",
      "anim": "walk",
      "view": "left",
      "frame": 0,
-     "x": 48,
-     "y": 48,
-     "w": 24,
-     "h": 24
+     "x": 128,
+     "y": 384,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_left_1",
      "anim": "walk",
      "view": "left",
      "frame": 1,
-     "x": 72,
-     "y": 48,
-     "w": 24,
-     "h": 24
+     "x": 192,
+     "y": 384,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_left_2",
      "anim": "walk",
      "view": "left",
      "frame": 2,
-     "x": 96,
-     "y": 48,
-     "w": 24,
-     "h": 24
+     "x": 256,
+     "y": 384,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_left_3",
      "anim": "walk",
      "view": "left",
      "frame": 3,
-     "x": 120,
-     "y": 48,
-     "w": 24,
-     "h": 24
+     "x": 320,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_left_0",
+     "anim": "cast",
+     "view": "left",
+     "frame": 0,
+     "x": 384,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_left_1",
+     "anim": "cast",
+     "view": "left",
+     "frame": 1,
+     "x": 448,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_left_2",
+     "anim": "cast",
+     "view": "left",
+     "frame": 2,
+     "x": 512,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_left_3",
+     "anim": "cast",
+     "view": "left",
+     "frame": 3,
+     "x": 576,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_hit_left_0",
+     "anim": "hit",
+     "view": "left",
+     "frame": 0,
+     "x": 640,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_hit_left_1",
+     "anim": "hit",
+     "view": "left",
+     "frame": 1,
+     "x": 704,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_dash_left_0",
+     "anim": "dash",
+     "view": "left",
+     "frame": 0,
+     "x": 768,
+     "y": 384,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_dash_left_1",
+     "anim": "dash",
+     "view": "left",
+     "frame": 1,
+     "x": 0,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_dash_left_2",
+     "anim": "dash",
+     "view": "left",
+     "frame": 2,
+     "x": 64,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_left_0",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 0,
+     "x": 128,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_left_1",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 1,
+     "x": 192,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_left_2",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 2,
+     "x": 256,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_left_3",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 3,
+     "x": 320,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_left_0",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 0,
+     "x": 384,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_left_1",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 1,
+     "x": 448,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_left_2",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 2,
+     "x": 512,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_left_3",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 3,
+     "x": 576,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_talk_left_0",
+     "anim": "talk",
+     "view": "left",
+     "frame": 0,
+     "x": 640,
+     "y": 128,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_talk_left_1",
+     "anim": "talk",
+     "view": "left",
+     "frame": 1,
+     "x": 704,
+     "y": 128,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_idle_right_0",
@@ -415,59 +1603,249 @@
      "view": "right",
      "frame": 0,
      "x": 0,
-     "y": 24,
-     "w": 24,
-     "h": 24
+     "y": 320,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_idle_right_1",
      "anim": "idle",
      "view": "right",
      "frame": 1,
-     "x": 24,
-     "y": 24,
-     "w": 24,
-     "h": 24
+     "x": 64,
+     "y": 320,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_right_0",
      "anim": "walk",
      "view": "right",
      "frame": 0,
-     "x": 48,
-     "y": 24,
-     "w": 24,
-     "h": 24
+     "x": 128,
+     "y": 320,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_right_1",
      "anim": "walk",
      "view": "right",
      "frame": 1,
-     "x": 72,
-     "y": 24,
-     "w": 24,
-     "h": 24
+     "x": 192,
+     "y": 320,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_right_2",
      "anim": "walk",
      "view": "right",
      "frame": 2,
-     "x": 96,
-     "y": 24,
-     "w": 24,
-     "h": 24
+     "x": 256,
+     "y": 320,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_right_3",
      "anim": "walk",
      "view": "right",
      "frame": 3,
-     "x": 120,
-     "y": 24,
-     "w": 24,
-     "h": 24
+     "x": 320,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_right_0",
+     "anim": "cast",
+     "view": "right",
+     "frame": 0,
+     "x": 384,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_right_1",
+     "anim": "cast",
+     "view": "right",
+     "frame": 1,
+     "x": 448,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_right_2",
+     "anim": "cast",
+     "view": "right",
+     "frame": 2,
+     "x": 512,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_right_3",
+     "anim": "cast",
+     "view": "right",
+     "frame": 3,
+     "x": 576,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_hit_right_0",
+     "anim": "hit",
+     "view": "right",
+     "frame": 0,
+     "x": 640,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_hit_right_1",
+     "anim": "hit",
+     "view": "right",
+     "frame": 1,
+     "x": 704,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_dash_right_0",
+     "anim": "dash",
+     "view": "right",
+     "frame": 0,
+     "x": 768,
+     "y": 320,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_dash_right_1",
+     "anim": "dash",
+     "view": "right",
+     "frame": 1,
+     "x": 0,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_dash_right_2",
+     "anim": "dash",
+     "view": "right",
+     "frame": 2,
+     "x": 64,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_right_0",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 0,
+     "x": 128,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_right_1",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 1,
+     "x": 192,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_right_2",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 2,
+     "x": 256,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_right_3",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 3,
+     "x": 320,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_right_0",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 0,
+     "x": 384,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_right_1",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 1,
+     "x": 448,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_right_2",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 2,
+     "x": 512,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_right_3",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 3,
+     "x": 576,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_talk_right_0",
+     "anim": "talk",
+     "view": "right",
+     "frame": 0,
+     "x": 640,
+     "y": 64,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_talk_right_1",
+     "anim": "talk",
+     "view": "right",
+     "frame": 1,
+     "x": 704,
+     "y": 64,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_idle_up_0",
@@ -475,59 +1853,249 @@
      "view": "up",
      "frame": 0,
      "x": 0,
-     "y": 0,
-     "w": 24,
-     "h": 24
+     "y": 256,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_idle_up_1",
      "anim": "idle",
      "view": "up",
      "frame": 1,
-     "x": 24,
-     "y": 0,
-     "w": 24,
-     "h": 24
+     "x": 64,
+     "y": 256,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_up_0",
      "anim": "walk",
      "view": "up",
      "frame": 0,
-     "x": 48,
-     "y": 0,
-     "w": 24,
-     "h": 24
+     "x": 128,
+     "y": 256,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_up_1",
      "anim": "walk",
      "view": "up",
      "frame": 1,
-     "x": 72,
-     "y": 0,
-     "w": 24,
-     "h": 24
+     "x": 192,
+     "y": 256,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_up_2",
      "anim": "walk",
      "view": "up",
      "frame": 2,
-     "x": 96,
-     "y": 0,
-     "w": 24,
-     "h": 24
+     "x": 256,
+     "y": 256,
+     "w": 64,
+     "h": 64
     },
     {
      "name": "lefia_explore_walk_up_3",
      "anim": "walk",
      "view": "up",
      "frame": 3,
-     "x": 120,
+     "x": 320,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_up_0",
+     "anim": "cast",
+     "view": "up",
+     "frame": 0,
+     "x": 384,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_up_1",
+     "anim": "cast",
+     "view": "up",
+     "frame": 1,
+     "x": 448,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_up_2",
+     "anim": "cast",
+     "view": "up",
+     "frame": 2,
+     "x": 512,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_cast_up_3",
+     "anim": "cast",
+     "view": "up",
+     "frame": 3,
+     "x": 576,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_hit_up_0",
+     "anim": "hit",
+     "view": "up",
+     "frame": 0,
+     "x": 640,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_hit_up_1",
+     "anim": "hit",
+     "view": "up",
+     "frame": 1,
+     "x": 704,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_dash_up_0",
+     "anim": "dash",
+     "view": "up",
+     "frame": 0,
+     "x": 768,
+     "y": 256,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_dash_up_1",
+     "anim": "dash",
+     "view": "up",
+     "frame": 1,
+     "x": 0,
      "y": 0,
-     "w": 24,
-     "h": 24
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_dash_up_2",
+     "anim": "dash",
+     "view": "up",
+     "frame": 2,
+     "x": 64,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_up_0",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 0,
+     "x": 128,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_up_1",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 1,
+     "x": 192,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_up_2",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 2,
+     "x": 256,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_teleport_up_3",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 3,
+     "x": 320,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_up_0",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 0,
+     "x": 384,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_up_1",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 1,
+     "x": 448,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_up_2",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 2,
+     "x": 512,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_defeat_up_3",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 3,
+     "x": 576,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_talk_up_0",
+     "anim": "talk",
+     "view": "up",
+     "frame": 0,
+     "x": 640,
+     "y": 0,
+     "w": 64,
+     "h": 64
+    },
+    {
+     "name": "lefia_explore_talk_up_1",
+     "anim": "talk",
+     "view": "up",
+     "frame": 1,
+     "x": 704,
+     "y": 0,
+     "w": 64,
+     "h": 64
     }
    ]
   },
@@ -535,7 +2103,7 @@
    "file": "Combat/chr_fler_combat.png",
    "character": "fler",
    "scale": "combat",
-   "frame": 64,
+   "frame": 128,
    "colors": 16,
    "views": [
     "down",
@@ -555,6 +2123,22 @@
     [
      "hit",
      2
+    ],
+    [
+     "walk",
+     4
+    ],
+    [
+     "dash",
+     3
+    ],
+    [
+     "teleport",
+     4
+    ],
+    [
+     "defeat",
+     4
     ]
    ],
    "sprites": [
@@ -564,99 +2148,249 @@
      "view": "down",
      "frame": 0,
      "x": 0,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_down_1",
      "anim": "idle",
      "view": "down",
      "frame": 1,
-     "x": 64,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 128,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_down_2",
      "anim": "idle",
      "view": "down",
      "frame": 2,
-     "x": 128,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 256,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_down_3",
      "anim": "idle",
      "view": "down",
      "frame": 3,
-     "x": 192,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 384,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_down_0",
      "anim": "cast",
      "view": "down",
      "frame": 0,
-     "x": 256,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 512,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_down_1",
      "anim": "cast",
      "view": "down",
      "frame": 1,
-     "x": 320,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 640,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_down_2",
      "anim": "cast",
      "view": "down",
      "frame": 2,
-     "x": 384,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 768,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_down_3",
      "anim": "cast",
      "view": "down",
      "frame": 3,
-     "x": 448,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 896,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_hit_down_0",
      "anim": "hit",
      "view": "down",
      "frame": 0,
-     "x": 512,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 1024,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_hit_down_1",
      "anim": "hit",
      "view": "down",
      "frame": 1,
-     "x": 576,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 1152,
+     "y": 896,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_down_0",
+     "anim": "walk",
+     "view": "down",
+     "frame": 0,
+     "x": 1280,
+     "y": 896,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_down_1",
+     "anim": "walk",
+     "view": "down",
+     "frame": 1,
+     "x": 1408,
+     "y": 896,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_down_2",
+     "anim": "walk",
+     "view": "down",
+     "frame": 2,
+     "x": 1536,
+     "y": 896,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_down_3",
+     "anim": "walk",
+     "view": "down",
+     "frame": 3,
+     "x": 0,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_dash_down_0",
+     "anim": "dash",
+     "view": "down",
+     "frame": 0,
+     "x": 128,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_dash_down_1",
+     "anim": "dash",
+     "view": "down",
+     "frame": 1,
+     "x": 256,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_dash_down_2",
+     "anim": "dash",
+     "view": "down",
+     "frame": 2,
+     "x": 384,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_down_0",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 0,
+     "x": 512,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_down_1",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 1,
+     "x": 640,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_down_2",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 2,
+     "x": 768,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_down_3",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 3,
+     "x": 896,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_down_0",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 0,
+     "x": 1024,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_down_1",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 1,
+     "x": 1152,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_down_2",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 2,
+     "x": 1280,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_down_3",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 3,
+     "x": 1408,
+     "y": 384,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_up_0",
@@ -664,99 +2398,249 @@
      "view": "up",
      "frame": 0,
      "x": 0,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_up_1",
      "anim": "idle",
      "view": "up",
      "frame": 1,
-     "x": 64,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 128,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_up_2",
      "anim": "idle",
      "view": "up",
      "frame": 2,
-     "x": 128,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 256,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_up_3",
      "anim": "idle",
      "view": "up",
      "frame": 3,
-     "x": 192,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 384,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_up_0",
      "anim": "cast",
      "view": "up",
      "frame": 0,
-     "x": 256,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 512,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_up_1",
      "anim": "cast",
      "view": "up",
      "frame": 1,
-     "x": 320,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 640,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_up_2",
      "anim": "cast",
      "view": "up",
      "frame": 2,
-     "x": 384,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 768,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_up_3",
      "anim": "cast",
      "view": "up",
      "frame": 3,
-     "x": 448,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 896,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_hit_up_0",
      "anim": "hit",
      "view": "up",
      "frame": 0,
-     "x": 512,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 1024,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_hit_up_1",
      "anim": "hit",
      "view": "up",
      "frame": 1,
-     "x": 576,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 1152,
+     "y": 768,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_up_0",
+     "anim": "walk",
+     "view": "up",
+     "frame": 0,
+     "x": 1280,
+     "y": 768,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_up_1",
+     "anim": "walk",
+     "view": "up",
+     "frame": 1,
+     "x": 1408,
+     "y": 768,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_up_2",
+     "anim": "walk",
+     "view": "up",
+     "frame": 2,
+     "x": 1536,
+     "y": 768,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_up_3",
+     "anim": "walk",
+     "view": "up",
+     "frame": 3,
+     "x": 0,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_dash_up_0",
+     "anim": "dash",
+     "view": "up",
+     "frame": 0,
+     "x": 128,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_dash_up_1",
+     "anim": "dash",
+     "view": "up",
+     "frame": 1,
+     "x": 256,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_dash_up_2",
+     "anim": "dash",
+     "view": "up",
+     "frame": 2,
+     "x": 384,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_up_0",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 0,
+     "x": 512,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_up_1",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 1,
+     "x": 640,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_up_2",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 2,
+     "x": 768,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_up_3",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 3,
+     "x": 896,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_up_0",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 0,
+     "x": 1024,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_up_1",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 1,
+     "x": 1152,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_up_2",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 2,
+     "x": 1280,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_up_3",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 3,
+     "x": 1408,
+     "y": 256,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_right_0",
@@ -764,99 +2648,249 @@
      "view": "right",
      "frame": 0,
      "x": 0,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_right_1",
      "anim": "idle",
      "view": "right",
      "frame": 1,
-     "x": 64,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 128,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_right_2",
      "anim": "idle",
      "view": "right",
      "frame": 2,
-     "x": 128,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 256,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_right_3",
      "anim": "idle",
      "view": "right",
      "frame": 3,
-     "x": 192,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 384,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_right_0",
      "anim": "cast",
      "view": "right",
      "frame": 0,
-     "x": 256,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 512,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_right_1",
      "anim": "cast",
      "view": "right",
      "frame": 1,
-     "x": 320,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 640,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_right_2",
      "anim": "cast",
      "view": "right",
      "frame": 2,
-     "x": 384,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 768,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_right_3",
      "anim": "cast",
      "view": "right",
      "frame": 3,
-     "x": 448,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 896,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_hit_right_0",
      "anim": "hit",
      "view": "right",
      "frame": 0,
-     "x": 512,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 1024,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_hit_right_1",
      "anim": "hit",
      "view": "right",
      "frame": 1,
-     "x": 576,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 1152,
+     "y": 640,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_right_0",
+     "anim": "walk",
+     "view": "right",
+     "frame": 0,
+     "x": 1280,
+     "y": 640,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_right_1",
+     "anim": "walk",
+     "view": "right",
+     "frame": 1,
+     "x": 1408,
+     "y": 640,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_right_2",
+     "anim": "walk",
+     "view": "right",
+     "frame": 2,
+     "x": 1536,
+     "y": 640,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_right_3",
+     "anim": "walk",
+     "view": "right",
+     "frame": 3,
+     "x": 0,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_dash_right_0",
+     "anim": "dash",
+     "view": "right",
+     "frame": 0,
+     "x": 128,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_dash_right_1",
+     "anim": "dash",
+     "view": "right",
+     "frame": 1,
+     "x": 256,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_dash_right_2",
+     "anim": "dash",
+     "view": "right",
+     "frame": 2,
+     "x": 384,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_right_0",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 0,
+     "x": 512,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_right_1",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 1,
+     "x": 640,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_right_2",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 2,
+     "x": 768,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_right_3",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 3,
+     "x": 896,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_right_0",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 0,
+     "x": 1024,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_right_1",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 1,
+     "x": 1152,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_right_2",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 2,
+     "x": 1280,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_right_3",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 3,
+     "x": 1408,
+     "y": 128,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_left_0",
@@ -864,99 +2898,249 @@
      "view": "left",
      "frame": 0,
      "x": 0,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_left_1",
      "anim": "idle",
      "view": "left",
      "frame": 1,
-     "x": 64,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 128,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_left_2",
      "anim": "idle",
      "view": "left",
      "frame": 2,
-     "x": 128,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 256,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_idle_left_3",
      "anim": "idle",
      "view": "left",
      "frame": 3,
-     "x": 192,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 384,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_left_0",
      "anim": "cast",
      "view": "left",
      "frame": 0,
-     "x": 256,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 512,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_left_1",
      "anim": "cast",
      "view": "left",
      "frame": 1,
-     "x": 320,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 640,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_left_2",
      "anim": "cast",
      "view": "left",
      "frame": 2,
-     "x": 384,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 768,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_cast_left_3",
      "anim": "cast",
      "view": "left",
      "frame": 3,
-     "x": 448,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 896,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_hit_left_0",
      "anim": "hit",
      "view": "left",
      "frame": 0,
-     "x": 512,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 1024,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "fler_combat_hit_left_1",
      "anim": "hit",
      "view": "left",
      "frame": 1,
-     "x": 576,
+     "x": 1152,
+     "y": 512,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_left_0",
+     "anim": "walk",
+     "view": "left",
+     "frame": 0,
+     "x": 1280,
+     "y": 512,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_left_1",
+     "anim": "walk",
+     "view": "left",
+     "frame": 1,
+     "x": 1408,
+     "y": 512,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_left_2",
+     "anim": "walk",
+     "view": "left",
+     "frame": 2,
+     "x": 1536,
+     "y": 512,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_walk_left_3",
+     "anim": "walk",
+     "view": "left",
+     "frame": 3,
+     "x": 0,
      "y": 0,
-     "w": 64,
-     "h": 64
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_dash_left_0",
+     "anim": "dash",
+     "view": "left",
+     "frame": 0,
+     "x": 128,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_dash_left_1",
+     "anim": "dash",
+     "view": "left",
+     "frame": 1,
+     "x": 256,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_dash_left_2",
+     "anim": "dash",
+     "view": "left",
+     "frame": 2,
+     "x": 384,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_left_0",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 0,
+     "x": 512,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_left_1",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 1,
+     "x": 640,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_left_2",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 2,
+     "x": 768,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_teleport_left_3",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 3,
+     "x": 896,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_left_0",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 0,
+     "x": 1024,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_left_1",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 1,
+     "x": 1152,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_left_2",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 2,
+     "x": 1280,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "fler_combat_defeat_left_3",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 3,
+     "x": 1408,
+     "y": 0,
+     "w": 128,
+     "h": 128
     }
    ]
   },
@@ -964,7 +3148,7 @@
    "file": "Combat/chr_lefia_combat.png",
    "character": "lefia",
    "scale": "combat",
-   "frame": 64,
+   "frame": 128,
    "colors": 13,
    "views": [
     "down",
@@ -984,6 +3168,22 @@
     [
      "hit",
      2
+    ],
+    [
+     "walk",
+     4
+    ],
+    [
+     "dash",
+     3
+    ],
+    [
+     "teleport",
+     4
+    ],
+    [
+     "defeat",
+     4
     ]
    ],
    "sprites": [
@@ -993,99 +3193,249 @@
      "view": "down",
      "frame": 0,
      "x": 0,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_down_1",
      "anim": "idle",
      "view": "down",
      "frame": 1,
-     "x": 64,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 128,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_down_2",
      "anim": "idle",
      "view": "down",
      "frame": 2,
-     "x": 128,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 256,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_down_3",
      "anim": "idle",
      "view": "down",
      "frame": 3,
-     "x": 192,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 384,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_down_0",
      "anim": "cast",
      "view": "down",
      "frame": 0,
-     "x": 256,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 512,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_down_1",
      "anim": "cast",
      "view": "down",
      "frame": 1,
-     "x": 320,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 640,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_down_2",
      "anim": "cast",
      "view": "down",
      "frame": 2,
-     "x": 384,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 768,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_down_3",
      "anim": "cast",
      "view": "down",
      "frame": 3,
-     "x": 448,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 896,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_hit_down_0",
      "anim": "hit",
      "view": "down",
      "frame": 0,
-     "x": 512,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 1024,
+     "y": 896,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_hit_down_1",
      "anim": "hit",
      "view": "down",
      "frame": 1,
-     "x": 576,
-     "y": 192,
-     "w": 64,
-     "h": 64
+     "x": 1152,
+     "y": 896,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_down_0",
+     "anim": "walk",
+     "view": "down",
+     "frame": 0,
+     "x": 1280,
+     "y": 896,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_down_1",
+     "anim": "walk",
+     "view": "down",
+     "frame": 1,
+     "x": 1408,
+     "y": 896,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_down_2",
+     "anim": "walk",
+     "view": "down",
+     "frame": 2,
+     "x": 1536,
+     "y": 896,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_down_3",
+     "anim": "walk",
+     "view": "down",
+     "frame": 3,
+     "x": 0,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_dash_down_0",
+     "anim": "dash",
+     "view": "down",
+     "frame": 0,
+     "x": 128,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_dash_down_1",
+     "anim": "dash",
+     "view": "down",
+     "frame": 1,
+     "x": 256,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_dash_down_2",
+     "anim": "dash",
+     "view": "down",
+     "frame": 2,
+     "x": 384,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_down_0",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 0,
+     "x": 512,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_down_1",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 1,
+     "x": 640,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_down_2",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 2,
+     "x": 768,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_down_3",
+     "anim": "teleport",
+     "view": "down",
+     "frame": 3,
+     "x": 896,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_down_0",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 0,
+     "x": 1024,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_down_1",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 1,
+     "x": 1152,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_down_2",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 2,
+     "x": 1280,
+     "y": 384,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_down_3",
+     "anim": "defeat",
+     "view": "down",
+     "frame": 3,
+     "x": 1408,
+     "y": 384,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_up_0",
@@ -1093,99 +3443,249 @@
      "view": "up",
      "frame": 0,
      "x": 0,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_up_1",
      "anim": "idle",
      "view": "up",
      "frame": 1,
-     "x": 64,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 128,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_up_2",
      "anim": "idle",
      "view": "up",
      "frame": 2,
-     "x": 128,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 256,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_up_3",
      "anim": "idle",
      "view": "up",
      "frame": 3,
-     "x": 192,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 384,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_up_0",
      "anim": "cast",
      "view": "up",
      "frame": 0,
-     "x": 256,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 512,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_up_1",
      "anim": "cast",
      "view": "up",
      "frame": 1,
-     "x": 320,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 640,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_up_2",
      "anim": "cast",
      "view": "up",
      "frame": 2,
-     "x": 384,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 768,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_up_3",
      "anim": "cast",
      "view": "up",
      "frame": 3,
-     "x": 448,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 896,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_hit_up_0",
      "anim": "hit",
      "view": "up",
      "frame": 0,
-     "x": 512,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 1024,
+     "y": 768,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_hit_up_1",
      "anim": "hit",
      "view": "up",
      "frame": 1,
-     "x": 576,
-     "y": 128,
-     "w": 64,
-     "h": 64
+     "x": 1152,
+     "y": 768,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_up_0",
+     "anim": "walk",
+     "view": "up",
+     "frame": 0,
+     "x": 1280,
+     "y": 768,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_up_1",
+     "anim": "walk",
+     "view": "up",
+     "frame": 1,
+     "x": 1408,
+     "y": 768,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_up_2",
+     "anim": "walk",
+     "view": "up",
+     "frame": 2,
+     "x": 1536,
+     "y": 768,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_up_3",
+     "anim": "walk",
+     "view": "up",
+     "frame": 3,
+     "x": 0,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_dash_up_0",
+     "anim": "dash",
+     "view": "up",
+     "frame": 0,
+     "x": 128,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_dash_up_1",
+     "anim": "dash",
+     "view": "up",
+     "frame": 1,
+     "x": 256,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_dash_up_2",
+     "anim": "dash",
+     "view": "up",
+     "frame": 2,
+     "x": 384,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_up_0",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 0,
+     "x": 512,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_up_1",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 1,
+     "x": 640,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_up_2",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 2,
+     "x": 768,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_up_3",
+     "anim": "teleport",
+     "view": "up",
+     "frame": 3,
+     "x": 896,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_up_0",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 0,
+     "x": 1024,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_up_1",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 1,
+     "x": 1152,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_up_2",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 2,
+     "x": 1280,
+     "y": 256,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_up_3",
+     "anim": "defeat",
+     "view": "up",
+     "frame": 3,
+     "x": 1408,
+     "y": 256,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_right_0",
@@ -1193,99 +3693,249 @@
      "view": "right",
      "frame": 0,
      "x": 0,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_right_1",
      "anim": "idle",
      "view": "right",
      "frame": 1,
-     "x": 64,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 128,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_right_2",
      "anim": "idle",
      "view": "right",
      "frame": 2,
-     "x": 128,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 256,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_right_3",
      "anim": "idle",
      "view": "right",
      "frame": 3,
-     "x": 192,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 384,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_right_0",
      "anim": "cast",
      "view": "right",
      "frame": 0,
-     "x": 256,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 512,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_right_1",
      "anim": "cast",
      "view": "right",
      "frame": 1,
-     "x": 320,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 640,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_right_2",
      "anim": "cast",
      "view": "right",
      "frame": 2,
-     "x": 384,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 768,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_right_3",
      "anim": "cast",
      "view": "right",
      "frame": 3,
-     "x": 448,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 896,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_hit_right_0",
      "anim": "hit",
      "view": "right",
      "frame": 0,
-     "x": 512,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 1024,
+     "y": 640,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_hit_right_1",
      "anim": "hit",
      "view": "right",
      "frame": 1,
-     "x": 576,
-     "y": 64,
-     "w": 64,
-     "h": 64
+     "x": 1152,
+     "y": 640,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_right_0",
+     "anim": "walk",
+     "view": "right",
+     "frame": 0,
+     "x": 1280,
+     "y": 640,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_right_1",
+     "anim": "walk",
+     "view": "right",
+     "frame": 1,
+     "x": 1408,
+     "y": 640,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_right_2",
+     "anim": "walk",
+     "view": "right",
+     "frame": 2,
+     "x": 1536,
+     "y": 640,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_right_3",
+     "anim": "walk",
+     "view": "right",
+     "frame": 3,
+     "x": 0,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_dash_right_0",
+     "anim": "dash",
+     "view": "right",
+     "frame": 0,
+     "x": 128,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_dash_right_1",
+     "anim": "dash",
+     "view": "right",
+     "frame": 1,
+     "x": 256,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_dash_right_2",
+     "anim": "dash",
+     "view": "right",
+     "frame": 2,
+     "x": 384,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_right_0",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 0,
+     "x": 512,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_right_1",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 1,
+     "x": 640,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_right_2",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 2,
+     "x": 768,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_right_3",
+     "anim": "teleport",
+     "view": "right",
+     "frame": 3,
+     "x": 896,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_right_0",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 0,
+     "x": 1024,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_right_1",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 1,
+     "x": 1152,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_right_2",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 2,
+     "x": 1280,
+     "y": 128,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_right_3",
+     "anim": "defeat",
+     "view": "right",
+     "frame": 3,
+     "x": 1408,
+     "y": 128,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_left_0",
@@ -1293,99 +3943,249 @@
      "view": "left",
      "frame": 0,
      "x": 0,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_left_1",
      "anim": "idle",
      "view": "left",
      "frame": 1,
-     "x": 64,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 128,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_left_2",
      "anim": "idle",
      "view": "left",
      "frame": 2,
-     "x": 128,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 256,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_idle_left_3",
      "anim": "idle",
      "view": "left",
      "frame": 3,
-     "x": 192,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 384,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_left_0",
      "anim": "cast",
      "view": "left",
      "frame": 0,
-     "x": 256,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 512,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_left_1",
      "anim": "cast",
      "view": "left",
      "frame": 1,
-     "x": 320,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 640,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_left_2",
      "anim": "cast",
      "view": "left",
      "frame": 2,
-     "x": 384,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 768,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_cast_left_3",
      "anim": "cast",
      "view": "left",
      "frame": 3,
-     "x": 448,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 896,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_hit_left_0",
      "anim": "hit",
      "view": "left",
      "frame": 0,
-     "x": 512,
-     "y": 0,
-     "w": 64,
-     "h": 64
+     "x": 1024,
+     "y": 512,
+     "w": 128,
+     "h": 128
     },
     {
      "name": "lefia_combat_hit_left_1",
      "anim": "hit",
      "view": "left",
      "frame": 1,
-     "x": 576,
+     "x": 1152,
+     "y": 512,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_left_0",
+     "anim": "walk",
+     "view": "left",
+     "frame": 0,
+     "x": 1280,
+     "y": 512,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_left_1",
+     "anim": "walk",
+     "view": "left",
+     "frame": 1,
+     "x": 1408,
+     "y": 512,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_left_2",
+     "anim": "walk",
+     "view": "left",
+     "frame": 2,
+     "x": 1536,
+     "y": 512,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_walk_left_3",
+     "anim": "walk",
+     "view": "left",
+     "frame": 3,
+     "x": 0,
      "y": 0,
-     "w": 64,
-     "h": 64
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_dash_left_0",
+     "anim": "dash",
+     "view": "left",
+     "frame": 0,
+     "x": 128,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_dash_left_1",
+     "anim": "dash",
+     "view": "left",
+     "frame": 1,
+     "x": 256,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_dash_left_2",
+     "anim": "dash",
+     "view": "left",
+     "frame": 2,
+     "x": 384,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_left_0",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 0,
+     "x": 512,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_left_1",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 1,
+     "x": 640,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_left_2",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 2,
+     "x": 768,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_teleport_left_3",
+     "anim": "teleport",
+     "view": "left",
+     "frame": 3,
+     "x": 896,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_left_0",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 0,
+     "x": 1024,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_left_1",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 1,
+     "x": 1152,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_left_2",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 2,
+     "x": 1280,
+     "y": 0,
+     "w": 128,
+     "h": 128
+    },
+    {
+     "name": "lefia_combat_defeat_left_3",
+     "anim": "defeat",
+     "view": "left",
+     "frame": 3,
+     "x": 1408,
+     "y": 0,
+     "w": 128,
+     "h": 128
     }
    ]
   }

@@ -7,6 +7,7 @@ namespace AtramMag
     {
         bool _textFocus;
         Vector2 _scroll;
+        Vector2 _keyItemScroll;
 
         // Libreta
         const int CanvasSize = 256;
@@ -25,8 +26,8 @@ namespace AtramMag
 
         void PanelFrame(Rect r, string title)
         {
-            Fill(r, new Color(0.08f, 0.07f, 0.1f, 0.95f));
-            Fill(new Rect(r.x, r.y, r.width, 36), new Color(0.25f, 0.18f, 0.12f, 1f));
+            ArtFrame(r, "panel", new Color(0.08f, 0.07f, 0.1f, 0.95f));
+            ArtFrame(new Rect(r.x, r.y, r.width, 36), "nameplate", new Color(0.25f, 0.18f, 0.12f, 1f));
             GUI.Label(new Rect(r.x + 14, r.y + 5, r.width - 120, 28), title, _title);
             if (GUI.Button(new Rect(r.xMax - 92, r.y + 5, 84, 26), "Cerrar (Esc)", _btn)) Close();
         }
@@ -63,15 +64,19 @@ namespace AtramMag
         Vector2 _dragStart;
         bool _dragging;
 
-        void DrawSlot(Rect r, ItemStack s, bool selected, ItemLocation loc, string emptyLabel = null)
+        void DrawSlot(Rect r, ItemStack s, bool selected, ItemLocation loc, string emptyLabel = null, string emptyIcon = null)
         {
             _dropTargets.Add((r, loc));
             bool hover = _dragging && r.Contains(Event.current.mousePosition);
-            Fill(new Rect(r.x - 2, r.y - 2, r.width + 4, r.height + 4), selected ? new Color(1f, 0.85f, 0.3f) : hover ? new Color(0.6f, 0.8f, 1f) : new Color(0.3f, 0.3f, 0.35f));
-            Fill(r, new Color(0.14f, 0.14f, 0.17f));
             bool beingDragged = _dragging && _drag.Same(loc);
+            ArtFrame(r, hover && !beingDragged ? "slot_target" : selected ? "slot_selected" : "slot", new Color(0.14f, 0.14f, 0.17f));
             if (s != null && !s.IsEmpty && !beingDragged) DrawItemIcon(r, s);
-            else if (!string.IsNullOrEmpty(emptyLabel)) GUI.Label(r, $"<color=#777><size=11>{emptyLabel}</size></color>", _center);
+            else if (!string.IsNullOrEmpty(emptyLabel))
+            {
+                bool hasSilhouette = emptyIcon != null && DrawArt(new Rect(r.x + 18, r.y + 10, r.width - 36, r.height - 32), emptyIcon);
+                var labelRect = hasSilhouette ? new Rect(r.x, r.yMax - 25, r.width, 22) : r;
+                GUI.Label(labelRect, $"<color=#b7b0c4><size=11>{emptyLabel}</size></color>", _center);
+            }
 
             var e = Event.current;
             if (!_pendingDelete.IsValid && e.type == EventType.MouseDown && e.button == 0 && r.Contains(e.mousePosition) && s != null && !s.IsEmpty)
@@ -85,14 +90,19 @@ namespace AtramMag
         {
             var def = GameServices.Db.Item(s.itemId);
             Color c = def != null ? def.iconColor : Color.magenta;
-            var icon = s.IsEngraved ? null : ArtLibrary.Icon(s.itemId);
-            if (icon != null) GUI.DrawTexture(new Rect(r.x + 8, r.y + 8, r.width - 16, r.height - 34), icon, ScaleMode.ScaleToFit);
-            else Fill(new Rect(r.x + 8, r.y + 8, r.width - 16, r.height - 34), c);
+            var icon = ArtLibrary.Icon(s.IsEngraved ? "muesca_blanco" : s.itemId);
+            var imageRect = new Rect(r.x + 8, r.y + 6, r.width - 16, r.height - 32);
+            if (icon != null) GUI.DrawTexture(imageRect, icon, ScaleMode.ScaleToFit);
+            else Fill(imageRect, c);
             if (s.IsEngraved)
             {
                 var ink = GameServices.Db.Ink(s.spell.inkId);
-                Fill(new Rect(r.x + r.width / 2 - 10, r.y + 18, 20, 20), ink != null ? ink.color : Color.white);
-                GUI.Label(new Rect(r.x, r.y + 8, r.width, 50), $"<size=10><b>{SpellBookManager.Localize(s.spell.crest)}</b>\n\n{SpellBookManager.Localize(s.spell.margin)}</size>", _center);
+                if (string.IsNullOrEmpty(s.spell.specialId))
+                {
+                    var glyphRect = new Rect(imageRect.center.x - 15, imageRect.center.y - 16, 30, 30);
+                    DrawGlyph(glyphRect, s.spell, ink != null ? ink.color : Color.white);
+                }
+                else GUI.Label(imageRect, "<size=10>Espacial</size>", _center);
             }
             GUI.Label(new Rect(r.x, r.yMax - 26, r.width, 24), $"<size=10>{InventoryManager.DisplayName(s)}</size>", _center);
             if (s.count > 1) GUI.Label(new Rect(r.x + 4, r.y + 2, r.width - 8, 18), $"<b>x{s.count}</b>", _small);
@@ -161,7 +171,8 @@ namespace AtramMag
                 var sr = new Rect(ex, c.y + 28 + s * (size + gap), size, size);
                 var loc = new ItemLocation(ItemArea.Equipment, s);
                 var id = eq.equipped[s];
-                DrawSlot(sr, string.IsNullOrEmpty(id) ? null : new ItemStack { itemId = id, count = 1 }, _selected.Same(loc), loc, names[s]);
+                string emptyIcon = s switch { 0 => "slot_coat", 1 => "slot_hat", _ => "slot_boots" };
+                DrawSlot(sr, string.IsNullOrEmpty(id) ? null : new ItemStack { itemId = id, count = 1 }, _selected.Same(loc), loc, names[s], emptyIcon);
                 var def = GameServices.Db.Item(id);
                 GUI.Label(new Rect(sr.xMax + 10, sr.y, 190, size), $"<b>{names[s]}</b>\n<size=11>{(def != null ? DescribeEnchantments(def) : "<color=#888>vacío</color>")}</size>", _wrap);
             }
@@ -170,18 +181,32 @@ namespace AtramMag
             if (inv.keyItems.Count > 0)
             {
                 var kr = new Rect(c.xMax - 200, c.y + 160, 200, 160);
-                Fill(kr, new Color(0.12f, 0.12f, 0.15f));
-                var sb = new System.Text.StringBuilder("<b>Objetos clave</b>\n<size=11>");
-                foreach (var k in inv.keyItems) sb.Append("· ").Append(GameServices.Db.ItemName(k.itemId)).Append(k.count > 1 ? " x" + k.count : "").Append('\n');
-                GUI.Label(new Rect(kr.x + 8, kr.y + 4, kr.width - 16, kr.height - 8), sb.Append("</size>").ToString(), _wrap);
+                ArtFrame(kr, "panel", new Color(0.12f, 0.12f, 0.15f));
+                GUI.Label(new Rect(kr.x + 10, kr.y + 5, kr.width - 20, 24), "<b>Objetos clave</b>", _label);
+                var viewport = new Rect(kr.x + 8, kr.y + 30, kr.width - 16, kr.height - 39);
+                var rows = new Rect(0, 0, viewport.width - 16, inv.keyItems.Count * 28);
+                _keyItemScroll = GUI.BeginScrollView(viewport, _keyItemScroll, rows);
+                float y = 0;
+                foreach (var k in inv.keyItems)
+                {
+                    string iconId = k.itemId == "aguja_sangre" && GameServices.Flags.Has("a1_primera_lente_obtenida")
+                        ? "aguja_sangre_lente_1" : k.itemId;
+                    var icon = ArtLibrary.Icon(iconId);
+                    if (icon != null) GUI.DrawTexture(new Rect(0, y + 1, 26, 26), icon, ScaleMode.ScaleToFit);
+                    string count = k.count > 1 ? $" ×{k.count}" : "";
+                    GUI.Label(new Rect(30, y + 3, rows.width - 30, 24), GameServices.Db.ItemName(k.itemId) + count, _small);
+                    y += 28;
+                }
+                GUI.EndScrollView();
             }
 
             // 3) Magia de borrado de objetos
             var del = new Rect(c.xMax - 200, c.y + 28, 200, 120);
             _dropTargets.Add((del, new ItemLocation(ItemArea.Delete, 0)));
             bool hoverDel = _dragging && del.Contains(Event.current.mousePosition);
-            Fill(del, hoverDel ? new Color(0.6f, 0.15f, 0.2f) : new Color(0.28f, 0.08f, 0.12f));
-            GUI.Label(del, "<b>Magia de borrado\nde objetos</b>\n<size=11>Arrastra aquí un objeto\npara borrarlo</size>", _center);
+            ArtFrame(del, hoverDel ? "erase_target" : "erase", new Color(0.28f, 0.08f, 0.12f));
+            DrawArt(new Rect(del.center.x - 14, del.y + 9, 28, 28), "erase_icon");
+            GUI.Label(new Rect(del.x, del.y + 35, del.width, del.height - 41), "<b>Magia de borrado\nde objetos</b>\n<size=11>Arrastra aquí un objeto\npara borrarlo</size>", _center);
 
             // 4) Bolsa de muescas (5, teclas 1-5)
             float by = c.y + 28 + 3 * (size + gap) + 14;
@@ -223,7 +248,7 @@ namespace AtramMag
             if (s == null || s.IsEmpty) { _pendingDelete = default; return; }
             var r = new Rect(W / 2f - 180, H / 2f - 60, 360, 120);
             Fill(new Rect(0, 0, W, H), new Color(0, 0, 0, 0.5f));
-            Fill(r, new Color(0.15f, 0.06f, 0.08f));
+            ArtFrame(r, "erase", new Color(0.15f, 0.06f, 0.08f));
             GUI.Label(new Rect(r.x, r.y + 10, r.width, 50), $"¿Borrar <b>{InventoryManager.DisplayName(s)}</b>{(s.count > 1 ? $" x{s.count}" : "")}?\n<size=11>Esta acción no se puede deshacer.</size>", _center);
             if (GUI.Button(new Rect(r.x + 40, r.yMax - 44, 120, 30), "Borrar", _btn)) { InventoryTransfer.Delete(_pendingDelete, out _); _pendingDelete = default; }
             if (GUI.Button(new Rect(r.xMax - 160, r.yMax - 44, 120, 30), "Cancelar", _btn)) _pendingDelete = default;
@@ -251,15 +276,13 @@ namespace AtramMag
         void EnsureCanvas()
         {
             if (_canvas != null) return;
-            _canvas = new Texture2D(CanvasSize, CanvasSize, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear };
+            _canvas = new Texture2D(CanvasSize, CanvasSize, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
             ClearCanvas();
         }
 
         void ClearCanvas()
         {
             var px = new Color[CanvasSize * CanvasSize];
-            var paper = new Color(0.93f, 0.89f, 0.78f);
-            for (int i = 0; i < px.Length; i++) px[i] = paper;
             _canvas.SetPixels(px); _canvas.Apply();
             _strokes.Clear(); _activeStroke = null;
             _glyph = new GlyphResult { margin = GlyphMargin.None, crest = GlyphCrest.None, message = "Dibuja el margen externo y la cresta central." };
@@ -291,6 +314,7 @@ namespace AtramMag
             var db = GameServices.Db;
             var canvasRect = new Rect(c.x, c.y + 24, 300, 300);
             GUI.Label(new Rect(c.x, c.y, 300, 22), "<b>Libreta mágica</b> — dibuja con el mouse", _label);
+            if (!DrawArt(canvasRect, "page")) Fill(canvasRect, new Color(0.93f, 0.89f, 0.78f));
             GUI.DrawTexture(canvasRect, _canvas);
             HandleCanvasInput(canvasRect);
             if (GUI.Button(new Rect(c.x, canvasRect.yMax + 6, 145, 28), "Limpiar", _btn)) ClearCanvas();
@@ -443,9 +467,11 @@ namespace AtramMag
         // ------------------------------------------------------------------ Mapa continental
         void DrawMapTab(Rect c)
         {
-            GUI.Label(new Rect(c.x, c.y, 600, 22), "<b>Mapa continental</b> <size=11>(posiciones placeholder)</size>", _label);
+            GUI.Label(new Rect(c.x, c.y, 600, 22), "<b>Mapa continental</b>", _label);
             var m = new Rect(c.x, c.y + 28, c.width, c.height - 30);
-            Fill(m, new Color(0.18f, 0.28f, 0.35f));
+            var map = ArtLibrary.Texture("UI/map");
+            if (map != null) GUI.DrawTexture(m, map, ScaleMode.StretchToFill);
+            else Fill(m, new Color(0.18f, 0.28f, 0.35f));
             LocationDefinition prev = null;
             foreach (var l in GameServices.Db.locations)
             {

@@ -4,76 +4,304 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: 6867256833002647460
-    second: chr_fler_explore_0
+    second: fler_explore_idle_down_0
   - first:
       213: 5842044249355437033
-    second: chr_fler_explore_1
+    second: fler_explore_idle_down_1
   - first:
       213: -8382606971021593060
-    second: chr_fler_explore_2
+    second: fler_explore_walk_down_0
   - first:
       213: 8802409299464930472
-    second: chr_fler_explore_3
+    second: fler_explore_walk_down_1
   - first:
       213: -1650030882349394334
-    second: chr_fler_explore_4
+    second: fler_explore_walk_down_2
   - first:
       213: -7480488602927582343
-    second: chr_fler_explore_5
+    second: fler_explore_walk_down_3
+  - first:
+      213: 1968085153307493090
+    second: fler_explore_cast_down_0
+  - first:
+      213: 2644902669025376313
+    second: fler_explore_cast_down_1
+  - first:
+      213: 8593596189121784771
+    second: fler_explore_cast_down_2
+  - first:
+      213: -3872558677873588027
+    second: fler_explore_cast_down_3
+  - first:
+      213: -5474633571054836272
+    second: fler_explore_hit_down_0
+  - first:
+      213: -853811988811638204
+    second: fler_explore_hit_down_1
+  - first:
+      213: -7218380014778194852
+    second: fler_explore_dash_down_0
+  - first:
+      213: -7969088139701035353
+    second: fler_explore_dash_down_1
+  - first:
+      213: 5676778943519554859
+    second: fler_explore_dash_down_2
+  - first:
+      213: -1007363967923262631
+    second: fler_explore_teleport_down_0
+  - first:
+      213: -2749097990169800071
+    second: fler_explore_teleport_down_1
+  - first:
+      213: -2461496038817646001
+    second: fler_explore_teleport_down_2
+  - first:
+      213: 4187876004200912200
+    second: fler_explore_teleport_down_3
+  - first:
+      213: 774713434115631072
+    second: fler_explore_defeat_down_0
+  - first:
+      213: -4685048865492450642
+    second: fler_explore_defeat_down_1
+  - first:
+      213: 5487631416707756821
+    second: fler_explore_defeat_down_2
+  - first:
+      213: 6930659528474627699
+    second: fler_explore_defeat_down_3
+  - first:
+      213: 1967372903745175213
+    second: fler_explore_talk_down_0
+  - first:
+      213: -663696570691473710
+    second: fler_explore_talk_down_1
   - first:
       213: -2332667681881780726
-    second: chr_fler_explore_6
+    second: fler_explore_idle_left_0
   - first:
       213: -1738635096875126526
-    second: chr_fler_explore_7
+    second: fler_explore_idle_left_1
   - first:
       213: 339017169409828502
-    second: chr_fler_explore_8
+    second: fler_explore_walk_left_0
   - first:
       213: -613711534398825065
-    second: chr_fler_explore_9
+    second: fler_explore_walk_left_1
   - first:
       213: 7539140423384930202
-    second: chr_fler_explore_10
+    second: fler_explore_walk_left_2
   - first:
       213: -6179481062224023578
-    second: chr_fler_explore_11
+    second: fler_explore_walk_left_3
+  - first:
+      213: 3353497407019617530
+    second: fler_explore_cast_left_0
+  - first:
+      213: -9028561488761149121
+    second: fler_explore_cast_left_1
+  - first:
+      213: 500667479777391760
+    second: fler_explore_cast_left_2
+  - first:
+      213: 6853697118147277212
+    second: fler_explore_cast_left_3
+  - first:
+      213: -1194311952802438459
+    second: fler_explore_hit_left_0
+  - first:
+      213: -4997363641130640605
+    second: fler_explore_hit_left_1
+  - first:
+      213: 3465489145799309943
+    second: fler_explore_dash_left_0
+  - first:
+      213: -1174535918240024608
+    second: fler_explore_dash_left_1
+  - first:
+      213: -2724494463644673574
+    second: fler_explore_dash_left_2
+  - first:
+      213: -3687803330875837398
+    second: fler_explore_teleport_left_0
+  - first:
+      213: 3883448245516206764
+    second: fler_explore_teleport_left_1
+  - first:
+      213: -1016255352775850401
+    second: fler_explore_teleport_left_2
+  - first:
+      213: -8821493259922138142
+    second: fler_explore_teleport_left_3
+  - first:
+      213: -1708377016833699107
+    second: fler_explore_defeat_left_0
+  - first:
+      213: 7392832454489935878
+    second: fler_explore_defeat_left_1
+  - first:
+      213: -2350395233865512287
+    second: fler_explore_defeat_left_2
+  - first:
+      213: -6547840189757085698
+    second: fler_explore_defeat_left_3
+  - first:
+      213: 3738172445499923537
+    second: fler_explore_talk_left_0
+  - first:
+      213: 8129334152614381656
+    second: fler_explore_talk_left_1
   - first:
       213: -6637455229887933791
-    second: chr_fler_explore_12
+    second: fler_explore_idle_right_0
   - first:
       213: 6065310106510886333
-    second: chr_fler_explore_13
+    second: fler_explore_idle_right_1
   - first:
       213: 4237731517061136509
-    second: chr_fler_explore_14
+    second: fler_explore_walk_right_0
   - first:
       213: -2666399614623859736
-    second: chr_fler_explore_15
+    second: fler_explore_walk_right_1
   - first:
       213: -4348231491090054061
-    second: chr_fler_explore_16
+    second: fler_explore_walk_right_2
   - first:
       213: -7941011677046327005
-    second: chr_fler_explore_17
+    second: fler_explore_walk_right_3
+  - first:
+      213: 4377491551446388681
+    second: fler_explore_cast_right_0
+  - first:
+      213: 6492143719572356935
+    second: fler_explore_cast_right_1
+  - first:
+      213: 3839463334981264901
+    second: fler_explore_cast_right_2
+  - first:
+      213: 758262637511529139
+    second: fler_explore_cast_right_3
+  - first:
+      213: -4343713324217607353
+    second: fler_explore_hit_right_0
+  - first:
+      213: 3501950687842489463
+    second: fler_explore_hit_right_1
+  - first:
+      213: -4275637537660273057
+    second: fler_explore_dash_right_0
+  - first:
+      213: -5077926840408655688
+    second: fler_explore_dash_right_1
+  - first:
+      213: 8397396026932161673
+    second: fler_explore_dash_right_2
+  - first:
+      213: -3053154526439703349
+    second: fler_explore_teleport_right_0
+  - first:
+      213: -3643074864266504612
+    second: fler_explore_teleport_right_1
+  - first:
+      213: 2246621906991242397
+    second: fler_explore_teleport_right_2
+  - first:
+      213: 2208741536446928658
+    second: fler_explore_teleport_right_3
+  - first:
+      213: -3422469266629877995
+    second: fler_explore_defeat_right_0
+  - first:
+      213: -5978347432877791603
+    second: fler_explore_defeat_right_1
+  - first:
+      213: 4660204413779308991
+    second: fler_explore_defeat_right_2
+  - first:
+      213: -3822133118620908656
+    second: fler_explore_defeat_right_3
+  - first:
+      213: -3370592137737481646
+    second: fler_explore_talk_right_0
+  - first:
+      213: 2267440079257287673
+    second: fler_explore_talk_right_1
   - first:
       213: 2060154937167589760
-    second: chr_fler_explore_18
+    second: fler_explore_idle_up_0
   - first:
       213: 8232063716526035250
-    second: chr_fler_explore_19
+    second: fler_explore_idle_up_1
   - first:
       213: 2311155360707056701
-    second: chr_fler_explore_20
+    second: fler_explore_walk_up_0
   - first:
       213: -1737293606041350885
-    second: chr_fler_explore_21
+    second: fler_explore_walk_up_1
   - first:
       213: -8651111997852325451
-    second: chr_fler_explore_22
+    second: fler_explore_walk_up_2
   - first:
       213: 4321170717573736580
-    second: chr_fler_explore_23
+    second: fler_explore_walk_up_3
+  - first:
+      213: 74459583688257271
+    second: fler_explore_cast_up_0
+  - first:
+      213: -7107955423865336450
+    second: fler_explore_cast_up_1
+  - first:
+      213: 1741186274777896804
+    second: fler_explore_cast_up_2
+  - first:
+      213: 2597547653516752650
+    second: fler_explore_cast_up_3
+  - first:
+      213: -3390308809756431895
+    second: fler_explore_hit_up_0
+  - first:
+      213: 7002801985277252540
+    second: fler_explore_hit_up_1
+  - first:
+      213: 8958682599983572025
+    second: fler_explore_dash_up_0
+  - first:
+      213: 8293556804437957106
+    second: fler_explore_dash_up_1
+  - first:
+      213: 3274041145291445821
+    second: fler_explore_dash_up_2
+  - first:
+      213: 743066868153945035
+    second: fler_explore_teleport_up_0
+  - first:
+      213: 5702904877745296168
+    second: fler_explore_teleport_up_1
+  - first:
+      213: 2619751810984571321
+    second: fler_explore_teleport_up_2
+  - first:
+      213: -8667711729937346007
+    second: fler_explore_teleport_up_3
+  - first:
+      213: 7650232069571322132
+    second: fler_explore_defeat_up_0
+  - first:
+      213: 4863029854010283148
+    second: fler_explore_defeat_up_1
+  - first:
+      213: 714592243751584032
+    second: fler_explore_defeat_up_2
+  - first:
+      213: -8975620662576385016
+    second: fler_explore_defeat_up_3
+  - first:
+      213: 4168192284780464268
+    second: fler_explore_talk_up_0
+  - first:
+      213: -17129309353508862
+    second: fler_explore_talk_up_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -120,7 +348,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 12
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -169,15 +397,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: chr_fler_explore_0
+      name: fler_explore_idle_down_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 72
-        width: 17
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -191,15 +419,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_1
+      name: fler_explore_idle_down_1
       rect:
         serializedVersion: 2
-        x: 28
-        y: 72
-        width: 17
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -213,15 +441,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_2
+      name: fler_explore_walk_down_0
       rect:
         serializedVersion: 2
-        x: 52
-        y: 72
-        width: 17
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -235,15 +463,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_3
+      name: fler_explore_walk_down_1
       rect:
         serializedVersion: 2
-        x: 76
-        y: 73
-        width: 17
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -257,15 +485,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_4
+      name: fler_explore_walk_down_2
       rect:
         serializedVersion: 2
-        x: 100
-        y: 72
-        width: 17
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -279,15 +507,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_5
+      name: fler_explore_walk_down_3
       rect:
         serializedVersion: 2
-        x: 124
-        y: 73
-        width: 17
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -301,15 +529,433 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_6
+      name: fler_explore_cast_down_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 48
-        width: 15
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3128a86de843230faab87a5de0feac03
+      internalID: 1968085153307493090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_cast_down_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87642abf30bcc472641ecbbd95490a89
+      internalID: 2644902669025376313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_cast_down_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcd35228464d7e86dfd2c862168ab600
+      internalID: 8593596189121784771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_cast_down_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a2a8877ab227cc90d767d6ba046d5d2
+      internalID: -3872558677873588027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_hit_down_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12ffe0ddded1c994383a989497dd538f
+      internalID: -5474633571054836272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_hit_down_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28c07e28fbe847244365742f54e9c480
+      internalID: -853811988811638204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_dash_down_0
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4b62f9504bc6c923a3c5e029c2268d
+      internalID: -7218380014778194852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_dash_down_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45bded141698200185d47940e55182e2
+      internalID: -7969088139701035353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_dash_down_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cf2e9761220c467b1e2bc6ef9f96520
+      internalID: 5676778943519554859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_down_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 612486768cbb9ddbebdfa2a0cedc05a2
+      internalID: -1007363967923262631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_down_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e74b0b369de1e98a511c2170520e5a30
+      internalID: -2749097990169800071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_down_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f37794ad67e8dbf9708eeaf0e98333
+      internalID: -2461496038817646001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_down_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4876215a4161a4076d57cef785dacc73
+      internalID: 4187876004200912200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_down_0
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8da5ebb4281691bff3025fba6fe56d5
+      internalID: 774713434115631072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_down_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d96ccecab8d0d814055760f0bda86cb1
+      internalID: -4685048865492450642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_down_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad74bedf8356c1f2020daf216440229
+      internalID: 5487631416707756821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_down_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76da7e32bb2e01371b27da78ea50aef1
+      internalID: 6930659528474627699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_talk_down_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02ae9d6f5144dade4094ccc752fbbe48
+      internalID: 1967372903745175213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_talk_down_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f21e32277ee0ed0ff8867ae540e6e0b5
+      internalID: -663696570691473710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_idle_left_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -323,15 +969,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_7
+      name: fler_explore_idle_left_1
       rect:
         serializedVersion: 2
-        x: 29
-        y: 48
-        width: 15
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -345,15 +991,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_8
+      name: fler_explore_walk_left_0
       rect:
         serializedVersion: 2
-        x: 53
-        y: 48
-        width: 15
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -367,15 +1013,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_9
+      name: fler_explore_walk_left_1
       rect:
         serializedVersion: 2
-        x: 77
-        y: 49
-        width: 15
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -389,15 +1035,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_10
+      name: fler_explore_walk_left_2
       rect:
         serializedVersion: 2
-        x: 101
-        y: 48
-        width: 15
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -411,15 +1057,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_11
+      name: fler_explore_walk_left_3
       rect:
         serializedVersion: 2
-        x: 125
-        y: 49
-        width: 15
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -433,15 +1079,433 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_12
+      name: fler_explore_cast_left_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 24
-        width: 15
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b07e4e29bb426d08e3271bff6e46de9f
+      internalID: 3353497407019617530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_cast_left_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d50b76c0b4d098dfa3a607b78e2ae070
+      internalID: -9028561488761149121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_cast_left_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 322874cebdb0c7f261221b81bc5a90e4
+      internalID: 500667479777391760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_cast_left_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6397b8994c394eaecb01c37a223d0b88
+      internalID: 6853697118147277212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_hit_left_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 791cf3f66f07c23bab8eaba5a758a03b
+      internalID: -1194311952802438459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_hit_left_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b9c5581913eee964a1f17f4afd7b72a
+      internalID: -4997363641130640605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_dash_left_0
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbdf0628d5ddf1ecd31869af877c7a17
+      internalID: 3465489145799309943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_dash_left_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce8ce2424b2b241816b6386174b61211
+      internalID: -1174535918240024608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_dash_left_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4eeeb046c6986f271a33bebec0b8d85
+      internalID: -2724494463644673574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_left_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 829b0e79187de2fdfc7821f4c0b7c6fa
+      internalID: -3687803330875837398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_left_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab0ce27113ec04dbfc5e9210cfa18dfb
+      internalID: 3883448245516206764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_left_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d40c81e1258a9dead82fc082e529667b
+      internalID: -1016255352775850401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_left_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e7322f937c8db1b75ff188f432f8764
+      internalID: -8821493259922138142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_left_0
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9b2ce46ca915c519560629da5cb113
+      internalID: -1708377016833699107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_left_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c1524b580780af5982b8fadf090d57
+      internalID: 7392832454489935878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_left_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cc896845a92ba5f31d9fd5645f35560
+      internalID: -2350395233865512287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_left_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9897fe14a60af007a42c4a863063c55f
+      internalID: -6547840189757085698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_talk_left_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72f387acacecce056aff9ed41a757d5d
+      internalID: 3738172445499923537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_talk_left_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b9cfac22ec1e57a0569d21a6d1e7298
+      internalID: 8129334152614381656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_idle_right_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -455,15 +1519,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_13
+      name: fler_explore_idle_right_1
       rect:
         serializedVersion: 2
-        x: 28
-        y: 24
-        width: 15
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -477,15 +1541,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_14
+      name: fler_explore_walk_right_0
       rect:
         serializedVersion: 2
-        x: 52
-        y: 24
-        width: 15
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -499,15 +1563,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_15
+      name: fler_explore_walk_right_1
       rect:
         serializedVersion: 2
-        x: 76
-        y: 25
-        width: 15
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -521,15 +1585,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_16
+      name: fler_explore_walk_right_2
       rect:
         serializedVersion: 2
-        x: 100
-        y: 24
-        width: 15
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -543,15 +1607,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_17
+      name: fler_explore_walk_right_3
       rect:
         serializedVersion: 2
-        x: 124
-        y: 25
-        width: 15
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -565,15 +1629,433 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_18
+      name: fler_explore_cast_right_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 0
-        width: 16
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e6220f7d2acc7e175968a38e0f484b2
+      internalID: 4377491551446388681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_cast_right_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5cdbcecd4790820d162af0fbdccc548
+      internalID: 6492143719572356935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_cast_right_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aa560710f79cc78d822c6643c6f6143
+      internalID: 3839463334981264901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_cast_right_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b151895eefca8b4b57da0c7a84dcc430
+      internalID: 758262637511529139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_hit_right_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e73e72cf00f21cd5c4db848cdb52752a
+      internalID: -4343713324217607353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_hit_right_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09f0030ba4e9918c00054d9102efb9fc
+      internalID: 3501950687842489463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_dash_right_0
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ada4cb2508af24c811bae792151ab714
+      internalID: -4275637537660273057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_dash_right_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b94d000a55076abab318915c555b079
+      internalID: -5077926840408655688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_dash_right_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54f44ea414d8afc54594074cbb7dd563
+      internalID: 8397396026932161673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_right_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5726a03cf60c931a1192df9e2684d557
+      internalID: -3053154526439703349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_right_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7b1a9b96c4ca64e23fe2c8737bcf760
+      internalID: -3643074864266504612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_right_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69b40df9c5e4172b838688acbe151925
+      internalID: 2246621906991242397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_right_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6efd1cd1e77c699a70fc9d6862ad3a4a
+      internalID: 2208741536446928658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_right_0
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f7932349efed2e5a22c07e56af0ecd3
+      internalID: -3422469266629877995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_right_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a5bcaa294d46f43c4161cad183e31d0
+      internalID: -5978347432877791603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_right_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b0b066c9b888e59b6e6390db52cd6b
+      internalID: 4660204413779308991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_right_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac110d6de689c6bdfdf41d7b0a12421a
+      internalID: -3822133118620908656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_talk_right_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b514888309942d487d0e3b0d0a8bd4
+      internalID: -3370592137737481646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_talk_right_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31cdd4c8ecbc26780b7ad683f6ad7d13
+      internalID: 2267440079257287673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_idle_up_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -587,15 +2069,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_19
+      name: fler_explore_idle_up_1
       rect:
         serializedVersion: 2
-        x: 28
-        y: 0
-        width: 16
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -609,15 +2091,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_20
+      name: fler_explore_walk_up_0
       rect:
         serializedVersion: 2
-        x: 52
-        y: 0
-        width: 16
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -631,15 +2113,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_21
+      name: fler_explore_walk_up_1
       rect:
         serializedVersion: 2
-        x: 76
-        y: 1
-        width: 16
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -653,15 +2135,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_22
+      name: fler_explore_walk_up_2
       rect:
         serializedVersion: 2
-        x: 100
-        y: 0
-        width: 16
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -675,15 +2157,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_fler_explore_23
+      name: fler_explore_walk_up_3
       rect:
         serializedVersion: 2
-        x: 124
-        y: 1
-        width: 16
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -692,6 +2174,424 @@ TextureImporter:
       bones: []
       spriteID: 4886dc28fd1e7fb30800000000000000
       internalID: 4321170717573736580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_cast_up_0
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c768cea587edcd1e77dae550fd43322b
+      internalID: 74459583688257271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_cast_up_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d248adf3f82ef241308c0392853863b2
+      internalID: -7107955423865336450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_cast_up_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1921ab1145f4a84b357e951af56437a
+      internalID: 1741186274777896804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_cast_up_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cf8acb2d50c9bc544ea8ac789ca5e4e
+      internalID: 2597547653516752650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_hit_up_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae7d6839ac389aac9307d590d23c6bd
+      internalID: -3390308809756431895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_hit_up_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c52a48b1510cc0171f26d16a5157a1d
+      internalID: 7002801985277252540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_dash_up_0
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21ea5441c7c04e831e8559f3e2669f32
+      internalID: 8958682599983572025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_dash_up_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df456f5e3e50395f7b6018473dadbe00
+      internalID: 8293556804437957106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_dash_up_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 958f6cf397d3e1a19241be3e6a4592f6
+      internalID: 3274041145291445821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_up_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6bc32f849c0a4f088d18d5a6d238e0e
+      internalID: 743066868153945035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_up_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 974b2310cfd01c69f818e73b00df03a9
+      internalID: 5702904877745296168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_up_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d864620262a885ae67476ab23fbff94
+      internalID: 2619751810984571321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_teleport_up_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3c5212a0469258b6a3de791f0d388a7
+      internalID: -8667711729937346007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_up_0
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4fa45cf0f90ddfe55481df1b4faec1e
+      internalID: 7650232069571322132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_up_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b80e6321f2979da466da588e6726de6
+      internalID: 4863029854010283148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_up_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b31618d5d989713c71f69518250df63
+      internalID: 714592243751584032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_defeat_up_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6907ffe6d4220a9a48fe9ee0297c4c4b
+      internalID: -8975620662576385016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_talk_up_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7866dedc3049f74129cf6d53b69be667
+      internalID: 4168192284780464268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fler_explore_talk_up_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c1ebe50790e6ce3886896600bbf60ab
+      internalID: -17129309353508862
       vertices: []
       indices: 
       edges: []
@@ -710,30 +2610,106 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      chr_fler_explore_0: 6867256833002647460
-      chr_fler_explore_1: 5842044249355437033
-      chr_fler_explore_10: 7539140423384930202
-      chr_fler_explore_11: -6179481062224023578
-      chr_fler_explore_12: -6637455229887933791
-      chr_fler_explore_13: 6065310106510886333
-      chr_fler_explore_14: 4237731517061136509
-      chr_fler_explore_15: -2666399614623859736
-      chr_fler_explore_16: -4348231491090054061
-      chr_fler_explore_17: -7941011677046327005
-      chr_fler_explore_18: 2060154937167589760
-      chr_fler_explore_19: 8232063716526035250
-      chr_fler_explore_2: -8382606971021593060
-      chr_fler_explore_20: 2311155360707056701
-      chr_fler_explore_21: -1737293606041350885
-      chr_fler_explore_22: -8651111997852325451
-      chr_fler_explore_23: 4321170717573736580
-      chr_fler_explore_3: 8802409299464930472
-      chr_fler_explore_4: -1650030882349394334
-      chr_fler_explore_5: -7480488602927582343
-      chr_fler_explore_6: -2332667681881780726
-      chr_fler_explore_7: -1738635096875126526
-      chr_fler_explore_8: 339017169409828502
-      chr_fler_explore_9: -613711534398825065
+      fler_explore_cast_down_0: 1968085153307493090
+      fler_explore_cast_down_1: 2644902669025376313
+      fler_explore_cast_down_2: 8593596189121784771
+      fler_explore_cast_down_3: -3872558677873588027
+      fler_explore_cast_left_0: 3353497407019617530
+      fler_explore_cast_left_1: -9028561488761149121
+      fler_explore_cast_left_2: 500667479777391760
+      fler_explore_cast_left_3: 6853697118147277212
+      fler_explore_cast_right_0: 4377491551446388681
+      fler_explore_cast_right_1: 6492143719572356935
+      fler_explore_cast_right_2: 3839463334981264901
+      fler_explore_cast_right_3: 758262637511529139
+      fler_explore_cast_up_0: 74459583688257271
+      fler_explore_cast_up_1: -7107955423865336450
+      fler_explore_cast_up_2: 1741186274777896804
+      fler_explore_cast_up_3: 2597547653516752650
+      fler_explore_dash_down_0: -7218380014778194852
+      fler_explore_dash_down_1: -7969088139701035353
+      fler_explore_dash_down_2: 5676778943519554859
+      fler_explore_dash_left_0: 3465489145799309943
+      fler_explore_dash_left_1: -1174535918240024608
+      fler_explore_dash_left_2: -2724494463644673574
+      fler_explore_dash_right_0: -4275637537660273057
+      fler_explore_dash_right_1: -5077926840408655688
+      fler_explore_dash_right_2: 8397396026932161673
+      fler_explore_dash_up_0: 8958682599983572025
+      fler_explore_dash_up_1: 8293556804437957106
+      fler_explore_dash_up_2: 3274041145291445821
+      fler_explore_defeat_down_0: 774713434115631072
+      fler_explore_defeat_down_1: -4685048865492450642
+      fler_explore_defeat_down_2: 5487631416707756821
+      fler_explore_defeat_down_3: 6930659528474627699
+      fler_explore_defeat_left_0: -1708377016833699107
+      fler_explore_defeat_left_1: 7392832454489935878
+      fler_explore_defeat_left_2: -2350395233865512287
+      fler_explore_defeat_left_3: -6547840189757085698
+      fler_explore_defeat_right_0: -3422469266629877995
+      fler_explore_defeat_right_1: -5978347432877791603
+      fler_explore_defeat_right_2: 4660204413779308991
+      fler_explore_defeat_right_3: -3822133118620908656
+      fler_explore_defeat_up_0: 7650232069571322132
+      fler_explore_defeat_up_1: 4863029854010283148
+      fler_explore_defeat_up_2: 714592243751584032
+      fler_explore_defeat_up_3: -8975620662576385016
+      fler_explore_hit_down_0: -5474633571054836272
+      fler_explore_hit_down_1: -853811988811638204
+      fler_explore_hit_left_0: -1194311952802438459
+      fler_explore_hit_left_1: -4997363641130640605
+      fler_explore_hit_right_0: -4343713324217607353
+      fler_explore_hit_right_1: 3501950687842489463
+      fler_explore_hit_up_0: -3390308809756431895
+      fler_explore_hit_up_1: 7002801985277252540
+      fler_explore_idle_down_0: 6867256833002647460
+      fler_explore_idle_down_1: 5842044249355437033
+      fler_explore_idle_left_0: -2332667681881780726
+      fler_explore_idle_left_1: -1738635096875126526
+      fler_explore_idle_right_0: -6637455229887933791
+      fler_explore_idle_right_1: 6065310106510886333
+      fler_explore_idle_up_0: 2060154937167589760
+      fler_explore_idle_up_1: 8232063716526035250
+      fler_explore_talk_down_0: 1967372903745175213
+      fler_explore_talk_down_1: -663696570691473710
+      fler_explore_talk_left_0: 3738172445499923537
+      fler_explore_talk_left_1: 8129334152614381656
+      fler_explore_talk_right_0: -3370592137737481646
+      fler_explore_talk_right_1: 2267440079257287673
+      fler_explore_talk_up_0: 4168192284780464268
+      fler_explore_talk_up_1: -17129309353508862
+      fler_explore_teleport_down_0: -1007363967923262631
+      fler_explore_teleport_down_1: -2749097990169800071
+      fler_explore_teleport_down_2: -2461496038817646001
+      fler_explore_teleport_down_3: 4187876004200912200
+      fler_explore_teleport_left_0: -3687803330875837398
+      fler_explore_teleport_left_1: 3883448245516206764
+      fler_explore_teleport_left_2: -1016255352775850401
+      fler_explore_teleport_left_3: -8821493259922138142
+      fler_explore_teleport_right_0: -3053154526439703349
+      fler_explore_teleport_right_1: -3643074864266504612
+      fler_explore_teleport_right_2: 2246621906991242397
+      fler_explore_teleport_right_3: 2208741536446928658
+      fler_explore_teleport_up_0: 743066868153945035
+      fler_explore_teleport_up_1: 5702904877745296168
+      fler_explore_teleport_up_2: 2619751810984571321
+      fler_explore_teleport_up_3: -8667711729937346007
+      fler_explore_walk_down_0: -8382606971021593060
+      fler_explore_walk_down_1: 8802409299464930472
+      fler_explore_walk_down_2: -1650030882349394334
+      fler_explore_walk_down_3: -7480488602927582343
+      fler_explore_walk_left_0: 339017169409828502
+      fler_explore_walk_left_1: -613711534398825065
+      fler_explore_walk_left_2: 7539140423384930202
+      fler_explore_walk_left_3: -6179481062224023578
+      fler_explore_walk_right_0: 4237731517061136509
+      fler_explore_walk_right_1: -2666399614623859736
+      fler_explore_walk_right_2: -4348231491090054061
+      fler_explore_walk_right_3: -7941011677046327005
+      fler_explore_walk_up_0: 2311155360707056701
+      fler_explore_walk_up_1: -1737293606041350885
+      fler_explore_walk_up_2: -8651111997852325451
+      fler_explore_walk_up_3: 4321170717573736580
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

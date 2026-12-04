@@ -52,7 +52,7 @@
 | `Scripts/Runtime/Prototype` | `PlaceholderContent` (datos de prueba), `PrototypeBootstrap` (escena de laboratorio 3D) |
 | `Scripts/Editor` | Menús de prototipo, sincronización de Build Settings, importador pixel art |
 | `Scenes` | `Lab_Prototype` (3D), `Transition2D_Prototype` (2D) |
-| `Art/Sprites/Characters` | Hojas de Fler y Lefia (exploración 24 px, combate 64 px) + manifest |
+| `Art/Resources/Sprites/Characters` | Hojas de Fler y Lefia (exploración 64 px, combate 128 px) y manifest |
 | `Tools/PixelArt` (raíz) | Generador Python de sprites |
 | `Docs` (raíz) | Lista de assets del Acto 1, contexto narrativo para guion, especificación pixel art |
 
@@ -63,7 +63,7 @@
 - IDs de datos en minúsculas con guion bajo; prefijo de acto en contenido oficial: `a1_`, `a2_`... (p. ej. `q_a1_plaga_almacenes`, `dlg_a1_c03_rescate`).
 - Una escena 3D por zona jugable (`A1_Lodes_Puerto`, `A1_Camino_Liverz`...) y una escena 2D por transición (`A1_T01_LaCarta`...). Todas en `Assets/_Project/Scenes/Acto1..4/`.
 - Datos oficiales en `Assets/_Project/Data/Acto1..4/`; los de prueba siguen en `Data/Placeholder`.
-- Arte: `Assets/_Project/Art/...` según `Docs/Especificacion_PixelArt_Personajes.txt` (exploración 24 px / PPU 12; combate 64 px / PPU 32; pivote en los pies).
+- Arte: `Assets/_Project/Art/...` según `Docs/Especificacion_PixelArt_Personajes.txt` (exploración 64 px / PPU 32; combate 128 px / PPU 64; pivote en los pies).
 
 ---
 
@@ -224,13 +224,13 @@
 
 ### 6.6 Arte y audio (ver `Docs/Assets_Necesarios_Acto1.txt`)
 - [~] **A1-40** Sprites P1: NPC del puerto, criatura de maná, retratos de Fler/Lefia ⛔ (D-7).
-  > Placeholders con nombre definitivo (formas básicas): NPC, criatura de maná, retratos de Fler/Lefia (D-7 sigue pendiente para el arte final).
+  > Sprites de NPC, criatura de maná y retratos de Fler/Lefia reemplazados. Falta validar en juego y aprobar el diseño de Lefia.
 - [~] **A1-41** Sprites P2: Vaelen, guardias, Mutwill, habitantes, enemigos restantes.
-  > Placeholders: Vaelen, guardias, Mutwill, habitantes, enemigos.
+  > Sprites y animaciones del Acto 1 reemplazados, incluida la fase de furia del Jabalí.
 - [~] **A1-42** Kits 3D de Lodes, camino, Liverz y puesto de investigación (placeholders modulares si no hay arte final).
   > Kits modulares placeholder por código (`ZoneBuilder`).
 - [~] **A1-43** Fondos 2D de las transiciones.
-  > Fondos placeholder `bg_a1_t01…t06` (320×180).
+  > Siete fondos nuevos a 240 × 135 px, incluido el cierre del acto.
 - [ ] **A1-44** VFX de crestas con tinta base, impacto, dash, teletransporte, avisos de ataque.
   > Progreso: se reutilizan los VFX del prototipo (estallidos, áreas telegrafiadas en rojo, destellos de anticipación). Faltan VFX propios por cresta y de dash/teletransporte.
 - [~] **A1-45** Música por zona (exploración/tensión/combate) y efectos.

@@ -17,8 +17,8 @@ Prioridad:
  0. ESPECIFICACIONES TÉCNICAS GENERALES [PROPUESTA]
 --------------------------------------------------------------------------------
 - Formato: PNG con transparencia (sprites) · FBX (modelos 3D) · texturas PNG/TGA.
-- Personajes 2D en mundo 3D (GDD VIII.3):
-    · Altura de referencia del personaje: 128 px (adultos) a 100 PPU => ~1,8 u en Unity.
+- Personajes 2D en mundo 3D (GDD VIII.3; valores de Especificacion_PixelArt_Personajes.txt):
+    · Exploración: cuadros de 64 px a 32 PPU. Combate: 128 px a 64 PPU.
     · Pivote en los pies (bottom-center).
     · Hojas de sprites (sprite sheets) por animación, cuadros de igual tamaño.
 - Direcciones de los sprites de personaje:
@@ -139,7 +139,7 @@ Nota: según la decisión actual, las misiones con combate y los enfrentamientos
 --------------------------------------------------------------------------------
  5. ESCENAS 2D DE TRANSICIÓN (FONDOS E ILUSTRACIONES)
 --------------------------------------------------------------------------------
-Fondos a 1920x1080 (o 2560x1440), con capas separadas para parallax [PROPUESTA].
+Fondos de pixel art a 240x135 px, con filtro Point en Unity.
   P1  La carta — Fler a bordo del barco hacia el continente: cubierta del barco, mar, cielo (cap. 1).
         Ilustración en primer plano de la carta de Guilhem (legible o semilegible).
   P1  Llegada a Lodes — vista del puerto desde el barco.

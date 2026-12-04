@@ -8,9 +8,9 @@ using UnityEngine;
 namespace AtramMag.EditorTools
 {
     /// <summary>
-    /// Ajustes de importación pixel art para Assets/_Project/Art/Sprites:
+    /// Ajustes de importación pixel art para Assets/_Project/Art/Resources/Sprites:
     /// filtro Point, sin compresión, sin mipmaps. PPU por escala para que el cuadro mida siempre 2 unidades:
-    ///   Exploration (cuadro 24 px) -> PPU 12 · Combat (cuadro 64 px) -> PPU 32 · NPC/Enemies placeholder -> PPU 32.
+    ///   Exploración y NPC (64 px) -> PPU 32. Combate y enemigos (128 px) -> PPU 64.
     /// Todo el arte vive bajo una carpeta Resources para cargarse por nombre (ArtLibrary). Para sustituir un
     /// placeholder, sobrescribe el PNG con el mismo nombre.
     /// </summary>
@@ -25,11 +25,12 @@ namespace AtramMag.EditorTools
             ti.textureType = TextureImporterType.Sprite;
             ti.filterMode = FilterMode.Point;
             ti.textureCompression = TextureImporterCompression.Uncompressed;
+            ti.npotScale = TextureImporterNPOTScale.None;
             ti.mipmapEnabled = false;
             ti.alphaIsTransparency = true;
-            ti.spritePixelsPerUnit = assetPath.Contains("/Exploration/") ? 12f : assetPath.Contains("/Combat/") ? 32f
-                : (assetPath.Contains("/NPC/") || assetPath.Contains("/Enemies/")) ? 32f : 16f;
-            // Hojas animadas: Multiple (cortadas por manifest). Placeholders y retratos: Single con pivote en los pies.
+            ti.spritePixelsPerUnit = assetPath.Contains("/Combat/") || assetPath.Contains("/Enemies/") || assetPath.Contains("/EnemyAnimations/") ? 64f
+                : assetPath.Contains("/Exploration/") || assetPath.Contains("/NPC/") || assetPath.Contains("/NpcAnimations/") ? 32f : 16f;
+            // Las hojas se cortan por manifest. Los demás PNG se importan como sprites individuales.
             bool sheet = assetPath.Contains("/Exploration/") || assetPath.Contains("/Combat/");
             ti.spriteImportMode = sheet ? SpriteImportMode.Multiple : SpriteImportMode.Single;
             if (!sheet) { var s = new TextureImporterSettings(); ti.ReadTextureSettings(s); s.spriteAlignment = (int)SpriteAlignment.BottomCenter; ti.SetTextureSettings(s); }

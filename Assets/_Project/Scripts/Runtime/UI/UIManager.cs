@@ -7,7 +7,7 @@ namespace AtramMag
     public enum InventoryTab { Inventario, Libreta, Misiones, Mapa, Opciones }
 
     /// <summary>
-    /// Interfaz del PROTOTIPO en IMGUI (sin prefabs ni assets). Sustituir por UI Toolkit/uGUI en producción.
+    /// Interfaz IMGUI con arte pixelado en Resources/Sprites/UI.
     /// HUD, minimapa, diálogo, inventario, libreta, misiones, mapa continental, estaciones y tienda.
     /// </summary>
     public partial class UIManager : MonoBehaviour
@@ -23,6 +23,7 @@ namespace AtramMag
         readonly List<(string text, float time)> _notes = new List<(string, float)>();
         Texture2D _white;
         GUIStyle _label, _small, _title, _box, _center, _wrap, _btn;
+        readonly Dictionary<string, GUIStyle> _frames = new Dictionary<string, GUIStyle>();
         float _scale = 1f;
         const float RefHeight = 900f;
 
@@ -66,14 +67,55 @@ namespace AtramMag
             _wrap = new GUIStyle(_label) { wordWrap = true };
             _box = new GUIStyle(GUI.skin.box);
             _btn = new GUIStyle(GUI.skin.button) { fontSize = 14, richText = true };
+            var button = ArtLibrary.Texture("UI/button");
+            if (button != null)
+            {
+                _btn.border = new RectOffset(7, 7, 7, 7);
+                _btn.normal.background = button;
+                _btn.hover.background = ArtLibrary.Texture("UI/button_hover") ?? button;
+                _btn.active.background = ArtLibrary.Texture("UI/button_pressed") ?? button;
+                _btn.focused.background = _btn.hover.background;
+            }
         }
 
         void Fill(Rect r, Color c) { var old = GUI.color; GUI.color = c; GUI.DrawTexture(r, _white); GUI.color = old; }
 
+        void ArtFrame(Rect rect, string asset, Color fallback, int border = 7)
+        {
+            if (!_frames.TryGetValue(asset, out var style))
+            {
+                var texture = ArtLibrary.Texture("UI/" + asset);
+                style = texture == null ? null : new GUIStyle { border = new RectOffset(border, border, border, border) };
+                if (style != null) style.normal.background = texture;
+                _frames.Add(asset, style);
+            }
+            if (style != null) GUI.Box(rect, GUIContent.none, style);
+            else Fill(rect, fallback);
+        }
+
+        static bool DrawArt(Rect rect, string asset)
+        {
+            var texture = ArtLibrary.Texture("UI/" + asset);
+            if (texture == null) return false;
+            GUI.DrawTexture(rect, texture, ScaleMode.ScaleToFit);
+            return true;
+        }
+
+        static void DrawGlyph(Rect rect, SpellData spell, Color ink)
+        {
+            var previous = GUI.color;
+            GUI.color = ink;
+            DrawArt(rect, "margin_" + spell.margin.ToString().ToLowerInvariant());
+            DrawArt(rect, "crest_" + spell.crest.ToString().ToLowerInvariant());
+            GUI.color = previous;
+        }
+
         void Bar(Rect r, float t, Color c, string text)
         {
-            Fill(r, new Color(0, 0, 0, 0.6f));
-            Fill(new Rect(r.x + 2, r.y + 2, (r.width - 4) * Mathf.Clamp01(t), r.height - 4), c);
+            ArtFrame(r, "meter", new Color(0, 0, 0, 0.6f), 6);
+            float width = (r.width - 12) * Mathf.Clamp01(t);
+            Fill(new Rect(r.x + 6, r.y + 4, width, r.height - 8), c);
+            Fill(new Rect(r.x + 6, r.y + 4, width, 2), Color.Lerp(c, Color.white, 0.34f));
             GUI.Label(r, text, _center);
         }
 
@@ -115,8 +157,18 @@ namespace AtramMag
             if (p.IsFlying) mob += " · <color=#9ff>VOLANDO</color>";
             else if (GameServices.Equipment.HasFunction(EnchantmentType.Flight)) mob += " · Vuelo: Espacio";
             GUI.Label(new Rect(22, 76, 500, 20), mob, _small);
-            if (!string.IsNullOrEmpty(fx)) GUI.Label(new Rect(22, 94, 500, 20), "<color=#fc8>" + fx + "</color>", _small);
-            GUI.Label(new Rect(22, 112, 300, 20), $"Monedas: {GameServices.Inventory.Coins}", _small);
+            float statusX = 22;
+            foreach (var status in p.Status.active)
+            {
+                if (DrawArt(new Rect(statusX, 94, 18, 18), "status_" + status.type.ToString().ToLowerInvariant()))
+                    statusX += 20;
+            }
+            if (p.Status.isProtected?.Invoke() == true && DrawArt(new Rect(statusX, 94, 18, 18), "status_guard"))
+                statusX += 20;
+            if (!string.IsNullOrEmpty(fx)) GUI.Label(new Rect(statusX, 94, 500, 20), "<color=#fc8>" + fx + "</color>", _small);
+            var coin = ArtLibrary.Icon("monedas");
+            if (coin != null) GUI.DrawTexture(new Rect(20, 111, 20, 20), coin, ScaleMode.ScaleToFit);
+            GUI.Label(new Rect(coin != null ? 42 : 22, 112, 300, 20), $"Monedas: {GameServices.Inventory.Coins}", _small);
 
             DrawSpellSlots();
             DrawMinimap();
@@ -126,14 +178,17 @@ namespace AtramMag
             if (GameServices.Camera.IsCombat && !GameServices.GameplayBlocked)
             {
                 float cx = W / 2f, cy = H / 2f;
-                Fill(new Rect(cx - 10, cy - 1, 7, 2), Color.white); Fill(new Rect(cx + 3, cy - 1, 7, 2), Color.white);
-                Fill(new Rect(cx - 1, cy - 10, 2, 7), Color.white); Fill(new Rect(cx - 1, cy + 3, 2, 7), Color.white);
+                if (!DrawArt(new Rect(cx - 13, cy - 13, 26, 26), "reticle"))
+                {
+                    Fill(new Rect(cx - 10, cy - 1, 7, 2), Color.white); Fill(new Rect(cx + 3, cy - 1, 7, 2), Color.white);
+                    Fill(new Rect(cx - 1, cy - 10, 2, 7), Color.white); Fill(new Rect(cx - 1, cy + 3, 2, 7), Color.white);
+                }
             }
 
             if (!IsPanelOpen && !GameServices.Dialogue.IsActive && _interaction != null && _interaction.Current != null)
             {
                 var r = new Rect(W / 2f - 160, H * 0.68f, 320, 30);
-                Fill(r, new Color(0, 0, 0, 0.6f));
+                ArtFrame(r, "nameplate", new Color(0, 0, 0, 0.6f));
                 GUI.Label(r, $"[F] {_interaction.Current.Prompt}", _center);
             }
 
@@ -171,24 +226,25 @@ namespace AtramMag
             for (int i = 0; i < SpellCaster.SlotCount; i++)
             {
                 var r = new Rect(x0 + i * (size + gap), y, size, size);
-                bool sel = caster.Selected == i;
-                Fill(new Rect(r.x - 3, r.y - 3, r.width + 6, r.height + 6), sel ? new Color(1f, 0.85f, 0.3f) : new Color(0, 0, 0, 0.6f));
                 var spell = caster.GetSpell(i);
+                float cd = caster.CooldownRemaining(i, out float total2);
+                bool sel = caster.Selected == i;
+                ArtFrame(r, sel ? "slot_selected" : cd > 0f ? "slot_cooldown" : "slot", new Color(0.15f, 0.15f, 0.18f, 0.9f));
                 if (spell == null)
                 {
-                    Fill(r, new Color(0.15f, 0.15f, 0.18f, 0.9f));
                     GUI.Label(r, $"{i + 1}\n<size=11>vacío</size>", _center);
                     continue;
                 }
                 var st = caster.GetStats(spell);
-                Fill(r, Color.Lerp(st.color, Color.black, 0.45f));
-                float cd = caster.CooldownRemaining(i, out float total2);
-                if (cd > 0f && total2 > 0f) Fill(new Rect(r.x, r.y, r.width, r.height * (cd / total2)), new Color(0, 0, 0, 0.6f));
+                bool regular = string.IsNullOrEmpty(spell.specialId);
+                if (regular)
+                    DrawGlyph(new Rect(r.center.x - 20, r.y + 9, 40, 40), spell, Color.Lerp(st.color, Color.white, 0.65f));
+                if (cd > 0f && total2 > 0f)
+                    Fill(new Rect(r.x + 4, r.y + 4, r.width - 8, (r.height - 8) * (cd / total2)), new Color(0, 0, 0, 0.6f));
                 bool afford = GameServices.Mana.Has(st.manaCost);
                 GUI.Label(new Rect(r.x + 4, r.y + 2, r.width, 18), $"<b>{i + 1}</b>", _small);
-                string l1 = string.IsNullOrEmpty(spell.specialId) ? SpellBookManager.Localize(spell.crest) : "Espacial";
-                string l2 = string.IsNullOrEmpty(spell.specialId) ? SpellBookManager.Localize(spell.margin) : "único";
-                GUI.Label(new Rect(r.x, r.y + 16, r.width, 36), $"<size=11>{l1}\n{l2}</size>", _center);
+                string description = regular ? SpellBookManager.Localize(spell.crest) : "Espacial";
+                GUI.Label(new Rect(r.x, r.y + 43, r.width, 16), $"<size=11>{description}</size>", _center);
                 GUI.Label(new Rect(r.x, r.y + r.height - 20, r.width, 18), $"<size=11><color={(afford ? "#adf" : "#f66")}>{st.manaCost:0} MP</color></size>", _center);
             }
             var cur = caster.GetSpell(caster.Selected);
@@ -199,7 +255,7 @@ namespace AtramMag
         {
             var map = GameServices.Map; var p = GameServices.Player;
             float size = 210; var r = new Rect(W - size - 20, 20, size, size);
-            Fill(r, new Color(0.05f, 0.08f, 0.1f, 0.75f));
+            ArtFrame(r, "minimap", new Color(0.05f, 0.08f, 0.1f, 0.75f));
             GUI.Label(new Rect(r.x, r.yMax + 2, size, 20), map.currentRegionName, _small);
             float yaw = GameServices.Camera.Yaw * Mathf.Deg2Rad;
             var objectives = map.ActiveObjectiveMarkers();
@@ -214,16 +270,24 @@ namespace AtramMag
                 bool isObjective = !string.IsNullOrEmpty(m.markerId) && objectives.Contains(m.markerId);
                 if (v.magnitude > 1f) { if (!isObjective) continue; v = v.normalized * 0.95f; }
                 Vector2 pos = c + new Vector2(v.x, -v.y) * (size / 2f - 6);
-                float s = m.kind == MapMarkerKind.Enemy ? 5 : 8;
+                var enemy = m.kind == MapMarkerKind.Enemy ? m.GetComponent<EnemyController>() : null;
+                bool boss = enemy?.def != null && (enemy.def.isBoss || enemy.def.isMiniBoss);
+                float s = m.kind == MapMarkerKind.Enemy && !boss ? 10 : 15;
+                string symbol = boss ? "boss" : m.kind switch
+                {
+                    MapMarkerKind.Npc => "npc", MapMarkerKind.Station => "station",
+                    MapMarkerKind.Enemy => "enemy", MapMarkerKind.Resource => "resource", _ => "objective"
+                };
                 if (isObjective)
                 {
-                    float pulse = 12 + Mathf.Sin(Time.unscaledTime * 6f) * 3f;
-                    Fill(new Rect(pos.x - pulse / 2, pos.y - pulse / 2, pulse, pulse), new Color(1f, 0.85f, 0.2f, 0.8f));
+                    symbol = "objective";
+                    s = 17 + Mathf.Sin(Time.unscaledTime * 6f) * 2f;
                 }
-                Fill(new Rect(pos.x - s / 2, pos.y - s / 2, s, s), m.color);
+                var markerRect = new Rect(pos.x - s / 2, pos.y - s / 2, s, s);
+                if (!DrawArt(markerRect, "marker_" + symbol)) Fill(markerRect, m.color);
             }
-            Fill(new Rect(c.x - 4, c.y - 4, 8, 8), Color.white);
-            Fill(new Rect(c.x - 1, c.y - 12, 2, 8), Color.white);
+            if (!DrawArt(new Rect(c.x - 9, c.y - 9, 18, 18), "marker_player"))
+                Fill(new Rect(c.x - 4, c.y - 4, 8, 8), Color.white);
         }
 
         void DrawQuestTracker()
@@ -263,8 +327,7 @@ namespace AtramMag
             var dm = GameServices.Dialogue;
             float w = Mathf.Min(900, W - 40), h = 190;
             var r = new Rect(W / 2f - w / 2f, H - h - 30, w, h);
-            Fill(r, new Color(0.05f, 0.05f, 0.08f, 0.92f));
-            Fill(new Rect(r.x, r.y, r.width, 3), new Color(0.9f, 0.8f, 0.5f));
+            ArtFrame(r, "dialogue", new Color(0.05f, 0.05f, 0.08f, 0.92f));
             var line = dm.Line; var spk = dm.Speaker;
             float textX = r.x + 20;
             bool hasPortrait = line != null && !string.IsNullOrEmpty(line.expression) && spk != null;
@@ -285,7 +348,12 @@ namespace AtramMag
                 textX = pr.xMax + 18;
             }
             string name = spk != null ? spk.displayName : (line != null ? line.speakerId : "");
-            GUI.Label(new Rect(textX, r.y + 12, 400, 26), $"<b><color=#fd9>{name}</color></b>", _title);
+            if (!string.IsNullOrEmpty(name))
+            {
+                float nameWidth = Mathf.Min(_title.CalcSize(new GUIContent(name)).x + 22, r.xMax - textX - 16);
+                ArtFrame(new Rect(textX, r.y + 11, nameWidth, 26), "nameplate", new Color(0.25f, 0.18f, 0.25f));
+                GUI.Label(new Rect(textX + 9, r.y + 12, nameWidth - 9, 26), $"<b><color=#fd9>{name}</color></b>", _title);
+            }
             GUI.Label(new Rect(textX, r.y + 44, r.xMax - textX - 20, 90), dm.VisibleText, _wrap);
 
             if (!dm.IsTyping && dm.VisibleChoices.Count > 0)
@@ -295,7 +363,11 @@ namespace AtramMag
                 for (int i = 0; i < dm.VisibleChoices.Count; i++)
                     if (GUI.Button(new Rect(textX + i * (bw + 8), cy, bw, 32), $"{i + 1}. {dm.VisibleChoices[i].text}", _btn)) dm.Choose(i);
             }
-            else GUI.Label(new Rect(r.xMax - 260, r.yMax - 26, 250, 20), dm.IsTyping ? "<size=11>clic/F: completar</size>" : "<size=11>clic/F: continuar ▼</size>", _small);
+            else
+            {
+                GUI.Label(new Rect(r.xMax - 132, r.yMax - 27, 106, 20), dm.IsTyping ? "<size=11>clic/F: completar</size>" : "<size=11>clic/F: continuar</size>", _small);
+                if (!dm.IsTyping) DrawArt(new Rect(r.xMax - 36, r.yMax - 27, 16, 16), "continue");
+            }
         }
     }
 }

@@ -4,76 +4,304 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: -2339766878576432127
-    second: chr_lefia_explore_0
+    second: lefia_explore_idle_down_0
   - first:
       213: -3629566068228418955
-    second: chr_lefia_explore_1
+    second: lefia_explore_idle_down_1
   - first:
       213: -5964251652157137357
-    second: chr_lefia_explore_2
+    second: lefia_explore_walk_down_0
   - first:
       213: -8991826355605157426
-    second: chr_lefia_explore_3
+    second: lefia_explore_walk_down_1
   - first:
       213: 6486688785527500178
-    second: chr_lefia_explore_4
+    second: lefia_explore_walk_down_2
   - first:
       213: 960847023686810267
-    second: chr_lefia_explore_5
+    second: lefia_explore_walk_down_3
+  - first:
+      213: 769889751298597962
+    second: lefia_explore_cast_down_0
+  - first:
+      213: -3035034901908472130
+    second: lefia_explore_cast_down_1
+  - first:
+      213: 1758459750434898738
+    second: lefia_explore_cast_down_2
+  - first:
+      213: 5993188043049562036
+    second: lefia_explore_cast_down_3
+  - first:
+      213: 2112445634896992575
+    second: lefia_explore_hit_down_0
+  - first:
+      213: 9207186974291333994
+    second: lefia_explore_hit_down_1
+  - first:
+      213: 6706947879303877031
+    second: lefia_explore_dash_down_0
+  - first:
+      213: 393380518350524950
+    second: lefia_explore_dash_down_1
+  - first:
+      213: 3645328509479726173
+    second: lefia_explore_dash_down_2
+  - first:
+      213: 5101445446356984728
+    second: lefia_explore_teleport_down_0
+  - first:
+      213: 708551122595934477
+    second: lefia_explore_teleport_down_1
+  - first:
+      213: -132037536428807617
+    second: lefia_explore_teleport_down_2
+  - first:
+      213: 5001239708812759780
+    second: lefia_explore_teleport_down_3
+  - first:
+      213: 3992493661328873055
+    second: lefia_explore_defeat_down_0
+  - first:
+      213: -5579907796420036663
+    second: lefia_explore_defeat_down_1
+  - first:
+      213: -7621475363785267159
+    second: lefia_explore_defeat_down_2
+  - first:
+      213: 7021961124098106333
+    second: lefia_explore_defeat_down_3
+  - first:
+      213: 7958048199908602567
+    second: lefia_explore_talk_down_0
+  - first:
+      213: -5399322427288696352
+    second: lefia_explore_talk_down_1
   - first:
       213: 8079896115242694787
-    second: chr_lefia_explore_6
+    second: lefia_explore_idle_left_0
   - first:
       213: -2621115678933560992
-    second: chr_lefia_explore_7
+    second: lefia_explore_idle_left_1
   - first:
       213: -5004282096091225039
-    second: chr_lefia_explore_8
+    second: lefia_explore_walk_left_0
   - first:
       213: 3302358986534767604
-    second: chr_lefia_explore_9
+    second: lefia_explore_walk_left_1
   - first:
       213: -7855782371408119625
-    second: chr_lefia_explore_10
+    second: lefia_explore_walk_left_2
   - first:
       213: -3660050590089913402
-    second: chr_lefia_explore_11
+    second: lefia_explore_walk_left_3
+  - first:
+      213: 4591615242474598918
+    second: lefia_explore_cast_left_0
+  - first:
+      213: -8942807094941194666
+    second: lefia_explore_cast_left_1
+  - first:
+      213: 6424986657762501222
+    second: lefia_explore_cast_left_2
+  - first:
+      213: -996873974102380381
+    second: lefia_explore_cast_left_3
+  - first:
+      213: -8712112899033503548
+    second: lefia_explore_hit_left_0
+  - first:
+      213: 7159681335757407439
+    second: lefia_explore_hit_left_1
+  - first:
+      213: -4707232743032693072
+    second: lefia_explore_dash_left_0
+  - first:
+      213: -971427566963960570
+    second: lefia_explore_dash_left_1
+  - first:
+      213: -5344880059828113863
+    second: lefia_explore_dash_left_2
+  - first:
+      213: 7438534154606429577
+    second: lefia_explore_teleport_left_0
+  - first:
+      213: 2689088990570621973
+    second: lefia_explore_teleport_left_1
+  - first:
+      213: 2639694192130638597
+    second: lefia_explore_teleport_left_2
+  - first:
+      213: -8745203928056715550
+    second: lefia_explore_teleport_left_3
+  - first:
+      213: 3632197944522584263
+    second: lefia_explore_defeat_left_0
+  - first:
+      213: 7485157130372700592
+    second: lefia_explore_defeat_left_1
+  - first:
+      213: 7031683722895780024
+    second: lefia_explore_defeat_left_2
+  - first:
+      213: -1647066511304128539
+    second: lefia_explore_defeat_left_3
+  - first:
+      213: 2332616027063595417
+    second: lefia_explore_talk_left_0
+  - first:
+      213: 9180908259445461254
+    second: lefia_explore_talk_left_1
   - first:
       213: 1878856896559051333
-    second: chr_lefia_explore_12
+    second: lefia_explore_idle_right_0
   - first:
       213: 744950163589939787
-    second: chr_lefia_explore_13
+    second: lefia_explore_idle_right_1
   - first:
       213: -3672328027217503200
-    second: chr_lefia_explore_14
+    second: lefia_explore_walk_right_0
   - first:
       213: 8956929285488592232
-    second: chr_lefia_explore_15
+    second: lefia_explore_walk_right_1
   - first:
       213: 2726512162185698425
-    second: chr_lefia_explore_16
+    second: lefia_explore_walk_right_2
   - first:
       213: -6039439089717054595
-    second: chr_lefia_explore_17
+    second: lefia_explore_walk_right_3
+  - first:
+      213: 3691365823001060961
+    second: lefia_explore_cast_right_0
+  - first:
+      213: 6784464446222233276
+    second: lefia_explore_cast_right_1
+  - first:
+      213: -1204939959333238255
+    second: lefia_explore_cast_right_2
+  - first:
+      213: 8791906365846962751
+    second: lefia_explore_cast_right_3
+  - first:
+      213: -4490575172781971811
+    second: lefia_explore_hit_right_0
+  - first:
+      213: 957120564614365138
+    second: lefia_explore_hit_right_1
+  - first:
+      213: 2891390103201770052
+    second: lefia_explore_dash_right_0
+  - first:
+      213: 2278973098916525934
+    second: lefia_explore_dash_right_1
+  - first:
+      213: -790408357529247450
+    second: lefia_explore_dash_right_2
+  - first:
+      213: 6375875554603630618
+    second: lefia_explore_teleport_right_0
+  - first:
+      213: 3604038931565959288
+    second: lefia_explore_teleport_right_1
+  - first:
+      213: 8217744276021134939
+    second: lefia_explore_teleport_right_2
+  - first:
+      213: 3704352121449102232
+    second: lefia_explore_teleport_right_3
+  - first:
+      213: 2194621939245521563
+    second: lefia_explore_defeat_right_0
+  - first:
+      213: 4084870709006708533
+    second: lefia_explore_defeat_right_1
+  - first:
+      213: -1043192213902520834
+    second: lefia_explore_defeat_right_2
+  - first:
+      213: -3267123918749849653
+    second: lefia_explore_defeat_right_3
+  - first:
+      213: -8379417477913494209
+    second: lefia_explore_talk_right_0
+  - first:
+      213: -6811756816947747344
+    second: lefia_explore_talk_right_1
   - first:
       213: 3348682537091520039
-    second: chr_lefia_explore_18
+    second: lefia_explore_idle_up_0
   - first:
       213: 6392804871123242529
-    second: chr_lefia_explore_19
+    second: lefia_explore_idle_up_1
   - first:
       213: 2027360553563915133
-    second: chr_lefia_explore_20
+    second: lefia_explore_walk_up_0
   - first:
       213: 7738019308168238441
-    second: chr_lefia_explore_21
+    second: lefia_explore_walk_up_1
   - first:
       213: 5128880730784005874
-    second: chr_lefia_explore_22
+    second: lefia_explore_walk_up_2
   - first:
       213: 8917304679900777063
-    second: chr_lefia_explore_23
+    second: lefia_explore_walk_up_3
+  - first:
+      213: -4580311378889363480
+    second: lefia_explore_cast_up_0
+  - first:
+      213: 5604160906416000435
+    second: lefia_explore_cast_up_1
+  - first:
+      213: -5602164450993349587
+    second: lefia_explore_cast_up_2
+  - first:
+      213: 3795672696173465451
+    second: lefia_explore_cast_up_3
+  - first:
+      213: 2607824813574420459
+    second: lefia_explore_hit_up_0
+  - first:
+      213: 4361045549849729037
+    second: lefia_explore_hit_up_1
+  - first:
+      213: -7484706246622102301
+    second: lefia_explore_dash_up_0
+  - first:
+      213: -5052411654292225411
+    second: lefia_explore_dash_up_1
+  - first:
+      213: 2822569841027827784
+    second: lefia_explore_dash_up_2
+  - first:
+      213: 5953547875118937259
+    second: lefia_explore_teleport_up_0
+  - first:
+      213: 8709705103812366846
+    second: lefia_explore_teleport_up_1
+  - first:
+      213: -2361613520010904222
+    second: lefia_explore_teleport_up_2
+  - first:
+      213: 5354487711227715019
+    second: lefia_explore_teleport_up_3
+  - first:
+      213: -3977046836532757747
+    second: lefia_explore_defeat_up_0
+  - first:
+      213: 6049246187522332339
+    second: lefia_explore_defeat_up_1
+  - first:
+      213: -5834131610270792911
+    second: lefia_explore_defeat_up_2
+  - first:
+      213: -1624863009291468562
+    second: lefia_explore_defeat_up_3
+  - first:
+      213: 5121753901142518769
+    second: lefia_explore_talk_up_0
+  - first:
+      213: -2910430336237767004
+    second: lefia_explore_talk_up_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -120,7 +348,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 12
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -169,15 +397,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: chr_lefia_explore_0
+      name: lefia_explore_idle_down_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 72
-        width: 17
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -191,15 +419,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_1
+      name: lefia_explore_idle_down_1
       rect:
         serializedVersion: 2
-        x: 28
-        y: 72
-        width: 17
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -213,15 +441,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_2
+      name: lefia_explore_walk_down_0
       rect:
         serializedVersion: 2
-        x: 52
-        y: 72
-        width: 17
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -235,15 +463,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_3
+      name: lefia_explore_walk_down_1
       rect:
         serializedVersion: 2
-        x: 76
-        y: 73
-        width: 17
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -257,15 +485,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_4
+      name: lefia_explore_walk_down_2
       rect:
         serializedVersion: 2
-        x: 76
-        y: 49
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -279,15 +507,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_5
+      name: lefia_explore_walk_down_3
       rect:
         serializedVersion: 2
-        x: 100
-        y: 72
-        width: 17
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -301,15 +529,433 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_6
+      name: lefia_explore_cast_down_0
       rect:
         serializedVersion: 2
-        x: 124
-        y: 73
-        width: 17
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 182e667ccf3979299346c6dfd3c0b960
+      internalID: 769889751298597962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_cast_down_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f033918a45f1bee9fe395df5c8c0ce5
+      internalID: -3035034901908472130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_cast_down_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be1763bb2331100b0e2831baa44bcf9
+      internalID: 1758459750434898738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_cast_down_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d31e869a26836602b7aa8e1b664573a
+      internalID: 5993188043049562036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_hit_down_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76490f17fa0f2d1d54abcd4859e2aee2
+      internalID: 2112445634896992575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_hit_down_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6a93131a60f4d4ae7e283d078f9091
+      internalID: 9207186974291333994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_dash_down_0
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 448
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 174ebbf09ae9848c093998f15375cab9
+      internalID: 6706947879303877031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_dash_down_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a095e9b7a3871d291325255c703a53a
+      internalID: 393380518350524950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_dash_down_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65b453298d72f9e551fb07a7aa6b0e91
+      internalID: 3645328509479726173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_down_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a89fa4f63b87ef9071e9b62421503c36
+      internalID: 5101445446356984728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_down_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a70c3eb9384d2726825cd150bf79502e
+      internalID: 708551122595934477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_down_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b989f8ce79cd2344a5ea3f686075f087
+      internalID: -132037536428807617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_down_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 294bb7d2f4bf118b38d8943cd789f546
+      internalID: 5001239708812759780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_down_0
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f5c7026fe24fbca252bd42c1cdc264
+      internalID: 3992493661328873055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_down_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4aa850ff880be008e0afc9fd694d2e0
+      internalID: -5579907796420036663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_down_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37e73ef6de77057a249ac2a4dbeafbbc
+      internalID: -7621475363785267159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_down_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a597ececb0cff251b4f20a9074aa3124
+      internalID: 7021961124098106333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_talk_down_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04a5776d1d045e1eaaf51662643b31ae
+      internalID: 7958048199908602567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_talk_down_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1e039467d28eed69eb733de62b866bf
+      internalID: -5399322427288696352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_idle_left_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -323,15 +969,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_7
+      name: lefia_explore_idle_left_1
       rect:
         serializedVersion: 2
-        x: 124
-        y: 49
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -345,15 +991,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_8
+      name: lefia_explore_walk_left_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 48
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -367,15 +1013,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_9
+      name: lefia_explore_walk_left_1
       rect:
         serializedVersion: 2
-        x: 4
-        y: 24
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -389,15 +1035,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_10
+      name: lefia_explore_walk_left_2
       rect:
         serializedVersion: 2
-        x: 28
-        y: 48
-        width: 16
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -411,15 +1057,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_11
+      name: lefia_explore_walk_left_3
       rect:
         serializedVersion: 2
-        x: 52
-        y: 48
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -433,15 +1079,433 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_12
+      name: lefia_explore_cast_left_0
       rect:
         serializedVersion: 2
-        x: 52
-        y: 24
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ba3b5ab9cc3c34cfae67d1c5289408
+      internalID: 4591615242474598918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_cast_left_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e055d64c36dd22a174eaf9969d576ba
+      internalID: -8942807094941194666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_cast_left_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e79326421b6dbafcb53869c759b851d5
+      internalID: 6424986657762501222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_cast_left_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6edc3653054d878b5fad793fde8fccb2
+      internalID: -996873974102380381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_hit_left_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23c9139aee683c1ee63450117fdfa6f4
+      internalID: -8712112899033503548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_hit_left_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eebae55f67c2b1b6091e6466115bd3c
+      internalID: 7159681335757407439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_dash_left_0
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f62e779957a68d87de691e4e98de8c1
+      internalID: -4707232743032693072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_dash_left_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8882ba1e1c1c52df042021cbb24c1cf0
+      internalID: -971427566963960570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_dash_left_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c011b0ac7c0b8ea4ed1b663ba8663576
+      internalID: -5344880059828113863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_left_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3bd92da8898ef6cfc1439cb09149f2
+      internalID: 7438534154606429577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_left_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 620d9a7de37d18be853188eae3db534d
+      internalID: 2689088990570621973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_left_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbe20b37333304293569abde9bf3e044
+      internalID: 2639694192130638597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_left_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac7d1b3e9b1ae1528e38a00025f4922
+      internalID: -8745203928056715550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_left_0
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff4e53a5b845df734aeac6bce9cc029
+      internalID: 3632197944522584263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_left_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82755dec029ab66ccd29e452dcf7984d
+      internalID: 7485157130372700592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_left_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 313571f33c613d705aa05152f0e75a84
+      internalID: 7031683722895780024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_left_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46c8bb9bddbe27066ac36421bc0a910
+      internalID: -1647066511304128539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_talk_left_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c2f70fcca340fc42d9da797899a4fe4
+      internalID: 2332616027063595417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_talk_left_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 128
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9508575cda85eca69e4691493ede95c
+      internalID: 9180908259445461254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_idle_right_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -455,15 +1519,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_13
+      name: lefia_explore_idle_right_1
       rect:
         serializedVersion: 2
-        x: 76
-        y: 25
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -477,15 +1541,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_14
+      name: lefia_explore_walk_right_0
       rect:
         serializedVersion: 2
-        x: 100
-        y: 48
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -499,15 +1563,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_15
+      name: lefia_explore_walk_right_1
       rect:
         serializedVersion: 2
-        x: 100
-        y: 24
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -521,15 +1585,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_16
+      name: lefia_explore_walk_right_2
       rect:
         serializedVersion: 2
-        x: 124
-        y: 25
-        width: 16
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -543,15 +1607,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_17
+      name: lefia_explore_walk_right_3
       rect:
         serializedVersion: 2
-        x: 4
-        y: 0
-        width: 17
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -565,15 +1629,433 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_18
+      name: lefia_explore_cast_right_0
       rect:
         serializedVersion: 2
-        x: 28
-        y: 24
-        width: 16
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 095c6daf41c347d614f36829510c7c3c
+      internalID: 3691365823001060961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_cast_right_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 908a0030f99a7be25f38eaac74179d72
+      internalID: 6784464446222233276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_cast_right_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7af285951bb5ae961ca65c2f0d17235
+      internalID: -1204939959333238255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_cast_right_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a31e91ae690c3cf5ca877d9f7e1f8be
+      internalID: 8791906365846962751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_hit_right_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b023262088f7485e0380689d31fcd0f
+      internalID: -4490575172781971811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_hit_right_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4268acaf5dbb49ecf172d5647f37285
+      internalID: 957120564614365138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_dash_right_0
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 320
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5515bcb1f1055cbb675b261fb0b53263
+      internalID: 2891390103201770052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_dash_right_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba73e339b7ee595078326a634788cbce
+      internalID: 2278973098916525934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_dash_right_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b30e8efe79f0fe8148916ad84d7a56ee
+      internalID: -790408357529247450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_right_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 827d75dd5fe623d945aba774547f8c1e
+      internalID: 6375875554603630618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_right_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7333731f0dc9213172bc5924b18016
+      internalID: 3604038931565959288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_right_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc43fdb8e5b7b83e40cf15be3d025835
+      internalID: 8217744276021134939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_right_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc35a6ececd5442051e71e3596163f0e
+      internalID: 3704352121449102232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_right_0
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a699bc2ef74b1fbffc3a4d59516f6c3
+      internalID: 2194621939245521563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_right_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d63cc3f77e50505d2a9e7765511ca357
+      internalID: 4084870709006708533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_right_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d71886ba43c4773234c25d534f6bc6c
+      internalID: -1043192213902520834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_right_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daceca7392a5ac7aa2c6e584e54d5288
+      internalID: -3267123918749849653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_talk_right_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62092e4c5826c08a483d3e21fd9d2cec
+      internalID: -8379417477913494209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_talk_right_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 64
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6035bba8a721a8f4546d1783ea2be9b3
+      internalID: -6811756816947747344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_idle_up_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -587,15 +2069,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_19
+      name: lefia_explore_idle_up_1
       rect:
         serializedVersion: 2
-        x: 52
-        y: 0
-        width: 17
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -609,15 +2091,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_20
+      name: lefia_explore_walk_up_0
       rect:
         serializedVersion: 2
-        x: 76
-        y: 1
-        width: 17
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -631,15 +2113,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_21
+      name: lefia_explore_walk_up_1
       rect:
         serializedVersion: 2
-        x: 100
-        y: 0
-        width: 17
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -653,15 +2135,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_22
+      name: lefia_explore_walk_up_2
       rect:
         serializedVersion: 2
-        x: 124
-        y: 1
-        width: 17
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -675,15 +2157,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: chr_lefia_explore_23
+      name: lefia_explore_walk_up_3
       rect:
         serializedVersion: 2
-        x: 28
-        y: 0
-        width: 17
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -692,6 +2174,424 @@ TextureImporter:
       bones: []
       spriteID: 76a0a674c51a0cb70800000000000000
       internalID: 8917304679900777063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_cast_up_0
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52ecd349cc36723a721f3cf0b2a00990
+      internalID: -4580311378889363480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_cast_up_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 295611b82a237a8043654a5ece933cf1
+      internalID: 5604160906416000435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_cast_up_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 017bf20d495e3aeb9637ebbfac75dd86
+      internalID: -5602164450993349587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_cast_up_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53ac10b131641050e3c93b0d73e0f696
+      internalID: 3795672696173465451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_hit_up_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 693a2fb940e29734c28aa3c9f653afe1
+      internalID: 2607824813574420459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_hit_up_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf9684aba0309f35f1619c889a6180c
+      internalID: 4361045549849729037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_dash_up_0
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e58fffe9f0d13d40b6ae91bbadcaae75
+      internalID: -7484706246622102301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_dash_up_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328af248f8e40cbdb440ee1e47a30b27
+      internalID: -5052411654292225411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_dash_up_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab27843fbf8be068288eb32aabdd15a6
+      internalID: 2822569841027827784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_up_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d952ba28a2594375f96728b8daa0c773
+      internalID: 5953547875118937259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_up_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8ae785ba07dc60d1b8837fcde9e22ae
+      internalID: 8709705103812366846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_up_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db03ef352f7f8db950e2d04fd1cf9ba
+      internalID: -2361613520010904222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_teleport_up_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa6122ecd98e1d962c2e012f8996cf1e
+      internalID: 5354487711227715019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_up_0
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7f689314c767465965e1d835697cdd
+      internalID: -3977046836532757747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_up_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ded89f9a2495f4b2d6ae40b9f769c4c
+      internalID: 6049246187522332339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_up_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e6c8b1194493377e5099b32db98a47
+      internalID: -5834131610270792911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_defeat_up_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c841d3ece302daabfe766c0a64f249f
+      internalID: -1624863009291468562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_talk_up_0
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13232fb18d130ca5f63084ac324d239a
+      internalID: 5121753901142518769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lefia_explore_talk_up_1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b420109af2f8a0606e3a4c4df10c813c
+      internalID: -2910430336237767004
       vertices: []
       indices: 
       edges: []
@@ -710,30 +2610,106 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      chr_lefia_explore_0: -2339766878576432127
-      chr_lefia_explore_1: -3629566068228418955
-      chr_lefia_explore_10: -7855782371408119625
-      chr_lefia_explore_11: -3660050590089913402
-      chr_lefia_explore_12: 1878856896559051333
-      chr_lefia_explore_13: 744950163589939787
-      chr_lefia_explore_14: -3672328027217503200
-      chr_lefia_explore_15: 8956929285488592232
-      chr_lefia_explore_16: 2726512162185698425
-      chr_lefia_explore_17: -6039439089717054595
-      chr_lefia_explore_18: 3348682537091520039
-      chr_lefia_explore_19: 6392804871123242529
-      chr_lefia_explore_2: -5964251652157137357
-      chr_lefia_explore_20: 2027360553563915133
-      chr_lefia_explore_21: 7738019308168238441
-      chr_lefia_explore_22: 5128880730784005874
-      chr_lefia_explore_23: 8917304679900777063
-      chr_lefia_explore_3: -8991826355605157426
-      chr_lefia_explore_4: 6486688785527500178
-      chr_lefia_explore_5: 960847023686810267
-      chr_lefia_explore_6: 8079896115242694787
-      chr_lefia_explore_7: -2621115678933560992
-      chr_lefia_explore_8: -5004282096091225039
-      chr_lefia_explore_9: 3302358986534767604
+      lefia_explore_cast_down_0: 769889751298597962
+      lefia_explore_cast_down_1: -3035034901908472130
+      lefia_explore_cast_down_2: 1758459750434898738
+      lefia_explore_cast_down_3: 5993188043049562036
+      lefia_explore_cast_left_0: 4591615242474598918
+      lefia_explore_cast_left_1: -8942807094941194666
+      lefia_explore_cast_left_2: 6424986657762501222
+      lefia_explore_cast_left_3: -996873974102380381
+      lefia_explore_cast_right_0: 3691365823001060961
+      lefia_explore_cast_right_1: 6784464446222233276
+      lefia_explore_cast_right_2: -1204939959333238255
+      lefia_explore_cast_right_3: 8791906365846962751
+      lefia_explore_cast_up_0: -4580311378889363480
+      lefia_explore_cast_up_1: 5604160906416000435
+      lefia_explore_cast_up_2: -5602164450993349587
+      lefia_explore_cast_up_3: 3795672696173465451
+      lefia_explore_dash_down_0: 6706947879303877031
+      lefia_explore_dash_down_1: 393380518350524950
+      lefia_explore_dash_down_2: 3645328509479726173
+      lefia_explore_dash_left_0: -4707232743032693072
+      lefia_explore_dash_left_1: -971427566963960570
+      lefia_explore_dash_left_2: -5344880059828113863
+      lefia_explore_dash_right_0: 2891390103201770052
+      lefia_explore_dash_right_1: 2278973098916525934
+      lefia_explore_dash_right_2: -790408357529247450
+      lefia_explore_dash_up_0: -7484706246622102301
+      lefia_explore_dash_up_1: -5052411654292225411
+      lefia_explore_dash_up_2: 2822569841027827784
+      lefia_explore_defeat_down_0: 3992493661328873055
+      lefia_explore_defeat_down_1: -5579907796420036663
+      lefia_explore_defeat_down_2: -7621475363785267159
+      lefia_explore_defeat_down_3: 7021961124098106333
+      lefia_explore_defeat_left_0: 3632197944522584263
+      lefia_explore_defeat_left_1: 7485157130372700592
+      lefia_explore_defeat_left_2: 7031683722895780024
+      lefia_explore_defeat_left_3: -1647066511304128539
+      lefia_explore_defeat_right_0: 2194621939245521563
+      lefia_explore_defeat_right_1: 4084870709006708533
+      lefia_explore_defeat_right_2: -1043192213902520834
+      lefia_explore_defeat_right_3: -3267123918749849653
+      lefia_explore_defeat_up_0: -3977046836532757747
+      lefia_explore_defeat_up_1: 6049246187522332339
+      lefia_explore_defeat_up_2: -5834131610270792911
+      lefia_explore_defeat_up_3: -1624863009291468562
+      lefia_explore_hit_down_0: 2112445634896992575
+      lefia_explore_hit_down_1: 9207186974291333994
+      lefia_explore_hit_left_0: -8712112899033503548
+      lefia_explore_hit_left_1: 7159681335757407439
+      lefia_explore_hit_right_0: -4490575172781971811
+      lefia_explore_hit_right_1: 957120564614365138
+      lefia_explore_hit_up_0: 2607824813574420459
+      lefia_explore_hit_up_1: 4361045549849729037
+      lefia_explore_idle_down_0: -2339766878576432127
+      lefia_explore_idle_down_1: -3629566068228418955
+      lefia_explore_idle_left_0: 8079896115242694787
+      lefia_explore_idle_left_1: -2621115678933560992
+      lefia_explore_idle_right_0: 1878856896559051333
+      lefia_explore_idle_right_1: 744950163589939787
+      lefia_explore_idle_up_0: 3348682537091520039
+      lefia_explore_idle_up_1: 6392804871123242529
+      lefia_explore_talk_down_0: 7958048199908602567
+      lefia_explore_talk_down_1: -5399322427288696352
+      lefia_explore_talk_left_0: 2332616027063595417
+      lefia_explore_talk_left_1: 9180908259445461254
+      lefia_explore_talk_right_0: -8379417477913494209
+      lefia_explore_talk_right_1: -6811756816947747344
+      lefia_explore_talk_up_0: 5121753901142518769
+      lefia_explore_talk_up_1: -2910430336237767004
+      lefia_explore_teleport_down_0: 5101445446356984728
+      lefia_explore_teleport_down_1: 708551122595934477
+      lefia_explore_teleport_down_2: -132037536428807617
+      lefia_explore_teleport_down_3: 5001239708812759780
+      lefia_explore_teleport_left_0: 7438534154606429577
+      lefia_explore_teleport_left_1: 2689088990570621973
+      lefia_explore_teleport_left_2: 2639694192130638597
+      lefia_explore_teleport_left_3: -8745203928056715550
+      lefia_explore_teleport_right_0: 6375875554603630618
+      lefia_explore_teleport_right_1: 3604038931565959288
+      lefia_explore_teleport_right_2: 8217744276021134939
+      lefia_explore_teleport_right_3: 3704352121449102232
+      lefia_explore_teleport_up_0: 5953547875118937259
+      lefia_explore_teleport_up_1: 8709705103812366846
+      lefia_explore_teleport_up_2: -2361613520010904222
+      lefia_explore_teleport_up_3: 5354487711227715019
+      lefia_explore_walk_down_0: -5964251652157137357
+      lefia_explore_walk_down_1: -8991826355605157426
+      lefia_explore_walk_down_2: 6486688785527500178
+      lefia_explore_walk_down_3: 960847023686810267
+      lefia_explore_walk_left_0: -5004282096091225039
+      lefia_explore_walk_left_1: 3302358986534767604
+      lefia_explore_walk_left_2: -7855782371408119625
+      lefia_explore_walk_left_3: -3660050590089913402
+      lefia_explore_walk_right_0: -3672328027217503200
+      lefia_explore_walk_right_1: 8956929285488592232
+      lefia_explore_walk_right_2: 2726512162185698425
+      lefia_explore_walk_right_3: -6039439089717054595
+      lefia_explore_walk_up_0: 2027360553563915133
+      lefia_explore_walk_up_1: 7738019308168238441
+      lefia_explore_walk_up_2: 5128880730784005874
+      lefia_explore_walk_up_3: 8917304679900777063
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

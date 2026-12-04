@@ -141,7 +141,7 @@ namespace AtramMag
             _dashVel = dir * (dist / Mathf.Max(0.01f, B.dashDuration));
             _dashEnd = Time.time + B.dashDuration;
             _dashReadyAt = Time.time + B.dashCooldown;
-            Animator?.PlayOneShot("dash", B.dashDuration);   // B-02: sin cuadros propios aún → usa idle
+            Animator?.PlayOneShot("dash", B.dashDuration);
             GameServices.Audio?.PlaySfx(SfxId.Dash);
         }
 

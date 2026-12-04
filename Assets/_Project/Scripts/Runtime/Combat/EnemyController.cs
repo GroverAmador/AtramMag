@@ -29,6 +29,12 @@ namespace AtramMag
         CharacterController _cc;
         StatusEffectHost _status;
         Renderer _sprite;
+        Texture2D _spriteSheet;
+        enum SpritePose { Idle, Move, Telegraph, Attack, Guard, Hit, Defeat }
+        SpritePose _spritePose;
+        float _spriteClock;
+        float _attackUntil, _hitUntil;
+        int _spriteFrame = -1;
         GameObject _indicator;
         Vector3 _home, _wanderTarget;
         float _stateTimer, _nextAttackAt, _vy, _wanderTimer;
@@ -74,8 +80,10 @@ namespace AtramMag
             var visualRoot = new GameObject("Visual").transform;
             visualRoot.SetParent(transform, false);
             visualRoot.localPosition = Vector3.up * def.hoverHeight;
-            var tex = ArtLibrary.Enemy(string.IsNullOrEmpty(def.spriteId) ? def.id : def.spriteId);
+            string artId = string.IsNullOrEmpty(def.spriteId) ? def.id : def.spriteId;
+            var tex = ArtLibrary.Enemy(artId);
             _sprite = PlaceholderVisuals.CharacterSprite(visualRoot, tex != null ? Color.white : def.color, 1.7f * def.scale, tex);
+            SetSpriteSheet(artId);
             _phases = new List<BossPhase>(def.phases);
             if (_phases.Count == 0 && def.isMiniBoss)   // compatibilidad: mini jefe clásico de 2 fases
                 _phases.Add(new BossPhase { threshold = def.phase2Threshold, name = "Furia", speedMultiplier = def.phase2SpeedMultiplier, areaAttackChance = 0.6f, cooldownMultiplier = 0.7f });
@@ -149,7 +157,57 @@ namespace AtramMag
             Vector3 vel = move + _status.KnockbackVelocity; vel.y = _vy;
             _cc.Move(vel * dt);
             if (move.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(move.normalized);
+            UpdateSprite(move.sqrMagnitude > 0.01f, dt);
             if (transform.position.y < -30f) Die();
+        }
+
+        void SetSpriteSheet(string artId)
+        {
+            _spriteSheet = ArtLibrary.Texture("EnemyAnimations/enm_" + artId);
+            _spriteFrame = -1;
+            _spriteClock = 0f;
+            if (_spriteSheet == null)
+            {
+                _sprite.material.mainTextureScale = Vector2.one;
+                _sprite.material.mainTextureOffset = Vector2.zero;
+                return;
+            }
+            _sprite.material.mainTexture = _spriteSheet;
+            SetSpriteFrame(SpritePose.Idle, 0);
+        }
+
+        void UpdateSprite(bool moving, float deltaTime)
+        {
+            if (_spriteSheet == null || State == EnemyState.Dead || _status.IsFrozen) return;
+            SpritePose pose = State switch
+            {
+                EnemyState.Telegraph => SpritePose.Telegraph,
+                EnemyState.Guard => SpritePose.Guard,
+                _ when Time.time < _hitUntil => SpritePose.Hit,
+                EnemyState.Recover when Time.time < _attackUntil => SpritePose.Attack,
+                _ => moving ? SpritePose.Move : SpritePose.Idle
+            };
+            if (_spritePose == pose) _spriteClock += deltaTime;
+            else _spriteClock = 0f;
+            int frame = pose switch
+            {
+                SpritePose.Telegraph => Mathf.Clamp((int)((1f - _stateTimer / Mathf.Max(0.01f, def.telegraphTime * (_areaAttack ? 1.3f : 1f))) * 4f), 0, 3),
+                SpritePose.Attack => Mathf.Min((int)(_spriteClock * 10f), 3),
+                SpritePose.Hit => Mathf.Min((int)(_spriteClock * 18f), 3),
+                SpritePose.Move => (int)(_spriteClock * 9f) % 4,
+                _ => (int)(_spriteClock * 4f) % 4
+            };
+            SetSpriteFrame(pose, frame);
+        }
+
+        void SetSpriteFrame(SpritePose pose, int frame)
+        {
+            if (_spriteSheet == null || (_spritePose == pose && _spriteFrame == frame)) return;
+            _spritePose = pose;
+            _spriteFrame = frame;
+            var material = _sprite.material;
+            material.mainTextureScale = new Vector2(0.25f, 1f / 7f);
+            material.mainTextureOffset = new Vector2(frame * 0.25f, (6 - (int)pose) / 7f);
         }
 
         void BeginTelegraph(float dist)
@@ -183,6 +241,7 @@ namespace AtramMag
             _nextAttackAt = Time.time + def.attackCooldown * (_phase != null ? _phase.cooldownMultiplier : 1f);
             if (_phase != null && _phase.volleyProjectiles > 0 && p != null) Volley(p, _phase.volleyProjectiles);
             State = EnemyState.Recover; _stateTimer = 0.4f;
+            _attackUntil = Time.time + _stateTimer;
             if (p == null) return;
             Vector3 toPlayer = p.transform.position - transform.position;
             if (_areaAttack)
@@ -201,6 +260,16 @@ namespace AtramMag
         void EnterPhase(BossPhase ph)
         {
             _phase = ph; PhaseIndex++;
+            var phaseTexture = ArtLibrary.Enemy(ph.spriteId);
+            if (phaseTexture != null)
+            {
+                _sprite.material.mainTexture = phaseTexture;
+                var scale = _sprite.transform.localScale;
+                scale.x = scale.y * phaseTexture.width / phaseTexture.height;
+                _sprite.transform.localScale = scale;
+                _status.SetRenderer(_sprite, Color.white);
+                SetSpriteSheet(ph.spriteId);
+            }
             Health.damageTakenMultiplier = ph.damageTakenMultiplier;
             GameEvents.Notify($"{def.displayName}: {ph.name}");
             Burst.Spawn(transform.position + Vector3.up, 2.5f * def.scale, ElementColors.Get(def.affinity));
@@ -254,6 +323,7 @@ namespace AtramMag
 
         void OnDamaged(DamageInfo info, float dmg)
         {
+            _hitUntil = Time.time + 0.18f;
             if (State == EnemyState.Idle) State = EnemyState.Chase;
             if (State == EnemyState.Chase && Random.value < def.guardChance)
             {
@@ -276,6 +346,7 @@ namespace AtramMag
         {
             if (State == EnemyState.Dead) return;
             State = EnemyState.Dead;
+            SetSpriteFrame(SpritePose.Defeat, 3);
             if (_indicator != null) Destroy(_indicator);
             GameEvents.RaiseEnemyKilled(def.id);
             DropLoot();

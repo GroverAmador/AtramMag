@@ -102,7 +102,8 @@ namespace AtramMag
         /// </summary>
         public static Renderer Character(Transform parent, string characterId, Color fallbackTint, float height, out CharacterSpriteAnimator animator, bool billboard = true)
         {
-            animator = CharacterSpriteAnimator.Create(parent, characterId, height * 1.15f, billboard);
+            float spriteHeight = CharacterSpriteAnimator.HasCombatSheet(characterId) ? height * 1.15f : height;
+            animator = CharacterSpriteAnimator.Create(parent, characterId, spriteHeight, billboard);
             if (animator != null) return animator.Renderer;
             var tex = ArtLibrary.Character(characterId);
             var r = CharacterSprite(parent, tex != null ? Color.white : fallbackTint, height, tex);

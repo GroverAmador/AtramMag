@@ -108,7 +108,11 @@ namespace AtramMag
             var col = go.AddComponent<CapsuleCollider>(); col.center = Vector3.up * 0.9f; col.height = 1.8f; col.radius = 0.4f;
             var vis = new GameObject("Visual").transform; vis.SetParent(go.transform, false);
             PlaceholderVisuals.Character(vis, o.characterId ?? npcId, new Color(0.8f, 0.8f, 0.8f), 1.85f, out var anim);
-            if (anim != null) anim.Facing = Quaternion.Euler(0f, o.yaw, 0f) * Vector3.forward;
+            if (anim != null)
+            {
+                anim.Facing = Quaternion.Euler(0f, o.yaw, 0f) * Vector3.forward;
+                anim.dialogueSpeakerId = speakerId;
+            }
             var npc = go.AddComponent<NpcInteractable>();
             npc.npcId = npcId; npc.speakerId = speakerId; npc.radius = o.radius;
             npc.defaultDialogue = o.defaultDialogue; npc.shopId = o.shopId;
