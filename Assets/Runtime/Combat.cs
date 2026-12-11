@@ -23,7 +23,7 @@ namespace AtramMag
         bool Shared => canvasCount == 1 && targets.Count == 2;
         int Cost(int count) => count * 4 - (room.FirstCanvas && run.Has(17) ? 1 : 0);
 
-        void BeginBattle()
+        void OpenBattle()
         {
             if (lastEncounter != room)
             {
@@ -63,7 +63,7 @@ namespace AtramMag
             penDown = false;
             drawingFinger = -1;
             drawing = true;
-            duration = 5 + (run.Has(14) ? .6f : 0) + (run.Has(15) && room.FirstCanvas ? .3f : 0);
+            duration = 7 + (run.Has(14) ? .6f : 0) + (run.Has(15) && room.FirstCanvas ? .3f : 0);
             deadline = Time.unscaledTime + duration;
             room.FirstCanvas = false;
         }
@@ -142,6 +142,8 @@ namespace AtramMag
                 if (run.Has(20) && !scapularUsed) { scapularUsed = true; run.Heal(4); }
                 hero = entry;
                 if (Near(Dungeon.Center, 32)) hero = new Vector2(380, 309);
+                PlaceEnemies();
+                heroWalking = false;
                 screen = 2;
                 message = "Volviste a la entrada de la sala.";
                 return;

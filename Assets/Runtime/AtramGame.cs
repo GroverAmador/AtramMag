@@ -5,6 +5,10 @@ namespace AtramMag
     public sealed partial class AtramGame : MonoBehaviour
     {
         const string SaveKey = "AtramMag.Dungeons.Checkpoint.v1";
+        const float RoomScale = .86f;
+        const float WorldScale = 1.25f;
+        static readonly Vector2 RoomViewCenter = new(500, 288);
+        static readonly Vector2 RoomAnchor = new(380, 230);
         static readonly Vector2 Inkstand = new(175, 222), Chest = new(380, 279), Stairs = new(380, 119);
         readonly System.Random random = new();
         Design design;
@@ -13,9 +17,19 @@ namespace AtramMag
         Room room, lastEncounter;
         Vector2 hero, entry;
         string heroName = "", message = "";
-        int screen, pendingSeal = -1;
-        bool escapePause, keyUsed, scapularUsed, inkstandUsed;
-        float walkPhase, chestAnimation, hurtAnimation;
+        int screen, pendingSeal = -1, foundReward = -1;
+        bool escapePause, mapOpen, keyUsed, scapularUsed, inkstandUsed;
+        float chestAnimation, hurtAnimation;
+        float objectiveStart = -1, battleTransitionStart = -1;
+        const float BattlePause = .55f, BattleCover = .34f, BattleReveal = .38f;
+        const float BattleSwitch = BattlePause + BattleCover;
+        const float BattleTransitionDuration = BattleSwitch + BattleReveal;
+        bool InBattleTransition => battleTransitionStart >= 0;
+        int heroFacing;
+        bool heroWalking;
+        Vector2[] enemyPositions;
+        int[] enemyFacing;
+        bool[] enemyWalking;
 
         void Awake()
         {
@@ -34,31 +48,61 @@ namespace AtramMag
 
         void Update()
         {
+            if (InBattleTransition)
+            {
+                float elapsed = Time.unscaledTime - battleTransitionStart;
+                if (screen == 2 && elapsed >= BattleSwitch)
+                {
+                    OpenBattle();
+                    battleTransitionStart = Time.unscaledTime - BattleSwitch;
+                    return;
+                }
+                if (elapsed >= BattleTransitionDuration) battleTransitionStart = -1;
+                return;
+            }
             if (screen == 3)
             {
                 UpdateBattleInput();
                 return;
             }
-            if (screen != 2 || pendingSeal >= 0) return;
+            if (screen != 2) return;
+            if (foundReward >= 0)
+            {
+                if (Input.anyKeyDown || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began))
+                    foundReward = -1;
+                return;
+            }
+            if (pendingSeal >= 0) return;
+            if (!escapePause && Input.GetKeyDown(KeyCode.M))
+            {
+                mapOpen = !mapOpen;
+                heroWalking = false;
+                return;
+            }
+            if (mapOpen)
+            {
+                if (Input.GetKeyDown(KeyCode.Escape)) mapOpen = false;
+                return;
+            }
             if (Input.GetKeyDown(KeyCode.Escape)) escapePause = !escapePause;
             if (escapePause) return;
             Vector2 movement = new(Input.GetAxisRaw("Horizontal"), -Input.GetAxisRaw("Vertical"));
             if (Input.touchCount > 0)
             {
                 Vector2 touch = Input.GetTouch(0).position;
-                Vector2 target = ScreenToLayout(touch);
+                Vector2 target = RoomAnchor + (ScreenToLayout(touch) - RoomViewCenter) / WorldScale;
                 if (target.x > 44 && target.x < 716 && target.y > 58 && target.y < 370)
                     movement = Vector2.Distance(target, hero) > 8 ? (target - hero).normalized : Vector2.zero;
             }
 
+            heroWalking = false;
             if (movement.sqrMagnitude > 0)
             {
-                Vector2 delta = movement.normalized * Time.unscaledDeltaTime * (run.Has(28) ? 188 : 171);
-                Vector2 next = hero + new Vector2(delta.x, 0);
-                if (room.Walkable(next)) hero = next;
-                next = hero + new Vector2(0, delta.y);
-                if (room.Walkable(next)) hero = next;
-                walkPhase += Time.unscaledDeltaTime * 14;
+                Vector2 delta = movement.normalized * Time.unscaledDeltaTime * (run.Has(28) ? 188 : 171) / RoomScale;
+                Vector2 previous = hero;
+                hero = MoveInRoom(hero, delta);
+                heroWalking = (hero - previous).sqrMagnitude > 0;
+                heroFacing = Facing(movement);
                 for (int i = 0; i < 4; i++)
                 {
                     if (room.Doors[i] != null && Near(Dungeon.Doors[i], 13))
@@ -68,10 +112,65 @@ namespace AtramMag
                         return;
                     }
                 }
-                if (!room.Defeated && room.Enemies.Length > 0 && Near(Dungeon.Center, 27)) BeginBattle();
             }
 
+            if (room.Chest && !room.Opened && Near(Chest, 27))
+            {
+                room.Opened = true;
+                heroWalking = false;
+                chestAnimation = Time.unscaledTime + .4f;
+                Award();
+                return;
+            }
+            if (UpdateEnemies()) return;
             if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Space)) Interact();
+        }
+
+        Vector2 MoveInRoom(Vector2 position, Vector2 delta)
+        {
+            Vector2 next = position + new Vector2(delta.x, 0);
+            if (room.Walkable(next)) position = next;
+            next = position + new Vector2(0, delta.y);
+            return room.Walkable(next) ? next : position;
+        }
+
+        static int Facing(Vector2 direction)
+        {
+            if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
+                return direction.x < 0 ? 1 : 2;
+            return direction.y < 0 ? 3 : 0;
+        }
+
+        void PlaceEnemies()
+        {
+            int count = room.Enemies.Length;
+            enemyPositions = new Vector2[count];
+            enemyFacing = new int[count];
+            enemyWalking = new bool[count];
+            for (int i = 0; i < count; i++)
+                enemyPositions[i] = Dungeon.Center + new Vector2((i - (count - 1) * .5f) * 40, 0);
+        }
+
+        bool UpdateEnemies()
+        {
+            if (room.Defeated) return false;
+            for (int i = 0; i < enemyPositions.Length; i++)
+            {
+                Vector2 offset = hero - enemyPositions[i];
+                enemyWalking[i] = false;
+                // Agua y viento persiguen a corta distancia. El jefe custodia su arena.
+                if (room.Template != 19 && (room.Enemies[i].Element is 1 or 3) && offset.sqrMagnitude < 136 * 136)
+                {
+                    enemyFacing[i] = Facing(offset);
+                    Vector2 next = MoveInRoom(enemyPositions[i], Vector2.ClampMagnitude(offset, 76 * Time.unscaledDeltaTime));
+                    enemyWalking[i] = (next - enemyPositions[i]).sqrMagnitude > 0;
+                    enemyPositions[i] = next;
+                }
+                if (!Near(enemyPositions[i], 25)) continue;
+                battleTransitionStart = Time.unscaledTime;
+                return true;
+            }
+            return false;
         }
 
         bool Near(Vector2 point, float distance = 36) => Vector2.Distance(hero, point) < distance;
@@ -80,6 +179,9 @@ namespace AtramMag
         {
             room = next;
             hero = entry = spawn;
+            heroFacing = 0;
+            heroWalking = false;
+            PlaceEnemies();
             room.Visited = true;
             if (room.Template is >= 14 and <= 18 && !room.Chest && !keyUsed && run.Has(23))
             {
@@ -90,19 +192,13 @@ namespace AtramMag
 
         void Interact()
         {
-            if (screen != 2 || escapePause || pendingSeal >= 0) return;
+            if (screen != 2 || escapePause || mapOpen || pendingSeal >= 0 || foundReward >= 0) return;
             if (room.Template == 0 && Near(Inkstand))
             {
                 run.ink = Mathf.Max(run.ink, 16);
                 if (!inkstandUsed && run.Has(24)) run.Heal(5);
                 inkstandUsed = true;
                 message = "Has usado el tintero del umbral.";
-            }
-            if (room.Chest && !room.Opened && Near(Chest))
-            {
-                room.Opened = true;
-                chestAnimation = Time.unscaledTime + .4f;
-                Award();
             }
             if (room.Template == 19 && Near(Stairs))
             {
@@ -119,6 +215,7 @@ namespace AtramMag
 
         void Award()
         {
+            message = "";
             bool boss = room.Template == 19;
             bool large = boss && (run.floor % 10 == 4 || run.floor % 10 == 9);
             if ((boss && run.absent) || (!large && random.NextDouble() < (boss ? .40 : .35))) { Sack(); return; }
@@ -137,8 +234,7 @@ namespace AtramMag
                 run.Heal(bonus);
             }
             if (id == 25) run.Heal(12);
-            Design.Relic relic = design.Relics[id - 1];
-            message = relic.Name + " · " + relic.Description;
+            foundReward = id;
         }
 
         System.Collections.Generic.List<int> Relics(bool rare)
@@ -152,7 +248,7 @@ namespace AtramMag
         void Sack()
         {
             run.Refill(run.Has(16) ? 35 : 30);
-            message = "Has recogido un saco de tinta.";
+            foundReward = 0;
         }
 
         void NewFloor()
@@ -189,11 +285,13 @@ namespace AtramMag
             run.previousSeed = seed;
             dungeon = new Dungeon(seed, run, design);
             lastEncounter = null;
-            escapePause = keyUsed = scapularUsed = inkstandUsed = false;
+            escapePause = mapOpen = keyUsed = scapularUsed = inkstandUsed = false;
             pendingSeal = -1;
+            foundReward = -1;
             drawing = false;
+            objectiveStart = battleTransitionStart = -1;
             screen = 2;
-            message = "Encuentra las escaleras hacia el siguiente piso.";
+            message = "";
             Enter(dungeon.Rooms[0], new Vector2(380, 295));
         }
     }

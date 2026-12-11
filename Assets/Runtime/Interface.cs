@@ -10,9 +10,10 @@ namespace AtramMag
         static readonly Color Cream = new(.96f,.9f,.76f), Soft = new(.68f,.71f,.77f), Gold = new(1f,.74f,.43f);
         static readonly Color[] Elements = { new(1,.44f,.29f), new(.36f,.77f,1), new(.82f,.68f,.43f), new(.53f,.92f,.64f) };
         static readonly Rect CanvasRect = new(329, 114, 342, 314);
-        GUIStyle title, small, body, button, centered, textInput;
+        GUIStyle title, small, body, button, centered, textInput, combatOption, selectedCombatOption, objectiveStyle;
         Rect viewport;
         float scale = 1;
+        Rect FullFrame => new(-viewport.x / scale, -viewport.y / scale, Screen.width / scale, Screen.height / scale);
 
         void OnGUI()
         {
@@ -20,7 +21,7 @@ namespace AtramMag
             UpdateViewport();
             Matrix4x4 before = GUI.matrix;
             GUI.matrix = Matrix4x4.TRS(viewport.position, Quaternion.identity, new Vector3(scale, scale, 1));
-            Fill(new Rect(0, 0, Width, Height), Background);
+            Fill(FullFrame, Background);
             switch (screen)
             {
                 case 0: Menu(); break;
@@ -34,6 +35,7 @@ namespace AtramMag
                     break;
                 case 5: Story(true); break;
             }
+            if (InBattleTransition) DrawBattleTransition();
             GUI.matrix = before;
         }
 
@@ -44,8 +46,11 @@ namespace AtramMag
             Font bold = Resources.Load<Font>("Fonts/PixelifySans-Bold");
             body = new GUIStyle(GUI.skin.label) { font = regular, fontSize = 16, wordWrap = true, normal = { textColor = Cream } };
             title = new GUIStyle(body) { font = bold, fontSize = 38 };
+            objectiveStyle = new GUIStyle(title) { alignment = TextAnchor.MiddleCenter };
             small = new GUIStyle(body) { fontSize = 13, normal = { textColor = Soft } };
             centered = new GUIStyle(body) { alignment = TextAnchor.MiddleCenter };
+            combatOption = new GUIStyle(centered) { font = bold, fontSize = 22 };
+            selectedCombatOption = new GUIStyle(combatOption) { normal = { textColor = Gold } };
             button = new GUIStyle(GUI.skin.button) { font = regular, fontSize = 15, wordWrap = true, normal = { textColor = Cream } };
             textInput = new GUIStyle(GUI.skin.textField) { font = regular, fontSize = 20, alignment = TextAnchor.MiddleCenter };
         }
@@ -60,7 +65,8 @@ namespace AtramMag
 
         void Text(float x, float y, float width, string value, GUIStyle style = null, float height = 34) =>
             GUI.Label(new Rect(x, y, width, height), value, style ?? body);
-        bool Button(float x, float y, float width, string label) => GUI.Button(new Rect(x, y, width, 39), label, button);
+        bool Button(float x, float y, float width, string label) =>
+            GUI.Button(new Rect(x, y, width, 39), label, button) && !InBattleTransition;
         void Card(string heading, string copy)
         {
             Fill(new Rect(190, 113, 620, 373), Surface);
@@ -71,8 +77,8 @@ namespace AtramMag
 
         void Menu()
         {
-            DrawTiles(new Rect(0, 0, Width, Height), 0);
-            DrawSprite(witch, new Vector2(500, 102), 6);
+            DrawTiles(FullFrame, 0);
+            DrawActor(heroSheet, new Vector2(500, 102), 96, 0, false);
             Card("AtramMag", "Tres mazmorras separan a la hechicera de la salida.\nPonle un nombre para comenzar.");
             heroName = GUI.TextField(new Rect(340, 291, 320, 43), heroName, 24, textInput);
             if (Button(340, 345, 320, "Nueva aventura"))
@@ -85,17 +91,21 @@ namespace AtramMag
 
         void Story(bool ending)
         {
-            DrawTiles(new Rect(0, 0, Width, Height), ending ? 2 : 0);
+            DrawTiles(FullFrame, ending ? 2 : 0);
             Card(ending ? "Un sándwich nuevo" : "El último bocado", ending
                 ? run.hero + " sale de la Caldera de Ceniza y paga al hechicero un sándwich nuevo. Ya están a mano."
                 : run.hero + " se come el sándwich de un hechicero malvado. Furioso, él la teletransporta al fondo del Bastión del Musgo.");
-            DrawSprite(witch, new Vector2(412, 365), 3);
+            DrawActor(heroSheet, new Vector2(412, 365), 64, 2, false);
             DrawSprite(wizard, new Vector2(588, 365), 3);
             DrawSprite(sandwich, new Vector2(500, 344), 3);
             if (Button(370, 406, 260, ending ? "Volver al menú" : "Despertar en la mazmorra"))
             {
                 if (ending) screen = 0;
-                else NewFloor();
+                else
+                {
+                    NewFloor();
+                    objectiveStart = Time.unscaledTime;
+                }
             }
         }
 
@@ -107,27 +117,90 @@ namespace AtramMag
 
         void Explore()
         {
-            Status();
             DrawRoom();
-            Fill(new Rect(760, 44, 222, 470), Surface);
-            Text(774, 56, 200, design.Rooms[room.Template], body, 55);
-            Meter(775, 112, 190, run.health, run.maximum, "PV", Elements[0]);
-            Meter(775, 156, 190, run.ink, 100, "Tinta", Elements[1]);
-            Text(775, 205, 185, "Mapa del piso", small);
-            Map();
-            Text(774, 350, 196, "WASD / flechas o toca el suelo\nE / espacio para interactuar", small, 49);
+            DrawExplorationHud();
+            if (foundReward >= 0) { ShowReward(); return; }
+            if (pendingSeal >= 0) { ChooseSeal(); return; }
+            if (escapePause) { Pause(); return; }
+            if (mapOpen) { ShowMap(); return; }
+            float top = FullFrame.yMin + 12;
+            float right = FullFrame.xMax - 14;
+            if (Button(right - 140, top, 140, "Mapa [M]"))
+            {
+                heroWalking = false;
+                mapOpen = true;
+            }
+            if (Button(right - 140, top + 44, 140, "Equipo [Esc]")) escapePause = true;
+            if (((room.Template == 0 && Near(Inkstand)) || (room.Template == 19 && Near(Stairs))) &&
+                Button(390, FullFrame.yMax - 58, 220, "Interactuar [E]"))
+                Interact();
+            DrawObjective();
+            if (InBattleTransition) DrawEncounterAlert();
+        }
+
+        void DrawEncounterAlert()
+        {
+            Vector2 position = RoomViewCenter + (hero - RoomAnchor) * WorldScale;
+            float x = position.x - 15;
+            float y = Mathf.Max(FullFrame.yMin + 6, position.y - 101);
+            Fill(new Rect(x - 2, y - 2, 34, 34), Background);
+            Fill(new Rect(x, y, 30, 30), Gold);
+            Fill(new Rect(x + 2, y + 2, 26, 26), Surface);
+            Text(x, y, 30, "!", selectedCombatOption, 30);
+        }
+
+        void DrawExplorationHud()
+        {
+            Rect frame = FullFrame;
+            float x = frame.xMin + 14;
+            float y = frame.yMin + 12;
+            Color panel = new(.035f, .04f, .06f, .86f);
+            Fill(new Rect(x, y, 209, 110), panel);
+            Text(x + 12, y + 5, 188, run.hero + "  ·  Nv. " + run.Level + "  ·  " + run.xp + " XP", small);
+            Meter(x + 13, y + 44, 183, run.health, run.maximum, "PV", Elements[0]);
+            Meter(x + 13, y + 80, 183, run.ink, 100, "Tinta", Elements[1]);
+
+            Fill(new Rect(343, y, 314, 47), panel);
+            Text(350, y + 2, 300, Design.Dungeons[run.floor / 10] + "  ·  Piso " + (run.floor % 10 + 1), centered, 23);
+            Text(350, y + 24, 300, design.Rooms[room.Template], centered, 20);
             if (run.Has(29) && !room.Defeated && room.Enemies.Length > 0)
             {
                 var names = new List<string>();
                 foreach (var profile in room.Enemies) names.Add(profile.Name);
-                Text(774, 400, 199, string.Join(" · ", names), small, 58);
+                Fill(new Rect(343, y + 51, 314, 32), panel);
+                Text(350, y + 52, 300, string.Join(" · ", names), centered, 30);
             }
-            if (!escapePause && pendingSeal < 0 && Button(775, 465, 188, "Pausa y equipo")) escapePause = true;
-            Text(25, 452, 708, message, body, 68);
-            if (!escapePause && pendingSeal < 0 && ((room.Template == 0 && Near(Inkstand)) || (room.Chest && !room.Opened && Near(Chest)) || (room.Template == 19 && Near(Stairs))))
-                if (Button(25, 519, 220, "Interactuar")) Interact();
-            if (escapePause) Pause();
-            if (pendingSeal >= 0) ChooseSeal();
+            if (message.Length == 0) return;
+            Fill(new Rect(222, frame.yMax - 102, 556, 40), panel);
+            Text(230, frame.yMax - 102, 540, message, centered, 40);
+        }
+
+        void DrawObjective()
+        {
+            if (objectiveStart < 0) return;
+            float elapsed = Time.unscaledTime - objectiveStart;
+            float opacity = 1 - Mathf.SmoothStep(0, 1, (elapsed - 1.75f) / 1.15f);
+            if (opacity <= 0) return;
+            Fill(FullFrame, new Color(0, 0, 0, .58f * opacity));
+            Color previous = GUI.color;
+            GUI.color = new Color(previous.r, previous.g, previous.b, previous.a * opacity);
+            Text(100, 228, 800, "Encuentra las escaleras hacia el siguiente piso", objectiveStyle, 124);
+            GUI.color = previous;
+        }
+
+        void ShowReward()
+        {
+            Fill(FullFrame, new Color(0, 0, 0, .72f));
+            Fill(new Rect(255, 104, 490, 372), Surface);
+            Fill(new Rect(255, 104, 490, 3), Gold);
+            Text(285, 120, 430, "Has conseguido", centered, 30);
+            DrawRewardIcon(new Rect(444, 154, 112, 112), foundReward);
+            string name = foundReward == 0 ? "Saco de tinta" : design.Relics[foundReward - 1].Name;
+            string description = foundReward == 0 ? $"Repone hasta {(run.Has(16) ? 35 : 30)} puntos de tinta." :
+                design.Relics[foundReward - 1].Description;
+            Text(285, 274, 430, name, centered, 30);
+            Text(285, 312, 430, description, centered, 87);
+            Text(285, 419, 430, "Pulsa cualquier tecla o toca para continuar", centered, 31);
         }
 
         void Meter(float x, float y, float width, int value, int max, string label, Color color)
@@ -137,7 +210,18 @@ namespace AtramMag
             Fill(new Rect(x, y + 13, width * value / max, 5), color);
         }
 
-        void Map()
+        void ShowMap()
+        {
+            Fill(FullFrame, new Color(0, 0, 0, .72f));
+            Fill(new Rect(170, 54, 660, 472), Surface);
+            Fill(new Rect(170, 54, 660, 3), Gold);
+            Text(200, 78, 600, "Mapa del piso", title, 50);
+            DrawFloorMap(new Rect(205, 143, 590, 293));
+            Text(205, 460, 335, "Dorado · Sala actual", small);
+            if (Button(627, 450, 168, "Cerrar [M]")) mapOpen = false;
+        }
+
+        void DrawFloorMap(Rect area)
         {
             Vector2Int min = room.Position, max = room.Position;
             foreach (Room other in dungeon.Rooms)
@@ -146,15 +230,16 @@ namespace AtramMag
                     min = Vector2Int.Min(min, other.Position);
                     max = Vector2Int.Max(max, other.Position);
                 }
-            float step = Mathf.Min(23, 174f / (max.x - min.x + 1), 110f / (max.y - min.y + 1));
+            float step = Mathf.Min(64, area.width / (max.x - min.x + 1), area.height / (max.y - min.y + 1));
             foreach (Room other in dungeon.Rooms)
             {
                 if (!Revealed(other)) continue;
-                Vector2 p = new(870 + (other.Position.x - (min.x + max.x) * .5f) * step,
-                    290 - (other.Position.y - (min.y + max.y) * .5f) * step);
+                Vector2 p = area.center + new Vector2(other.Position.x - (min.x + max.x) * .5f,
+                    (min.y + max.y) * .5f - other.Position.y) * step;
                 for (int i = 0; i < 4; i++)
                     if (other.Doors[i] != null && Revealed(other.Doors[i]))
-                        Line(p, p + new Vector2(Dungeon.Directions[i].x, -Dungeon.Directions[i].y) * (step * .5f), Soft, 2);
+                        Line(p + new Vector2(Dungeon.Directions[i].x, -Dungeon.Directions[i].y) * (step * .30f),
+                            p + new Vector2(Dungeon.Directions[i].x, -Dungeon.Directions[i].y) * (step * .5f), Soft, 3);
                 Color color = other == room ? Gold : other.Template == 19 ? Elements[0] :
                     run.Has(22) && IsAdjacent(other) && other.Chest && !other.Opened ? Elements[2] : other.Visited ? Soft : new Color(.29f,.35f,.42f);
                 Fill(new Rect(p.x - step * .32f, p.y - step * .32f, step * .64f, step * .64f), color);
@@ -336,7 +421,7 @@ namespace AtramMag
             Fill(new Rect(26, 52, 948, 380), Background);
             Fill(new Rect(64, 343, 198, 5), new Color(.35f, .24f, .39f));
             float shake = Time.unscaledTime < hurtAnimation ? Mathf.Sin(Time.unscaledTime * 83) * 7 : 0;
-            DrawSprite(witch, new Vector2(163 + shake, 348), 9);
+            DrawActor(heroSheet, new Vector2(163 + shake, 348), 145, 2, false);
             Meter(60, 375, 211, run.health, run.maximum, "PV", Elements[0]);
             Meter(60, 412, 211, run.ink, 100, "Tinta", Elements[1]);
             Text(60, 68, 251, "Armadura " + run.Armor + "  ·  Ronda " + round, small);
@@ -350,7 +435,8 @@ namespace AtramMag
                 Fill(new Rect(x, y, 3, 151), Elements[enemy.Profile.Element]);
                 Text(x + 13, y + 6, 210, enemy.Profile.Name);
                 Text(x + 13, y + 40, 154, Design.Icons[enemy.Profile.Element] + "  " + Design.Glyphs[enemy.Profile.Element], small);
-                if (enemy.Health > 0) DrawSprite(monsters[enemy.Profile.Element], new Vector2(x + 186, y + 114), Boss ? 8 : 6);
+                if (enemy.Health > 0)
+                    DrawActor(MonsterSheet(enemy.Profile.Element), new Vector2(x + 186, y + 126), Boss ? 92 : 80, 0, false);
                 Meter(x + 13, y + 90, 106, enemy.Health, enemy.Profile.Health, "PV", Elements[0]);
                 int intent = Intent(enemy);
                 Text(x + 13, y + 115, 209, enemy.Health == 0 ? "Derrotado" :
@@ -370,7 +456,7 @@ namespace AtramMag
             Text(32, 442, 475, "Magia: " + ink + " de tinta  ·  Huida: " + EscapeChance.ToString("P2"), small);
             Text(592, 442, 380, "Flechas / WASD  ·  Enter o Espacio", small);
             for (int i = 0; i < BattleActions.Length; i++)
-                if (BattleButton(26 + i * 241, 476, width, BattleActions[i], battleAction == i)) ChooseBattleAction(i);
+                if (BattleOption(26 + i * 241, 476, width, BattleActions[i], battleAction == i)) ChooseBattleAction(i);
         }
 
         void DrawElementChoice()
@@ -380,17 +466,22 @@ namespace AtramMag
             Text(32, 442, 542, "Elemento para " + (both ? "ambos enemigos" : enemies[target].Profile.Name), body);
             Text(592, 442, 380, "Flechas / WASD  ·  Enter  ·  Esc para volver", small);
             for (int i = 0; i < 4; i++)
-                if (BattleButton(26 + i * 241, 476, 225, Design.Icons[i] + "  " + Design.Glyphs[i], elements[elementSlot] == i))
+                if (BattleOption(26 + i * 241, 476, 225, Design.Icons[i] + "  " + Design.Glyphs[i], elements[elementSlot] == i))
                 {
                     ConfirmElement(i);
                     break;
                 }
         }
 
-        bool BattleButton(float x, float y, float width, string label, bool selected)
+        bool BattleOption(float x, float y, float width, string label, bool selected)
         {
-            if (selected) Fill(new Rect(x - 2, y - 2, width + 4, 43), Gold);
-            return Button(x, y, width, label);
+            Rect area = new(x, y, width, 39);
+            GUI.Label(area, label, selected ? selectedCombatOption : combatOption);
+            Event input = Event.current;
+            if (InBattleTransition || input.type != EventType.MouseUp || input.button != 0 || !area.Contains(input.mousePosition))
+                return false;
+            input.Use();
+            return true;
         }
 
         void DrawCanvas()
