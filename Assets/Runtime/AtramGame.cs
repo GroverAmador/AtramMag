@@ -5,31 +5,44 @@ namespace AtramMag
     public sealed partial class AtramGame : MonoBehaviour
     {
         const string SaveKey = "AtramMag.Dungeons.Checkpoint.v1";
+        const int SlotCount = 4;
         const float RoomScale = .86f;
         const float WorldScale = 1.25f;
+        const float RoomSlideDuration = .48f;
         static readonly Vector2 RoomViewCenter = new(500, 288);
         static readonly Vector2 RoomAnchor = new(380, 230);
-        static readonly Vector2 Inkstand = new(175, 222), Chest = new(380, 279), Stairs = new(380, 119);
+        static readonly Vector2 RoomSpacing = new(760, 432);
+        static readonly Vector2 Inkstand = new(175, 222), Stairs = new(380, 119);
         readonly System.Random random = new();
         Design design;
         Adventure run;
+        int activeSlot;
         Dungeon dungeon;
         Room room, lastEncounter;
         Vector2 hero, entry;
         string heroName = "", message = "";
-        int screen, pendingSeal = -1, foundReward = -1;
-        bool escapePause, mapOpen, keyUsed, scapularUsed, inkstandUsed;
-        float chestAnimation, hurtAnimation;
+        int screen, pendingSeal = -1, foundReward = -1, pendingLoot = -1;
+        bool escapePause, mapOpen, inventoryOpen, trimmingInventory, keyUsed, scapularUsed, inkstandUsed;
+        float chestAnimation;
         float objectiveStart = -1, battleTransitionStart = -1;
+        float battleTransitionPause;
+        System.Action battleTransitionSwitch;
+        int roomSlideSide = -1;
+        float roomSlideStart;
+        Vector2 roomSlideOrigin;
+        bool InRoomSlide => roomSlideSide >= 0;
         const float BattlePause = .55f, BattleCover = .34f, BattleReveal = .38f;
-        const float BattleSwitch = BattlePause + BattleCover;
-        const float BattleTransitionDuration = BattleSwitch + BattleReveal;
         bool InBattleTransition => battleTransitionStart >= 0;
+        bool EnteringBattle => InBattleTransition && battleTransitionSwitch != null && screen == 2;
+        bool LeavingBattle => InBattleTransition && battleTransitionSwitch != null && screen == 3;
         int heroFacing;
         bool heroWalking;
         Vector2[] enemyPositions;
         int[] enemyFacing;
         bool[] enemyWalking;
+        bool[] enemyAggro;
+        float HeroSpeed => (run.Has(28) ? 188f : 171f) / RoomScale;
+        bool MiniBoss => room.Template == 19 && run.floor % 10 is not (4 or 9);
 
         void Awake()
         {
@@ -48,16 +61,14 @@ namespace AtramMag
 
         void Update()
         {
+            if (InRoomSlide)
+            {
+                if (Time.unscaledTime - roomSlideStart >= RoomSlideDuration) FinishRoomSlide();
+                return;
+            }
             if (InBattleTransition)
             {
-                float elapsed = Time.unscaledTime - battleTransitionStart;
-                if (screen == 2 && elapsed >= BattleSwitch)
-                {
-                    OpenBattle();
-                    battleTransitionStart = Time.unscaledTime - BattleSwitch;
-                    return;
-                }
-                if (elapsed >= BattleTransitionDuration) battleTransitionStart = -1;
+                UpdateBattleTransition();
                 return;
             }
             if (screen == 3)
@@ -72,7 +83,14 @@ namespace AtramMag
                     foundReward = -1;
                 return;
             }
+            if (pendingLoot >= 0 || trimmingInventory)
+            {
+                UpdateInventoryChoice();
+                return;
+            }
             if (pendingSeal >= 0) return;
+            if (!escapePause && !mapOpen && ToggleInventory()) return;
+            if (inventoryOpen) return;
             if (!escapePause && Input.GetKeyDown(KeyCode.M))
             {
                 mapOpen = !mapOpen;
@@ -98,7 +116,7 @@ namespace AtramMag
             heroWalking = false;
             if (movement.sqrMagnitude > 0)
             {
-                Vector2 delta = movement.normalized * Time.unscaledDeltaTime * (run.Has(28) ? 188 : 171) / RoomScale;
+                Vector2 delta = movement.normalized * Time.unscaledDeltaTime * HeroSpeed;
                 Vector2 previous = hero;
                 hero = MoveInRoom(hero, delta);
                 heroWalking = (hero - previous).sqrMagnitude > 0;
@@ -107,23 +125,78 @@ namespace AtramMag
                 {
                     if (room.Doors[i] != null && Near(Dungeon.Doors[i], 13))
                     {
-                        Enter(room.Doors[i], Dungeon.Doors[(i + 2) % 4] + new Vector2(
-                            -Dungeon.Directions[(i + 2) % 4].x, Dungeon.Directions[(i + 2) % 4].y) * 28);
+                        StartRoomSlide(i);
                         return;
                     }
                 }
             }
 
-            if (room.Chest && !room.Opened && Near(Chest, 27))
+            if (UpdateEnemies()) return;
+            if (Input.GetKeyDown(KeyCode.Space)) Interact();
+        }
+
+        void BeginBattleTransition(System.Action switchScreen, float pause = 0)
+        {
+            battleTransitionSwitch = switchScreen;
+            battleTransitionPause = pause;
+            battleTransitionStart = Time.unscaledTime;
+        }
+
+        void UpdateBattleTransition()
+        {
+            float elapsed = Time.unscaledTime - battleTransitionStart;
+            if (battleTransitionSwitch == null)
             {
-                room.Opened = true;
-                heroWalking = false;
-                chestAnimation = Time.unscaledTime + .4f;
-                Award();
+                if (elapsed >= BattleReveal) battleTransitionStart = -1;
                 return;
             }
-            if (UpdateEnemies()) return;
-            if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Space)) Interact();
+            if (elapsed < battleTransitionPause + BattleCover) return;
+
+            System.Action switchScreen = battleTransitionSwitch;
+            battleTransitionSwitch = null;
+            battleTransitionStart = Time.unscaledTime;
+            switchScreen();
+        }
+
+        static int OppositeDoor(int side) => (side + 2) % 4;
+
+        static Vector2 DoorDirection(int side)
+        {
+            Vector2Int direction = Dungeon.Directions[side];
+            return new Vector2(direction.x, -direction.y);
+        }
+
+        static Vector2 RoomOffset(int side) => Vector2.Scale(DoorDirection(side), RoomSpacing);
+
+        static Vector2 DoorArrival(int side) => Dungeon.Doors[OppositeDoor(side)] + DoorDirection(side) * 28;
+
+        void StartRoomSlide(int side)
+        {
+            roomSlideSide = side;
+            roomSlideStart = Time.unscaledTime;
+            roomSlideOrigin = hero;
+            heroFacing = Facing(DoorDirection(side));
+        }
+
+        void FinishRoomSlide()
+        {
+            int side = roomSlideSide;
+            roomSlideSide = -1;
+            Enter(room.Doors[side], DoorArrival(side));
+            heroFacing = Facing(DoorDirection(side));
+        }
+
+        bool ToggleInventory()
+        {
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                inventoryOpen = !inventoryOpen;
+                heroWalking = false;
+                return true;
+            }
+            if (!inventoryOpen || !Input.GetKeyDown(KeyCode.Escape)) return false;
+            inventoryOpen = false;
+            return true;
         }
 
         Vector2 MoveInRoom(Vector2 position, Vector2 delta)
@@ -147,9 +220,13 @@ namespace AtramMag
             enemyPositions = new Vector2[count];
             enemyFacing = new int[count];
             enemyWalking = new bool[count];
+            enemyAggro = new bool[count];
             for (int i = 0; i < count; i++)
-                enemyPositions[i] = Dungeon.Center + new Vector2((i - (count - 1) * .5f) * 40, 0);
+                enemyPositions[i] = EnemySpawn(room, i);
         }
+
+        static Vector2 EnemySpawn(Room sceneRoom, int index) =>
+            Dungeon.Center + new Vector2((index - (sceneRoom.Enemies.Length - 1) * .5f) * 40, 0);
 
         bool UpdateEnemies()
         {
@@ -158,16 +235,18 @@ namespace AtramMag
             {
                 Vector2 offset = hero - enemyPositions[i];
                 enemyWalking[i] = false;
-                // Agua y viento persiguen a corta distancia. El jefe custodia su arena.
-                if (room.Template != 19 && (room.Enemies[i].Element is 1 or 3) && offset.sqrMagnitude < 136 * 136)
+                if (i < room.Pursuers.Length && room.Pursuers[i])
+                    enemyAggro[i] |= offset.sqrMagnitude < 165 * 165;
+                if (enemyAggro[i])
                 {
                     enemyFacing[i] = Facing(offset);
-                    Vector2 next = MoveInRoom(enemyPositions[i], Vector2.ClampMagnitude(offset, 76 * Time.unscaledDeltaTime));
+                    Vector2 next = MoveInRoom(enemyPositions[i],
+                        Vector2.ClampMagnitude(offset, HeroSpeed * .8f * Time.unscaledDeltaTime));
                     enemyWalking[i] = (next - enemyPositions[i]).sqrMagnitude > 0;
                     enemyPositions[i] = next;
                 }
                 if (!Near(enemyPositions[i], 25)) continue;
-                battleTransitionStart = Time.unscaledTime;
+                BeginBattleTransition(OpenBattle, BattlePause);
                 return true;
             }
             return false;
@@ -183,6 +262,8 @@ namespace AtramMag
             heroWalking = false;
             PlaceEnemies();
             room.Visited = true;
+            if (MiniBoss && !room.Defeated && room.Enemies.Length > 0)
+                BeginBattleTransition(OpenBattle, BattlePause);
             if (room.Template is >= 14 and <= 18 && !room.Chest && !keyUsed && run.Has(23))
             {
                 room.Chest = keyUsed = true;
@@ -192,7 +273,16 @@ namespace AtramMag
 
         void Interact()
         {
-            if (screen != 2 || escapePause || mapOpen || pendingSeal >= 0 || foundReward >= 0) return;
+            if (screen != 2 || InRoomSlide || InBattleTransition || escapePause || mapOpen || inventoryOpen || trimmingInventory ||
+                pendingSeal >= 0 || pendingLoot >= 0 || foundReward >= 0) return;
+            if (CanOpenChest)
+            {
+                room.Opened = true;
+                heroWalking = false;
+                chestAnimation = Time.unscaledTime + .4f;
+                Award();
+                return;
+            }
             if (room.Template == 0 && Near(Inkstand))
             {
                 run.ink = Mathf.Max(run.ink, 16);
@@ -213,35 +303,67 @@ namespace AtramMag
             }
         }
 
+        bool CanOpenChest => room.Chest && (!room.Opened || room.ChestRelic > 0) && Near(Room.ChestPosition, 32);
+
         void Award()
         {
             message = "";
-            bool boss = room.Template == 19;
-            bool large = boss && (run.floor % 10 == 4 || run.floor % 10 == 9);
-            if ((boss && run.absent) || (!large && random.NextDouble() < (boss ? .40 : .35))) { Sack(); return; }
-
-            bool rare = large || random.NextDouble() < .20;
-            var candidates = Relics(rare);
-            if (candidates.Count == 0) candidates = Relics(!rare);
-            if (candidates.Count == 0) { Sack(); return; }
-            int id = candidates[random.Next(candidates.Count)];
-            run.relics.Add(id);
-            if (id == 2) { run.charges = 3; pendingSeal = id; }
-            if (id is 6 or 7)
+            if (room.ChestRelic < 0)
             {
-                int bonus = id == 6 ? 6 : 10;
-                run.maximum += bonus;
-                run.Heal(bonus);
+                bool boss = room.Template == 19;
+                bool large = boss && !MiniBoss;
+                if ((boss && run.absent) || (!large && random.NextDouble() < (boss ? .40 : .35))) { Sack(); return; }
+
+                bool rare = large || random.NextDouble() < .20;
+                var candidates = Relics(rare);
+                if (candidates.Count == 0) candidates = Relics(!rare);
+                if (candidates.Count == 0) { Sack(); return; }
+                room.ChestRelic = candidates[random.Next(candidates.Count)];
             }
-            if (id == 25) run.Heal(12);
-            foundReward = id;
+            pendingLoot = room.ChestRelic;
+            if (run.relics.Count < Adventure.InventoryCapacity) TakeLoot();
+            else
+            {
+                inventorySelection = run.relics.Count;
+                inventoryScroll = Vector2.zero;
+            }
+        }
+
+        void TakeLoot()
+        {
+            if (pendingLoot < 0 || run.relics.Count >= Adventure.InventoryCapacity) return;
+            run.AddRelic(pendingLoot);
+            if (pendingLoot == 2) pendingSeal = pendingLoot;
+            foundReward = pendingLoot;
+            pendingLoot = room.ChestRelic = -1;
+        }
+
+        void ReplaceLoot(int id)
+        {
+            run.RemoveRelic(id);
+            TakeLoot();
+        }
+
+        void LeaveLoot()
+        {
+            message = $"Dejaste {design.Relics[pendingLoot - 1].Name} en el cofre.";
+            pendingLoot = -1;
+        }
+
+        void TrimSavedInventory(int id)
+        {
+            run.RemoveRelic(id);
+            if (run.relics.Count > Adventure.InventoryCapacity) return;
+            trimmingInventory = false;
+            Save();
         }
 
         System.Collections.Generic.List<int> Relics(bool rare)
         {
             var ids = new System.Collections.Generic.List<int>();
-            for (int i = 0; i < design.Relics.Count; i++)
-                if (design.Relics[i].Rare == rare && !run.Has(i + 1)) ids.Add(i + 1);
+            for (int id = 1; id <= design.Relics.Count; id++)
+                if (design.Relics[id - 1].Rare == rare && !run.collectedRelics.Contains(id) &&
+                    !System.Array.Exists(dungeon.Rooms, site => site.ChestRelic == id)) ids.Add(id);
             return ids;
         }
 
@@ -262,20 +384,27 @@ namespace AtramMag
 
         void Save()
         {
-            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(run));
+            PlayerPrefs.SetString(SlotKey(activeSlot), JsonUtility.ToJson(run));
             PlayerPrefs.Save();
+        }
+
+        // Slot one keeps the original key so existing adventures are directly playable.
+        static string SlotKey(int slot) => slot == 0 ? SaveKey : $"{SaveKey}.Slot{slot + 1}";
+
+        static Adventure ReadSlot(int slot)
+        {
+            string json = PlayerPrefs.GetString(SlotKey(slot));
+            return string.IsNullOrEmpty(json) ? null : JsonUtility.FromJson<Adventure>(json);
         }
 
         void Restore()
         {
-            run = JsonUtility.FromJson<Adventure>(PlayerPrefs.GetString(SaveKey));
+            run = ReadSlot(activeSlot);
             if (run.complete) { screen = 5; return; }
+            run.UpgradeInventory();
             Generate();
-            // Persist the most recent seed without consolidating progress earned inside the floor.
-            Adventure checkpoint = JsonUtility.FromJson<Adventure>(PlayerPrefs.GetString(SaveKey));
-            checkpoint.previousSeed = run.previousSeed;
-            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(checkpoint));
-            PlayerPrefs.Save();
+            // The restored state still matches the checkpoint, with a fresh layout seed.
+            if (!trimmingInventory) Save();
         }
 
         void Generate()
@@ -285,11 +414,17 @@ namespace AtramMag
             run.previousSeed = seed;
             dungeon = new Dungeon(seed, run, design);
             lastEncounter = null;
-            escapePause = mapOpen = keyUsed = scapularUsed = inkstandUsed = false;
+            escapePause = mapOpen = inventoryOpen = keyUsed = scapularUsed = inkstandUsed = false;
+            trimmingInventory = run.relics.Count > Adventure.InventoryCapacity;
+            inventorySelection = 0;
+            inventoryScroll = Vector2.zero;
             pendingSeal = -1;
             foundReward = -1;
+            pendingLoot = -1;
             drawing = false;
+            roomSlideSide = -1;
             objectiveStart = battleTransitionStart = -1;
+            battleTransitionSwitch = null;
             screen = 2;
             message = "";
             Enter(dungeon.Rooms[0], new Vector2(380, 295));

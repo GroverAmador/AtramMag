@@ -10,6 +10,9 @@ namespace AtramMag
         static readonly Color Cream = new(.96f,.9f,.76f), Soft = new(.68f,.71f,.77f), Gold = new(1f,.74f,.43f);
         static readonly Color[] Elements = { new(1,.44f,.29f), new(.36f,.77f,1), new(.82f,.68f,.43f), new(.53f,.92f,.64f) };
         static readonly Rect CanvasRect = new(329, 114, 342, 314);
+        const int SaveSlotsScreen = 6, NameAdventureScreen = 7;
+        readonly Adventure[] slotPreviews = new Adventure[SlotCount];
+        int pendingSlot;
         GUIStyle title, small, body, button, centered, textInput, combatOption, selectedCombatOption, objectiveStyle;
         Rect viewport;
         float scale = 1;
@@ -22,6 +25,8 @@ namespace AtramMag
             Matrix4x4 before = GUI.matrix;
             GUI.matrix = Matrix4x4.TRS(viewport.position, Quaternion.identity, new Vector3(scale, scale, 1));
             Fill(FullFrame, Background);
+            if (screen == 3 && Event.current.type == EventType.Repaint)
+                GUI.matrix *= Matrix4x4.Translate(BattleScreenShake());
             switch (screen)
             {
                 case 0: Menu(); break;
@@ -34,6 +39,8 @@ namespace AtramMag
                     if (Button(340, 403, 320, "Menú principal")) screen = 0;
                     break;
                 case 5: Story(true); break;
+                case SaveSlotsScreen: SaveSlots(); break;
+                case NameAdventureScreen: NameAdventure(); break;
             }
             if (InBattleTransition) DrawBattleTransition();
             GUI.matrix = before;
@@ -66,7 +73,7 @@ namespace AtramMag
         void Text(float x, float y, float width, string value, GUIStyle style = null, float height = 34) =>
             GUI.Label(new Rect(x, y, width, height), value, style ?? body);
         bool Button(float x, float y, float width, string label) =>
-            GUI.Button(new Rect(x, y, width, 39), label, button) && !InBattleTransition;
+            GUI.Button(new Rect(x, y, width, 39), label, button) && !InBattleTransition && !InRoomSlide;
         void Card(string heading, string copy)
         {
             Fill(new Rect(190, 113, 620, 373), Surface);
@@ -79,14 +86,68 @@ namespace AtramMag
         {
             DrawTiles(FullFrame, 0);
             DrawActor(heroSheet, new Vector2(500, 102), 96, 0, false);
-            Card("AtramMag", "Tres mazmorras separan a la hechicera de la salida.\nPonle un nombre para comenzar.");
-            heroName = GUI.TextField(new Rect(340, 291, 320, 43), heroName, 24, textInput);
-            if (Button(340, 345, 320, "Nueva aventura"))
+            Card("AtramMag", "Tres mazmorras separan a la hechicera de la salida.");
+            if (Button(340, 320, 320, "Partidas guardadas")) OpenSaveSlots();
+        }
+
+        void OpenSaveSlots()
+        {
+            for (int i = 0; i < SlotCount; i++)
+                slotPreviews[i] = ReadSlot(i);
+            screen = SaveSlotsScreen;
+        }
+
+        void SaveSlots()
+        {
+            DrawTiles(FullFrame, 0);
+            Fill(new Rect(150, 45, 700, 490), Surface);
+            Fill(new Rect(150, 45, 700, 3), Gold);
+            Text(180, 59, 640, "Partidas guardadas", title, 54);
+            Text(180, 112, 640, "Guardado automático al entrar en cada piso y al terminar la aventura.", small);
+            for (int i = 0; i < SlotCount; i++)
             {
-                run = new Adventure { hero = string.IsNullOrWhiteSpace(heroName) ? "Atram" : heroName.Trim() };
+                Adventure saved = slotPreviews[i];
+                float y = 149 + i * 75;
+                Fill(new Rect(180, y, 640, 66), Background);
+                Text(193, y + 4, 345, saved == null ? $"Ranura {i + 1}" : $"Ranura {i + 1} · {saved.hero}");
+                string detail = saved == null ? "Vacía" : saved.complete ? "Aventura completada" :
+                    $"{Design.Dungeons[saved.floor / 10]} · Piso {saved.floor % 10 + 1} · Nivel {saved.Level}";
+                Text(193, y + 32, 345, detail, small);
+                if (saved != null && Button(544, y + 13, 128, saved.complete ? "Ver final" : "Continuar"))
+                {
+                    activeSlot = i;
+                    Restore();
+                    return;
+                }
+                if (Button(678, y + 13, 129, saved == null ? "Nueva aventura" : "Reemplazar"))
+                {
+                    pendingSlot = i;
+                    heroName = "";
+                    screen = NameAdventureScreen;
+                    return;
+                }
+            }
+            if (Button(180, 471, 160, "Volver")) screen = 0;
+        }
+
+        void NameAdventure()
+        {
+            DrawTiles(FullFrame, 0);
+            Adventure saved = slotPreviews[pendingSlot];
+            Card($"Nueva aventura · Ranura {pendingSlot + 1}", saved == null ? "Ponle un nombre a la hechicera." :
+                $"Ponle un nombre a la hechicera. Al entrar en el primer piso, reemplazarás la partida de {saved.hero}.");
+            heroName = GUI.TextField(new Rect(340, 295, 320, 43), heroName, 24, textInput);
+            if (Button(273, 372, 220, "Cancelar")) screen = SaveSlotsScreen;
+            if (Button(507, 372, 220, saved == null ? "Comenzar" : "Reemplazar y comenzar"))
+            {
+                activeSlot = pendingSlot;
+                run = new Adventure
+                {
+                    hero = string.IsNullOrWhiteSpace(heroName) ? "Atram" : heroName.Trim(),
+                    inventoryVersion = 1
+                };
                 screen = 1;
             }
-            if (PlayerPrefs.HasKey(SaveKey) && Button(340, 396, 320, "Continuar aventura")) Restore();
         }
 
         void Story(bool ending)
@@ -121,6 +182,7 @@ namespace AtramMag
             DrawExplorationHud();
             if (foundReward >= 0) { ShowReward(); return; }
             if (pendingSeal >= 0) { ChooseSeal(); return; }
+            if (pendingLoot >= 0 || trimmingInventory || inventoryOpen) { DrawInventory(); return; }
             if (escapePause) { Pause(); return; }
             if (mapOpen) { ShowMap(); return; }
             float top = FullFrame.yMin + 12;
@@ -130,12 +192,13 @@ namespace AtramMag
                 heroWalking = false;
                 mapOpen = true;
             }
-            if (Button(right - 140, top + 44, 140, "Equipo [Esc]")) escapePause = true;
-            if (((room.Template == 0 && Near(Inkstand)) || (room.Template == 19 && Near(Stairs))) &&
-                Button(390, FullFrame.yMax - 58, 220, "Interactuar [E]"))
+            if (Button(right - 140, top + 44, 140, "Inventario [E]")) inventoryOpen = true;
+            if (Button(right - 140, top + 88, 140, "Pausa [Esc]")) escapePause = true;
+            if ((CanOpenChest || (room.Template == 0 && Near(Inkstand)) || (room.Template == 19 && Near(Stairs))) &&
+                Button(375, FullFrame.yMax - 58, 250, CanOpenChest && !room.Opened ? "Abrir cofre [Espacio]" : "Interactuar [Espacio]"))
                 Interact();
             DrawObjective();
-            if (InBattleTransition) DrawEncounterAlert();
+            if (EnteringBattle) DrawEncounterAlert();
         }
 
         void DrawEncounterAlert()
@@ -155,10 +218,11 @@ namespace AtramMag
             float x = frame.xMin + 14;
             float y = frame.yMin + 12;
             Color panel = new(.035f, .04f, .06f, .86f);
-            Fill(new Rect(x, y, 209, 110), panel);
+            Fill(new Rect(x, y, 209, 142), panel);
             Text(x + 12, y + 5, 188, run.hero + "  ·  Nv. " + run.Level + "  ·  " + run.xp + " XP", small);
             Meter(x + 13, y + 44, 183, run.health, run.maximum, "PV", Elements[0]);
             Meter(x + 13, y + 80, 183, run.ink, 100, "Tinta", Elements[1]);
+            ExperienceMeter(x + 13, y + 116, 183);
 
             Fill(new Rect(343, y, 314, 47), panel);
             Text(350, y + 2, 300, Design.Dungeons[run.floor / 10] + "  ·  Piso " + (run.floor % 10 + 1), centered, 23);
@@ -210,6 +274,18 @@ namespace AtramMag
             Fill(new Rect(x, y + 13, width * value / max, 5), color);
         }
 
+        void ExperienceMeter(float x, float y, float width)
+        {
+            int level = run.Level;
+            bool maximum = level == Design.Thresholds.Length;
+            int start = Design.Thresholds[level - 1];
+            int next = maximum ? start : Design.Thresholds[level];
+            Text(x, y - 13, width, maximum ? "XP · Nivel máximo" : $"XP · Faltan {next - run.xp} para Nv. {level + 1}", small);
+            Fill(new Rect(x, y + 13, width, 5), Background);
+            float progress = maximum ? 1 : (float)(run.xp - start) / (next - start);
+            Fill(new Rect(x, y + 13, width * progress, 5), Gold);
+        }
+
         void ShowMap()
         {
             Fill(FullFrame, new Color(0, 0, 0, .72f));
@@ -250,24 +326,103 @@ namespace AtramMag
         bool Revealed(Room other) => other.Visited || (run.Has(21) && other.Template == 19) ||
             (other.Template is >= 14 and <= 18 && IsAdjacent(other) && (run.Has(21) || run.Has(22)));
 
-        Vector2 equipmentScroll;
         void Pause()
         {
-            Fill(new Rect(165, 70, 670, 445), Background);
-            Text(195, 91, 610, "Equipo de " + run.hero, title, 60);
-            equipmentScroll = GUI.BeginScrollView(new Rect(195, 162, 610, 230), equipmentScroll,
-                new Rect(0, 0, 585, Mathf.Max(50, 65 * run.relics.Count)));
-            if (run.relics.Count == 0) Text(0, 0, 555, "Aún no has encontrado objetos.", small);
-            for (int i = 0; i < run.relics.Count; i++)
+            Card("Pausa", "Cargar el punto de control te devuelve a la entrada del piso.");
+            if (Button(220, 373, 180, "Seguir explorando")) escapePause = false;
+            if (Button(410, 373, 180, "Cargar punto de control")) Restore();
+            if (Button(600, 373, 180, "Menú principal")) screen = 0;
+        }
+
+        Vector2 inventoryScroll;
+        int inventorySelection;
+        const int InventoryRowHeight = 78, InventoryListHeight = InventoryRowHeight * Adventure.InventoryCapacity;
+
+        void DrawInventory()
+        {
+            Fill(FullFrame, new Color(0, 0, 0, .75f));
+            Fill(new Rect(153, 37, 694, 506), Surface);
+            Fill(new Rect(153, 37, 694, 3), Gold);
+            bool replacing = pendingLoot >= 0;
+            bool choosing = replacing || trimmingInventory;
+            bool leaveSelected = replacing && inventorySelection == run.relics.Count;
+            Text(183, 51, 634, $"Inventario · {run.relics.Count}/{Adventure.InventoryCapacity}", title, 55);
+
+            if (replacing)
             {
-                var relic = design.Relics[run.relics[i] - 1];
-                Text(0, i * 65, 565, relic.Name, body);
-                Text(0, i * 65 + 22, 565, relic.Description, small, 42);
+                DrawRewardIcon(new Rect(183, 105, 68, 68), pendingLoot);
+                var incoming = design.Relics[pendingLoot - 1];
+                Text(261, 105, 543, $"En el cofre · {incoming.Name}", body, 26);
+                Text(261, 131, 543, incoming.Description, small, 47);
             }
-            GUI.EndScrollView();
-            if (Button(195, 420, 185, "Seguir explorando")) escapePause = false;
-            if (Button(397, 420, 185, "Cargar punto de control")) Restore();
-            if (Button(599, 420, 185, "Menú principal")) screen = 0;
+            else if (trimmingInventory)
+                Text(184, 112, 632, "Elige qué descartar para adaptar tu partida al límite de tres objetos.", body, 50);
+            else
+                Text(184, 112, 632, "Los efectos del equipo se aplican mientras lo llevas.", small);
+
+            int replacement = -1;
+            int rows = Mathf.Max(Adventure.InventoryCapacity, run.relics.Count);
+            if (trimmingInventory)
+                inventoryScroll = GUI.BeginScrollView(new Rect(183, 188, 634, InventoryListHeight), inventoryScroll,
+                    new Rect(0, 0, 614, rows * InventoryRowHeight));
+            for (int i = 0; i < rows; i++)
+            {
+                float x = trimmingInventory ? 0 : 183;
+                float y = (trimmingInventory ? 0 : 188) + i * InventoryRowHeight;
+                float width = trimmingInventory ? 614 : 634;
+                Fill(new Rect(x, y, width, 72), choosing && inventorySelection == i ? new Color(.20f, .17f, .16f) : Background);
+                if (i >= run.relics.Count)
+                {
+                    Text(x + 18, y + 21, 350, "Espacio vacío", small);
+                    continue;
+                }
+
+                int id = run.relics[i];
+                var item = design.Relics[id - 1];
+                DrawRewardIcon(new Rect(x + 6, y + 5, 62, 62), id);
+                float textWidth = choosing ? 375 : 540;
+                Text(x + 75, y + 4, textWidth, item.Name, body, 25);
+                string description = id == 2 ? $"{item.Description} Cargas restantes: {run.charges}." : item.Description;
+                Text(x + 75, y + 30, textWidth, description, small, 42);
+                if (choosing && Button(x + width - 144, y + 16, 134, replacing ? "Reemplazar" : "Descartar")) replacement = i;
+            }
+            if (trimmingInventory) GUI.EndScrollView();
+            if (replacement >= 0)
+            {
+                ConfirmInventoryChoice(replacement);
+                return;
+            }
+            if (choosing) Text(184, 466, 422, "Flechas ↑ ↓  ·  Espacio para elegir", small);
+            if (replacing)
+            {
+                if (leaveSelected) Fill(new Rect(638, 459, 182, 45), Gold);
+                if (Button(640, 462, 178, "Dejar en el cofre")) LeaveLoot();
+            }
+            else if (!trimmingInventory && Button(638, 462, 180, "Cerrar [E]")) inventoryOpen = false;
+        }
+
+        void UpdateInventoryChoice()
+        {
+            int choices = run.relics.Count + (pendingLoot >= 0 ? 1 : 0);
+            int direction = Input.GetKeyDown(KeyCode.UpArrow) ? -1 : Input.GetKeyDown(KeyCode.DownArrow) ? 1 : 0;
+            inventorySelection = (Mathf.Min(inventorySelection, choices - 1) + direction + choices) % choices;
+            if (direction != 0 && trimmingInventory)
+            {
+                float rowTop = inventorySelection * InventoryRowHeight;
+                inventoryScroll.y = Mathf.Clamp(inventoryScroll.y, rowTop + InventoryRowHeight - InventoryListHeight, rowTop);
+            }
+            if (Input.GetKeyDown(KeyCode.Escape) && pendingLoot >= 0) LeaveLoot();
+            else if (Input.GetKeyDown(KeyCode.Space)) ConfirmInventoryChoice(inventorySelection);
+        }
+
+        void ConfirmInventoryChoice(int index)
+        {
+            if (pendingLoot >= 0)
+            {
+                if (index == run.relics.Count) LeaveLoot();
+                else ReplaceLoot(run.relics[index]);
+            }
+            else TrimSavedInventory(run.relics[index]);
         }
 
         void ChooseSeal()
@@ -282,7 +437,8 @@ namespace AtramMag
         }
 
         static readonly string[] BattleActions = { "Atacar", "Defenderse", "Curarse", "Huir" };
-        int battleAction, elementSlot = -1, drawingFinger = -1;
+        int battleAction, elementSlot = -1, healingChoice = -1, drawingFinger = -1;
+        int BattleActionCount => MiniBoss ? 3 : BattleActions.Length;
 
         void UpdateViewport()
         {
@@ -299,6 +455,14 @@ namespace AtramMag
 
         void UpdateBattleInput()
         {
+            if (ShowingBattleEvent)
+            {
+                if (EventAge >= impactTime) ApplyBattleImpact();
+                if (Input.anyKeyDown || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began))
+                    AdvanceBattleEvent();
+                return;
+            }
+
             if (drawing)
             {
                 if (Time.unscaledTime >= deadline)
@@ -314,12 +478,19 @@ namespace AtramMag
                 return;
             }
 
+            if (ToggleInventory() || inventoryOpen) return;
             int direction = 0;
             if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.UpArrow) ||
                 Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.W)) direction = -1;
             if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.DownArrow) ||
                 Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.S)) direction = 1;
-            if (elementSlot >= 0)
+            if (healingChoice >= 0)
+            {
+                if (direction != 0) healingChoice = 1 - healingChoice;
+                if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Backspace)) healingChoice = -1;
+                else if (ConfirmPressed()) ChooseHealing(healingChoice);
+            }
+            else if (elementSlot >= 0)
             {
                 elements[elementSlot] = (elements[elementSlot] + direction + 4) % 4;
                 if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Backspace)) CancelElement();
@@ -327,7 +498,7 @@ namespace AtramMag
             }
             else
             {
-                battleAction = (battleAction + direction + BattleActions.Length) % BattleActions.Length;
+                battleAction = (battleAction + direction + BattleActionCount) % BattleActionCount;
                 if (ConfirmPressed()) ChooseBattleAction(battleAction);
             }
         }
@@ -341,9 +512,26 @@ namespace AtramMag
         {
             battleAction = choice;
             if (choice == 3) { Flee(); return; }
+            if (choice == 2 && run.Has(Adventure.HealingBread))
+            {
+                healingChoice = 0;
+                message = "";
+                return;
+            }
             if (choice != 0) { StartAction(choice); return; }
             if (run.ink < Cost(AttackSlots)) { message = "No tienes tinta para esta acción."; return; }
             elementSlot = 0;
+        }
+
+        void ChooseHealing(int choice)
+        {
+            if (choice == 1)
+            {
+                UseHealingItem();
+                return;
+            }
+            healingChoice = -1;
+            StartAction(2);
         }
 
         void CancelElement()
@@ -418,32 +606,28 @@ namespace AtramMag
         {
             Status();
             Fill(new Rect(25, 51, 950, 382), Surface);
-            Fill(new Rect(26, 52, 948, 380), Background);
-            Fill(new Rect(64, 343, 198, 5), new Color(.35f, .24f, .39f));
-            float shake = Time.unscaledTime < hurtAnimation ? Mathf.Sin(Time.unscaledTime * 83) * 7 : 0;
-            DrawActor(heroSheet, new Vector2(163 + shake, 348), 145, 2, false);
-            Meter(60, 375, 211, run.health, run.maximum, "PV", Elements[0]);
-            Meter(60, 412, 211, run.ink, 100, "Tinta", Elements[1]);
+            Rect arena = new(26, 52, 948, 380);
+            DrawTiles(arena, run.floor / 10);
+            Fill(arena, new Color(.035f, .04f, .06f, .72f));
+            DrawBattleActors();
+            Fill(new Rect(44, 342, 251, 90), Surface);
+            Meter(60, 354, 211, run.health, run.maximum, "PV", Elements[0]);
+            Meter(60, 382, 211, run.ink, 100, "Tinta", Elements[1]);
+            ExperienceMeter(60, 410, 211);
             Text(60, 68, 251, "Armadura " + run.Armor + "  ·  Ronda " + round, small);
 
-            for (int i = 0; i < enemies.Count; i++)
+            if (ShowingBattleEvent || LeavingBattle)
             {
-                Enemy enemy = enemies[i];
-                float y = enemies.Count == 1 ? 191 : 90 + i * 171;
-                const float x = 710;
-                Fill(new Rect(x, y, 238, 151), Surface);
-                Fill(new Rect(x, y, 3, 151), Elements[enemy.Profile.Element]);
-                Text(x + 13, y + 6, 210, enemy.Profile.Name);
-                Text(x + 13, y + 40, 154, Design.Icons[enemy.Profile.Element] + "  " + Design.Glyphs[enemy.Profile.Element], small);
-                if (enemy.Health > 0)
-                    DrawActor(MonsterSheet(enemy.Profile.Element), new Vector2(x + 186, y + 126), Boss ? 92 : 80, 0, false);
-                Meter(x + 13, y + 90, 106, enemy.Health, enemy.Profile.Health, "PV", Elements[0]);
-                int intent = Intent(enemy);
-                Text(x + 13, y + 115, 209, enemy.Health == 0 ? "Derrotado" :
-                    intent == 0 ? "Se prepara / pausa" : "Intención: " + intent + " de daño", small);
+                Fill(new Rect(25, 449, 950, 101), Surface);
+                Fill(new Rect(25, 449, 950, 2), Gold);
+                Text(47, 461, 906, message, body, 61);
+                if (!LeavingBattle) Text(47, 519, 906, "Pulsa cualquier tecla o toca para continuar", small, 24);
+                return;
             }
 
+            if (inventoryOpen) { DrawInventory(); return; }
             if (drawing) DrawCanvas();
+            else if (healingChoice >= 0) DrawHealingChoice();
             else if (elementSlot >= 0) DrawElementChoice();
             else DrawBattleActions();
             Text(31, 533, 934, message, body, 44);
@@ -451,12 +635,26 @@ namespace AtramMag
 
         void DrawBattleActions()
         {
-            const float width = 225;
             int ink = Cost(run.Has(1) ? 1 : CountAlive());
-            Text(32, 442, 475, "Magia: " + ink + " de tinta  ·  Huida: " + EscapeChance.ToString("P2"), small);
-            Text(592, 442, 380, "Flechas / WASD  ·  Enter o Espacio", small);
-            for (int i = 0; i < BattleActions.Length; i++)
-                if (BattleOption(26 + i * 241, 476, width, BattleActions[i], battleAction == i)) ChooseBattleAction(i);
+            string escape = MiniBoss ? "Combate obligatorio" : "Huida: " + EscapeChance.ToString("P2");
+            Text(32, 442, 525, $"Magia: {ink} de tinta  ·  {escape}", small);
+            Text(592, 442, 380, "Flechas / WASD  ·  Espacio  ·  Inventario [E]", small);
+            float spacing = 964f / BattleActionCount;
+            for (int i = 0; i < BattleActionCount; i++)
+                if (BattleOption(26 + i * spacing, 476, spacing - 16, BattleActions[i], battleAction == i))
+                {
+                    ChooseBattleAction(i);
+                    break;
+                }
+        }
+
+        void DrawHealingChoice()
+        {
+            Text(32, 442, 520, "¿Cómo quieres curarte?", body);
+            Text(592, 442, 380, "Flechas / WASD  ·  Espacio  ·  Esc para volver", small);
+            if (BattleOption(26, 476, 460, "Hechizo de curación", healingChoice == 0)) ChooseHealing(0);
+            else if (BattleOption(510, 476, 460, $"Pan de Cebada (+{Adventure.BreadHealing} PV)", healingChoice == 1))
+                ChooseHealing(1);
         }
 
         void DrawElementChoice()

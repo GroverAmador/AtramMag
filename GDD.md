@@ -18,13 +18,19 @@ El recorrido empieza en el fondo del Bastión del Musgo y asciende hacia la sali
 
 Al entrar por primera vez en un piso se fija un punto de control de la vida, tinta, equipo, cargas y XP. Al morir o cargar una partida en mitad de un piso se restaura ese estado y se genera una nueva distribución desde la entrada. El progreso obtenido dentro del piso queda consolidado al cruzar las escaleras. Así, volver a cargar no permite acumular recompensas del mismo piso. La selección del jefe y el resultado de su aparición se fijan al entrar por primera vez y se conservan con el punto de control, para que recargar tampoco permita buscar su ausencia.
 
+El menú de inicio da acceso a cuatro ranuras de guardado independientes. Cada aventura se guarda automáticamente en su ranura al entrar en un piso y al completar la historia. Desde el menú se puede iniciar una aventura en una ranura vacía, continuar desde el último punto de control o confirmar el reemplazo de una partida.
+
 ## Combate
 
 Los encuentros se activan al tocar un enemigo visible. Un enemigo solitario ocupa un puesto. Una pareja ocupa dos puestos, con perfiles visibles y acciones independientes en el mismo turno enemigo. Los jefes combaten solos. El combate dura tantas rondas como sean necesarias hasta derrotar a todos los enemigos, huir con éxito o perder toda la vida.
 
-1. El jugador ve la vida, el elemento y la intención de cada enemigo y elige **Atacar**, **Defenderse**, **Curarse** o **Huir**.
-2. Si elige una acción mágica, confirma su objetivo cuando corresponda. Se descuenta la tinta y comienza el temporizador. Cada lienzo dispone de **7 segundos** desde que aparece. Se puede validar al terminar el trazo. Un dibujo incorrecto, incompleto o fuera de tiempo pierde su efecto y consume la tinta.
-3. Se resuelven los lienzos válidos y después actúan, de izquierda a derecha, los enemigos que sigan vivos. Si todos fueron derrotados o la huida funcionó, se omite su turno.
+1. El panel inferior anuncia quién bloquea el camino. El jugador avanza el mensaje con cualquier tecla y puede elegir **Atacar**, **Defenderse**, **Curarse** o, cuando esté disponible, **Huir**.
+2. Si elige una acción mágica, confirma su objetivo cuando corresponda. Se descuenta la tinta y comienza el temporizador. Cada lienzo dispone de **9 segundos** desde que aparece. Se puede validar al terminar el trazo. Un dibujo incorrecto, incompleto o fuera de tiempo pierde su efecto y consume la tinta.
+3. Se resuelven los lienzos válidos y después actúan, de arriba abajo, los enemigos que sigan vivos. Si todos fueron derrotados o la huida funcionó, se omite su turno. El panel inferior muestra cada suceso por separado y se avanza con cualquier tecla o con un toque.
+
+Al elegir **Curarse**, si se lleva un consumible de curación se ofrece la elección entre el hechizo y el objeto. Usar el consumible lo retira del inventario, gasta el turno y no cuesta tinta.
+
+Al actuar, cada enemigo tiene un 15 % de probabilidad de defenderse y un 15 % de intentar curarse si le faltan PV. En los demás casos ataca. La defensa reduce el siguiente ataque del jugador. La defensa y la curación valen la mitad del daño que tendría el golpe de ese turno, redondeada hacia abajo, con un mínimo de 2 puntos. En los jefes, las preparaciones y los golpes especiales tienen prioridad sobre el sorteo.
 
 Con dos enemigos vivos se abren **dos lienzos consecutivos**, cada uno con su propio tiempo. Se elige una sola acción para la ronda. En ataque, cada lienzo corresponde a un enemigo y se puede asignar un elemento distinto a cada uno. En defensa, cada lienzo protege del golpe del enemigo correspondiente. En curación, cada lienzo aporta la mitad de la curación base redondeada hacia arriba; el total se limita al valor normal de una curación. Un fallo parcial conserva el resultado del otro lienzo. Una vez quede un solo enemigo, las rondas siguientes requieren un único lienzo.
 
@@ -72,7 +78,7 @@ Cada lienzo cuesta **4 puntos porcentuales**. Un encuentro doble consume **8** p
 
 Los **sacos de tinta**, que salen en cofres y se consumen al recogerlos, restauran **30 puntos porcentuales** hasta 100 %. Al entrar en un piso nuevo, antes de fijar el punto de control, se eleva la reserva a 60 % y la vida a la mitad de los PV máximos si cualquiera de las dos estaba por debajo de su respectivo umbral. Dentro del piso hay un tintero fijo en la entrada que eleva la reserva a **16 %** cuando esté por debajo. Puede reutilizarse fuera de combate mediante exploración de retorno. El umbral de emergencia permite cuatro círculos o dos rondas dobles. Las puertas de salida de los combates normales permanecen accesibles una vez se logra huir.
 
-Los combates obligatorios se limitan al jefe. En los pisos 5 a 10, los jefes devuelven tinta en los cambios de fase. Al cruzar por primera vez cada umbral de **75 %, 50 % y 25 %** de vida del jefe, se restauran **8 puntos**. Si un impacto cruza varios umbrales, se aplican todas sus recompensas. El último umbral también recupera 6 PV. La ayuda se activa antes del turno enemigo, siempre que el jefe siga vivo. Los jefes de pisos 1 a 4 están ajustados para caer dentro de cuatro aciertos a su debilidad, incluso al nivel inicial de su mazmorra previsto en la tabla de progresión.
+Los combates obligatorios se limitan al jefe. En los pisos 5 a 10, los jefes devuelven tinta en los cambios de fase. Al cruzar por primera vez cada umbral de **75 %, 50 % y 25 %** de vida del jefe, se restauran **8 puntos**. Si un impacto cruza varios umbrales, se aplican todas sus recompensas. El último umbral también recupera 6 PV. La ayuda se activa antes del turno enemigo, siempre que el jefe siga vivo. Los PV base de los jefes de pisos 1 a 4 están ajustados para caer dentro de cuatro aciertos a su debilidad al nivel inicial previsto. Las defensas y curaciones pueden alargar el combate.
 
 ## Progresión y bestiario
 
@@ -97,11 +103,13 @@ La XP se entrega al terminar un combate ganado y suma una recompensa por cada en
 | Ceniza | Escarabajo de basalto | Tierra | 46 | 12 | 13 |
 | Ceniza | Murciélago de hollín | Viento | 39 | 11 | 11 |
 
-Cada piso ofrece cuatro encuentros normales fuera de la ruta directa al jefe. Tres son individuales y uno es doble. En el piso 1 se usan cuatro individuales y se presenta la primera pareja en el piso 2. Una pareja combina dos enemigos de la misma mazmorra. Para limitar el daño acumulado, en parejas cada golpe inflige el **75 % del daño de tabla**, redondeado hacia arriba, antes de aplicar la armadura. Los enemigos normales apuntan a uno o dos aciertos a su debilidad al nivel esperado de su zona.
+Cada piso ofrece cinco encuentros normales fuera de la ruta directa al jefe. Cuatro son individuales y uno es doble. En el piso 1 los cinco son individuales y la primera pareja aparece en el piso 2. Una pareja combina dos enemigos de la misma mazmorra. Para limitar el daño acumulado, en parejas cada golpe inflige el **75 % del daño de tabla**, redondeado hacia arriba, antes de aplicar la armadura. Cada enemigo normal tiene un **80 %** de probabilidad de perseguir a la hechicera al detectarla, al **80 %** de la velocidad actual de ella.
 
 ## Jefes por piso
 
 Cada piso tiene una sala de jefe y un encuentro de un solo enemigo. En los pisos 5 y 10 hay jefes grandes. En todos los demás hay minijefes. El jefe tiene **3 % de probabilidad de estar ausente** por piso, incluidos los jefes grandes. En ese caso se abren las escaleras y se puede reclamar un saco de tinta, sin XP de victoria. Cuando está presente, al derrotarlo se abre un cofre de recompensa con un solo objeto o saco. El daño de la tabla corresponde al golpe normal.
+
+Si hay un minijefe, entrar al santuario inicia el combate de inmediato. Ese encuentro se resuelve con la victoria o la derrota.
 
 | Mazmorra | Piso | Jefe | Tipo | Elemento | PV | Daño | XP | Rasgo de combate |
 |---|---:|---|---|---|---:|---:|---:|---|
@@ -136,7 +144,7 @@ Cada piso tiene una sala de jefe y un encuentro de un solo enemigo. En los pisos
 | Ceniza | 9 | Herrero Calcinado | Mini | Fuego | 125 | 16 | 35 | El primer golpe hace +3 y el segundo −3. |
 | Ceniza | 10 | Corazón de la Caldera | Grande | Fuego | 166 | 17 | 65 | Repite golpe normal, golpe −3, preparación y golpe +7. Bajo media vida el remate sube a +8. |
 
-La intención anuncia el valor y si el enemigo dedicará el turno a prepararse. Prepararse equivale a una ronda con daño cero. Las pausas y las transiciones de vida surten efecto antes del turno enemigo y se reflejan en la interfaz.
+Prepararse equivale a una ronda con daño cero. El panel de combate anuncia las pausas, los golpes especiales y las transiciones de fase cuando ocurren.
 
 ## Habitaciones y generación
 
@@ -165,11 +173,15 @@ Cada piso contiene **20 habitaciones**, una por cada plantilla de la tabla. Las 
 | 19 | Gabinete de escriba | Botín | Escritorio, pergaminos y un nicho para el cofre. |
 | 20 | Santuario del piso | Jefe | Arena del encuentro y escaleras tras el altar. |
 
-En cada carga se genera una semilla nueva para el orden de las habitaciones, las uniones, los encuentros normales y el botín, evitando repetir la distribución inmediatamente anterior. Se construye primero un camino de 7 a 9 habitaciones desde Umbral hasta Antesala y Santuario. Las restantes se conectan como ramales y atajos. Los cuatro encuentros normales se colocan en ramales, con espacio para que el jugador pueda retroceder antes del contacto.
+En cada carga se genera una semilla nueva para el orden de las habitaciones, las uniones, los encuentros normales y el botín, evitando repetir la distribución inmediatamente anterior. Se construye primero un camino de 7 a 9 habitaciones desde Umbral hasta Antesala y Santuario. Las restantes se conectan como ramales y atajos. Los cinco encuentros normales se colocan en ramales, con espacio para que el jugador pueda retroceder antes del contacto.
+
+Al cruzar una puerta, la cámara se desplaza en la dirección del paso. Durante el recorrido se ven las dos habitaciones y el pasillo que las une, con la hechicera caminando entre ellas. El control vuelve al completar el desplazamiento y el combate obligatorio del minijefe empieza al llegar al santuario.
 
 El generador valida que todas las salas y puertas sean transitables, que la ruta principal no dependa de cofres, recursos ni llaves y que la puerta a las escaleras solo dependa de resolver el jefe o de su ausencia. La validación comprueba conectividad tanto en el grafo de salas como dentro de cada sala, entre celdas de entrada y salida. Una disposición inválida se reemplaza. Si se agotan los intentos de generación, se baraja la colocación de plantillas compatibles sobre una disposición de respaldo conectada.
 
 ## Cofres y objetos
+
+**Espacio** abre cofres, usa el tintero y activa las escaleras al estar cerca. **E** abre el inventario, que admite hasta tres objetos. Si está lleno, el jugador puede descartar uno para recoger el nuevo o dejar el nuevo en el cofre y volver por él. Los sacos de tinta se aplican al recogerlos. Los consumibles de curación ocupan espacio hasta que se usan en combate.
 
 Cada sala de botín tiene **75 %** de probabilidad independiente de ofrecer un cofre. Cada cofre contiene **una unidad**. Los cofres normales dan un saco de tinta en 35 % de los casos y un objeto en 65 %. Un cofre de minijefe tiene 40 % de saco y 60 % de objeto. Un cofre de jefe grande siempre da un objeto, priorizando la categoría rara si queda alguno disponible. Si el conjunto de objetos elegibles se agota, el cofre entrega un saco. Cada objeto puede aparecer una vez por aventura consolidada. Si se reinicia el piso, los objetos obtenidos desde el último punto de control vuelven a estar disponibles.
 
@@ -201,7 +213,7 @@ Los pasivos se acumulan dentro de sus topes. El descuento total de coste nunca s
 | 22 | Lámpara de Luciérnagas | Común | Revela si las salas de botín adyacentes tienen un cofre. |
 | 23 | Llave del Sepulturero | Rara | Una sala de botín vacía del piso pasa a tener cofre. Se activa al entrar a la sala y funciona una vez por piso. |
 | 24 | Frasco de Rocío | Común | Recupera 5 PV al usar por primera vez el tintero de un piso. |
-| 25 | Pan de Cebada | Común | Consumible de efecto inmediato que restaura 12 PV. |
+| 25 | Pan de Cebada | Común | Se guarda en el inventario. Al usarlo en combate restaura hasta 12 PV. |
 | 26 | Talismán de Zarzas | Rara | La primera vez por combate que un círculo de defensa absorba al menos 1 punto, inflige 3 de daño al atacante. |
 | 27 | Piedra de Afilar Runas | Común | +2 de daño al primer ataque válido de cada combate. |
 | 28 | Botas del Claustro | Común | Aumentan un 10 % la velocidad de exploración. |
@@ -222,7 +234,7 @@ Pixel art cenital con ladrillo de piedra, plantas colgantes, siluetas legibles y
 | Cisterna de los Manantiales | Fuentes, manantiales, canales, losas húmedas y reflejos animados. | Azul y cian con reflejos claros cerca del agua. |
 | Caldera de Ceniza | Basalto, roca volcánica, ceniza, respiraderos y cauces de magma. | Ámbar, naranja y rojo con contornos frescos en zonas transitables. |
 
-En exploración se muestran los PV, la tinta, el nivel y un mapa de salas visitadas. En combate se añaden las intenciones, la armadura, la probabilidad de huida y el coste total de la acción. El lienzo muestra el glifo, el tiempo restante y qué enemigo está asignado al dibujo. El sonido comunica la validación, el fallo y el final del temporizador con señales distintas, acompañadas por confirmaciones visuales.
+La exploración muestra los PV, la tinta, el nivel, la XP que falta para subir y un mapa de salas visitadas. En combate se muestran la armadura, la probabilidad de huida y el coste total de la acción. La hechicera y los enemigos tienen animaciones de ataque, defensa y curación. Los ataques lanzan un proyectil hacia su objetivo. Al recibir daño, el personaje destella en blanco, vibra y muestra los PV perdidos como un número flotante. La barra de PV de un enemigo aparece brevemente al recibir un impacto. Al caer, el enemigo se encoge, se desvanece y suelta partículas. Si el golpe daña a la hechicera, también vibra la pantalla. El lienzo muestra el glifo, el tiempo restante y qué enemigo está asignado al dibujo. El sonido comunica la validación, el fallo y el final del temporizador con señales distintas, acompañadas por confirmaciones visuales.
 
 ## Referencias de balance
 

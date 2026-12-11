@@ -84,7 +84,7 @@ Ceniza	10	Corazón de la Caldera	Grande	Fuego	166	17	65	Repite golpe normal, gol
 22	Lámpara de Luciérnagas	Común	Revela si las salas de botín adyacentes tienen un cofre.
 23	Llave del Sepulturero	Rara	Una sala de botín vacía del piso pasa a tener cofre. Se activa al entrar a la sala y funciona una vez por piso.
 24	Frasco de Rocío	Común	Recupera 5 PV al usar por primera vez el tintero de un piso.
-25	Pan de Cebada	Común	Consumible de efecto inmediato que restaura 12 PV.
+25	Pan de Cebada	Común	Se guarda en el inventario. Al usarlo en combate restaura hasta 12 PV.
 26	Talismán de Zarzas	Rara	La primera vez por combate que un círculo de defensa absorba al menos 1 punto, inflige 3 de daño al atacante.
 27	Piedra de Afilar Runas	Común	+2 de daño al primer ataque válido de cada combate.
 28	Botas del Claustro	Común	Aumentan un 10 % la velocidad de exploración.

@@ -55,16 +55,51 @@ namespace AtramMag
     [Serializable]
     internal sealed class Adventure
     {
+        internal const int InventoryCapacity = 3;
+        internal const int HealingBread = 25, BreadHealing = 12;
         public string hero = "Atram";
-        public int floor, xp, seal = -1, charges, previousSeed;
+        public int floor, xp, seal = -1, charges, previousSeed, inventoryVersion;
         public int health = 60, maximum = 60, ink = 100;
         public bool absent, complete;
         public List<int> relics = new();
+        public List<int> collectedRelics = new();
         internal int Level => Array.FindLastIndex(Design.Thresholds, threshold => threshold <= xp) + 1;
         internal int Armor => (Has(3) ? 1 : 0) + (Has(4) ? 1 : 0) + (Has(5) ? 2 : 0);
         internal bool Has(int id) => relics.Contains(id);
         internal void Heal(int amount) => health = Mathf.Min(maximum, health + amount);
         internal void Refill(int amount) => ink = Mathf.Min(100, ink + amount);
+
+        internal void UpgradeInventory()
+        {
+            if (inventoryVersion != 0) return;
+            collectedRelics.Clear();
+            collectedRelics.AddRange(relics);
+            // En los guardados antiguos, el pan ya se había consumido al recogerlo.
+            relics.Remove(HealingBread);
+            inventoryVersion = 1;
+        }
+
+        internal void AddRelic(int id)
+        {
+            relics.Add(id);
+            collectedRelics.Add(id);
+            int healthBonus = HealthBonus(id);
+            maximum += healthBonus;
+            Heal(healthBonus);
+            if (id == 2) charges = 3;
+        }
+
+        internal void RemoveRelic(int id)
+        {
+            if (!relics.Remove(id)) return;
+            maximum -= HealthBonus(id);
+            health = Mathf.Min(health, maximum);
+            if (id != 2) return;
+            seal = -1;
+            charges = 0;
+        }
+
+        static int HealthBonus(int id) => id switch { 6 => 6, 7 => 10, _ => 0 };
 
         internal void Gain(int amount)
         {
@@ -79,20 +114,24 @@ namespace AtramMag
     internal sealed class Enemy
     {
         internal readonly Design.Profile Profile;
-        internal int Health;
+        internal int Health, Guard, RewardedPhases;
+        internal float DefeatedAt = -1;
         internal bool HalfTriggered, FollowUp;
         internal Enemy(Design.Profile profile) { Profile = profile; Health = profile.Health; }
     }
 
     internal sealed class Room
     {
+        internal static readonly Vector2 ChestPosition = new(380, 279);
+        static readonly Rect ChestCollision = new(ChestPosition.x - 21, ChestPosition.y - 7, 42, 22);
         internal readonly int Template;
         internal readonly Vector2Int Position;
         internal readonly Room[] Doors = new Room[4];
         internal readonly List<Rect> Obstacles = new();
         internal Design.Profile[] Enemies = Array.Empty<Design.Profile>();
+        internal bool[] Pursuers = Array.Empty<bool>();
         internal bool Visited, Chest, Opened, Defeated, Main;
-        internal int EscapeRound = 1;
+        internal int EscapeRound = 1, ChestRelic = -1;
         internal bool FirstCanvas = true, SilverUsed, HoodUsed, ThornUsed, SharpenUsed;
 
         internal Room(int template, Vector2Int position)
@@ -134,6 +173,7 @@ namespace AtramMag
         internal bool Walkable(Vector2 point)
         {
             if (point.x < 46 || point.x > 714 || point.y < 61 || point.y > 366) return false;
+            if (Chest && ChestCollision.Contains(point)) return false;
             foreach (Rect obstacle in Obstacles)
                 if (point.x > obstacle.xMin - 8 && point.x < obstacle.xMax + 8 &&
                     point.y > obstacle.yMin - 8 && point.y < obstacle.yMax + 8) return false;
@@ -205,11 +245,17 @@ namespace AtramMag
             Room[] sites = branches.ToArray();
             Shuffle(sites, random, sites.Length);
             int zone = save.floor / 10;
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < 5; i++)
             {
-                var enemies = new Design.Profile[save.floor != 0 && i == 3 ? 2 : 1];
-                for (int j = 0; j < enemies.Length; j++) enemies[j] = design.Enemies[zone * 4 + random.Next(4)];
+                var enemies = new Design.Profile[save.floor != 0 && i == 4 ? 2 : 1];
+                var pursuers = new bool[enemies.Length];
+                for (int j = 0; j < enemies.Length; j++)
+                {
+                    enemies[j] = design.Enemies[zone * 4 + random.Next(4)];
+                    pursuers[j] = random.NextDouble() < .80;
+                }
                 sites[i].Enemies = enemies;
+                sites[i].Pursuers = pursuers;
             }
             Room sanctuary = Rooms[19];
             sanctuary.Defeated = save.absent;

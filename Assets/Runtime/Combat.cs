@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,10 +17,63 @@ namespace AtramMag
         AudioSource speaker;
         AudioClip[] tones;
 
+        const int HeroActor = 2;
+        const float FlightStart = .14f, ImpactTime = .43f, ReactionTime = .72f;
+        enum BattlePose { Idle, Attack, Defend, Heal }
+        readonly int[] battleNumbers = new int[3];
+        BattlePose battlePose;
+        int eventActor, eventTarget, eventElement;
+        float eventStart, impactTime;
+        bool eventApplied;
+        Action eventImpact, eventNext;
+        bool ShowingBattleEvent => eventNext != null;
+        float EventAge => Time.unscaledTime - eventStart;
+        float ImpactAge => EventAge - impactTime;
+
+        void ShowBattleEvent(string text, Action next, BattlePose pose = BattlePose.Idle, int actor = HeroActor,
+            int target = HeroActor, int element = 0, Action impact = null)
+        {
+            message = text;
+            eventNext = next;
+            eventImpact = impact;
+            eventActor = actor;
+            eventTarget = target;
+            eventElement = element;
+            battlePose = pose;
+            eventStart = Time.unscaledTime;
+            impactTime = pose == BattlePose.Attack ? ImpactTime : .18f;
+            eventApplied = false;
+            Array.Clear(battleNumbers, 0, battleNumbers.Length);
+        }
+
+        void ApplyBattleImpact()
+        {
+            if (eventApplied) return;
+            eventApplied = true;
+            eventImpact?.Invoke();
+        }
+
+        void AdvanceBattleEvent()
+        {
+            ApplyBattleImpact();
+            Action next = eventNext;
+            eventNext = null;
+            eventImpact = null;
+            next();
+        }
+
+        void ReadyForAction() => message = "Elige una acción para esta ronda.";
+
         bool Boss => room.Template == 19;
         double EscapeChance => .33 / System.Math.Pow(1.5, room.EscapeRound - 1);
         int Glyph => action == 0 ? elements[canvas] : action + 3;
-        int CountAlive() => enemies.FindAll(enemy => enemy.Health > 0).Count;
+        int CountAlive()
+        {
+            int alive = 0;
+            foreach (Enemy enemy in enemies)
+                if (enemy.Health > 0) alive++;
+            return alive;
+        }
         bool Shared => canvasCount == 1 && targets.Count == 2;
         int Cost(int count) => count * 4 - (room.FirstCanvas && run.Has(17) ? 1 : 0);
 
@@ -36,8 +90,14 @@ namespace AtramMag
             round = 1;
             battleAction = 0;
             elementSlot = -1;
+            healingChoice = -1;
+            inventoryOpen = false;
+            defeatParticles?.Clear();
             screen = 3;
-            message = "Elige una acción para esta ronda.";
+            string opening = enemies.Count == 1
+                ? $"{enemies[0].Profile.Name} te está estorbando el camino."
+                : $"{enemies[0].Profile.Name} y {enemies[1].Profile.Name} te están estorbando el camino.";
+            ShowBattleEvent(opening, ReadyForAction);
         }
 
         void StartAction(int choice)
@@ -63,7 +123,8 @@ namespace AtramMag
             penDown = false;
             drawingFinger = -1;
             drawing = true;
-            duration = 7 + (run.Has(14) ? .6f : 0) + (run.Has(15) && room.FirstCanvas ? .3f : 0);
+            message = "";
+            duration = 9 + (run.Has(14) ? .6f : 0) + (run.Has(15) && room.FirstCanvas ? .3f : 0);
             deadline = Time.unscaledTime + duration;
             room.FirstCanvas = false;
         }
@@ -78,33 +139,58 @@ namespace AtramMag
         void FinishCanvas(bool valid, string feedback, int tone)
         {
             speaker.PlayOneShot(tones[tone], .35f);
-            message = feedback;
-            if (valid)
+            drawing = false;
+            if (!valid)
             {
-                if (run.Has(18) && deadline + 2 >= Time.unscaledTime + duration) refund = 1;
-                if (action == 0)
-                {
-                    Hit(targets[canvas], Glyph);
-                    if (Shared) Hit(targets[1], Glyph);
-                }
-                else if (action == 1)
-                {
-                    guard[targets[canvas]] = 5 + run.Level;
-                    if (Shared) guard[targets[1]] = 5 + run.Level;
-                }
-                else
-                {
-                    healing += canvasCount == 2 ? (healLimit + 1) / 2 : healLimit;
-                    room.SilverUsed |= run.Has(13);
-                }
+                ShowBattleEvent(feedback, NextCanvas);
+                return;
             }
 
+            if (run.Has(18) && deadline + 2 >= Time.unscaledTime + duration) refund = 1;
+            if (action == 0)
+            {
+                int element = Glyph;
+                ShowPlayerAttack(targets[canvas], element,
+                    Shared ? () => ShowPlayerAttack(targets[1], element, NextCanvas) : NextCanvas, feedback);
+            }
+            else if (action == 1)
+            {
+                guard[targets[canvas]] = 5 + run.Level;
+                if (Shared) guard[targets[1]] = 5 + run.Level;
+                ShowBattleEvent($"{feedback} {run.hero} se protege con un círculo.", NextCanvas, BattlePose.Defend);
+            }
+            else
+            {
+                healing += canvasCount == 2 ? (healLimit + 1) / 2 : healLimit;
+                room.SilverUsed |= run.Has(13);
+                ShowBattleEvent($"{feedback} El círculo aporta poder de curación.", NextCanvas);
+            }
+        }
+
+        void NextCanvas()
+        {
             if (++canvas < canvasCount) { OpenCanvas(); return; }
-            drawing = false;
             run.Refill(refund);
-            run.Heal(Mathf.Min(healing, healLimit));
+            if (healing > 0)
+            {
+                ShowBattleEvent($"{run.hero} lanza un hechizo de curación.", ResolvePlayerTurn, BattlePose.Heal,
+                    impact: () => HealActor(HeroActor, Mathf.Min(healing, healLimit)));
+                return;
+            }
+            ResolvePlayerTurn();
+        }
+
+        void ResolvePlayerTurn()
+        {
             if (CountAlive() == 0) Victory();
-            else EnemyTurn();
+            else EnemyTurn(0);
+        }
+
+        void ShowPlayerAttack(int slot, int element, Action next, string feedback = "")
+        {
+            string cast = $"{run.hero} lanza {Design.Glyphs[element].ToLowerInvariant()} contra {enemies[slot].Profile.Name}.";
+            ShowBattleEvent(string.IsNullOrEmpty(feedback) ? cast : $"{feedback} {cast}",
+                next, BattlePose.Attack, HeroActor, slot, element, () => Hit(slot, element));
         }
 
         void Hit(int slot, int element)
@@ -116,77 +202,185 @@ namespace AtramMag
             int damage = 12 + 2 * (run.Level - 1) + Mathf.Min(6, bonus);
             bool weak = element == (enemy.Profile.Element + 1) % 4;
             if (weak) damage = damage * 3 / 2;
-            DamageEnemy(enemy, damage);
+            int blocked = Mathf.Min(damage, enemy.Guard);
+            if (blocked > 0) message += $" Su defensa absorbe {blocked}.";
+            DamageEnemy(slot, damage - blocked);
             if (enemy.Health == 0 && weak && run.Has(31)) refund = 1;
         }
 
-        void DamageEnemy(Enemy enemy, int damage)
+        void DamageEnemy(int slot, int damage)
         {
+            Enemy enemy = enemies[slot];
             int before = enemy.Health;
             enemy.Health = Mathf.Max(0, before - damage);
-            if (!Boss || run.floor % 10 < 4 || enemy.Health == 0) return;
+            int lost = before - enemy.Health;
+            if (lost == 0) return;
+            battleNumbers[slot] = -lost;
+            message += $" {enemy.Profile.Name} pierde {lost} PV.";
+            if (enemy.Health == 0)
+            {
+                enemy.DefeatedAt = Time.unscaledTime;
+                EmitDefeatParticles(slot);
+                message += " Ha caído.";
+                return;
+            }
+            if (!Boss || run.floor % 10 < 4) return;
             for (int threshold = 3; threshold > 0; threshold--)
-                if (before * 4 > enemy.Profile.Health * threshold && enemy.Health * 4 <= enemy.Profile.Health * threshold)
-                {
-                    run.Refill(8);
-                    if (threshold == 1) run.Heal(6);
-                    message += " · Fase del jefe: +8 tinta";
-                }
+            {
+                int phase = 1 << threshold;
+                if ((enemy.RewardedPhases & phase) != 0 || before * 4 <= enemy.Profile.Health * threshold ||
+                    enemy.Health * 4 > enemy.Profile.Health * threshold) continue;
+                enemy.RewardedPhases |= phase;
+                int inkBefore = run.ink;
+                run.Refill(8);
+                message += $" Fase del jefe: +{run.ink - inkBefore} de tinta.";
+                if (threshold == 1) HealActor(HeroActor, 6);
+            }
+        }
+
+        void HealActor(int actor, int amount)
+        {
+            int recovered;
+            string name;
+            if (actor == HeroActor)
+            {
+                int before = run.health;
+                run.Heal(amount);
+                recovered = run.health - before;
+                name = run.hero;
+            }
+            else
+            {
+                Enemy enemy = enemies[actor];
+                recovered = Mathf.Min(amount, enemy.Profile.Health - enemy.Health);
+                enemy.Health += recovered;
+                name = enemy.Profile.Name;
+            }
+            if (recovered > 0)
+            {
+                battleNumbers[actor] = recovered;
+                message += $" {name} recupera {recovered} PV.";
+            }
+            else message += $" {name} ya tiene todos sus PV.";
         }
 
         void Flee()
         {
+            if (MiniBoss) return;
             if (random.NextDouble() < EscapeChance)
             {
                 room.EscapeRound++;
-                if (run.Has(20) && !scapularUsed) { scapularUsed = true; run.Heal(4); }
-                hero = entry;
-                if (Near(Dungeon.Center, 32)) hero = new Vector2(380, 309);
-                PlaceEnemies();
-                heroWalking = false;
-                screen = 2;
-                message = "Volviste a la entrada de la sala.";
+                ShowBattleEvent($"{run.hero} logra escapar.", () => BeginBattleTransition(LeaveBattleAfterEscape), impact: () =>
+                {
+                    if (!run.Has(20) || scapularUsed) return;
+                    scapularUsed = true;
+                    HealActor(HeroActor, 4);
+                });
                 return;
             }
-            message = "La huida falló.";
-            System.Array.Clear(guard, 0, guard.Length);
-            EnemyTurn();
+            Array.Clear(guard, 0, guard.Length);
+            ShowBattleEvent("La huida falló.", () => EnemyTurn(0));
         }
 
-        void EnemyTurn()
+        void UseHealingItem()
         {
-            int received = 0;
-            for (int i = 0; i < enemies.Count; i++)
+            if (!run.Has(Adventure.HealingBread)) return;
+            if (run.health >= run.maximum)
             {
-                Enemy enemy = enemies[i];
-                if (enemy.Health == 0) continue;
-                int incoming = Intent(enemy);
-                if (Boss && (run.floor == 5 || run.floor == 8 || run.floor == 25))
-                {
-                    bool firstHalf = !enemy.HalfTriggered && enemy.Health * 2 <= enemy.Profile.Health;
-                    enemy.HalfTriggered |= firstHalf;
-                    enemy.FollowUp = firstHalf && run.floor != 5;
-                }
-                int armored = (incoming * (100 - 5 * Mathf.Min(10, run.Armor)) + 99) / 100;
-                int damage = Mathf.Max(0, armored - guard[i]);
-                if (run.Has(26) && !room.ThornUsed && armored > 0 && guard[i] > 0)
-                {
-                    room.ThornUsed = true;
-                    DamageEnemy(enemy, 3);
-                }
-                if (damage > 0 && run.Has(19) && !room.HoodUsed)
-                {
-                    room.HoodUsed = true;
-                    damage = Mathf.Max(0, damage - 2);
-                }
-                received += damage;
-                run.health = Mathf.Max(0, run.health - damage);
-                if (run.health == 0) { screen = 4; return; }
+                message = "Ya tienes todos tus PV.";
+                return;
             }
-            if (received > 0) { hurtAnimation = Time.unscaledTime + .35f; message += " · -" + received + " PV"; }
+            healingChoice = -1;
+            Array.Clear(guard, 0, guard.Length);
+            ShowBattleEvent($"{run.hero} usa un Pan de Cebada.", ResolvePlayerTurn, BattlePose.Heal,
+                impact: () =>
+                {
+                    run.RemoveRelic(Adventure.HealingBread);
+                    HealActor(HeroActor, Adventure.BreadHealing);
+                });
+        }
+
+        void LeaveBattleAfterEscape()
+        {
+            hero = entry;
+            if (Near(Dungeon.Center, 32)) hero = new Vector2(380, 309);
+            PlaceEnemies();
+            heroWalking = false;
+            screen = 2;
+            message = "Volviste a la entrada de la sala.";
+        }
+
+        void EnemyTurn(int slot)
+        {
+            if (run.health == 0) { BeginBattleTransition(() => screen = 4); return; }
             if (CountAlive() == 0) { Victory(); return; }
-            round++;
-            room.EscapeRound++;
+            while (slot < enemies.Count && enemies[slot].Health == 0) slot++;
+            if (slot == enemies.Count)
+            {
+                round++;
+                room.EscapeRound++;
+                ReadyForAction();
+                return;
+            }
+
+            int actor = slot;
+            Enemy enemy = enemies[actor];
+            Action next = () => EnemyTurn(actor + 1);
+            int incoming = Intent(enemy);
+            enemy.Guard = 0;
+            if (Boss && (run.floor == 5 || run.floor == 8 || run.floor == 25))
+            {
+                bool firstHalf = !enemy.HalfTriggered && enemy.Health * 2 <= enemy.Profile.Health;
+                enemy.HalfTriggered |= firstHalf;
+                enemy.FollowUp = firstHalf && run.floor != 5;
+            }
+
+            string name = enemy.Profile.Name;
+            if (incoming == 0)
+            {
+                ShowBattleEvent($"{name} se prepara.", next);
+                return;
+            }
+
+            // Las preparaciones y los golpes especiales de los jefes siguen su patrón.
+            bool special = Boss && incoming != enemy.Profile.Damage;
+            int choice = special ? 100 : random.Next(100);
+            int support = Mathf.Max(2, incoming / 2);
+            if (choice < 15)
+                ShowBattleEvent($"{name} se defiende.", next, BattlePose.Defend, actor,
+                    impact: () => enemy.Guard = support);
+            else if (choice < 30 && enemy.Health < enemy.Profile.Health)
+                ShowBattleEvent($"{name} intenta curarse.", next, BattlePose.Heal, actor,
+                    impact: () => HealActor(actor, support));
+            else
+            {
+                string element = Design.Glyphs[enemy.Profile.Element].ToLowerInvariant();
+                string strike = special ? $" un golpe especial de {element}" : $" un ataque de {element}";
+                ShowBattleEvent($"{name} lanza{strike}.", next, BattlePose.Attack, actor, HeroActor,
+                    enemy.Profile.Element, () => EnemyAttack(actor, incoming));
+            }
+        }
+
+        void EnemyAttack(int slot, int incoming)
+        {
+            int armored = (incoming * (100 - 5 * Mathf.Min(10, run.Armor)) + 99) / 100;
+            int damage = Mathf.Max(0, armored - guard[slot]);
+            if (run.Has(26) && !room.ThornUsed && armored > 0 && guard[slot] > 0)
+            {
+                room.ThornUsed = true;
+                message += " El Talismán de Zarzas devuelve daño.";
+                DamageEnemy(slot, 3);
+            }
+            if (damage > 0 && run.Has(19) && !room.HoodUsed)
+            {
+                room.HoodUsed = true;
+                damage = Mathf.Max(0, damage - 2);
+            }
+            int lost = Mathf.Min(damage, run.health);
+            run.health -= lost;
+            battleNumbers[HeroActor] = -lost;
+            message += lost > 0 ? $" {run.hero} pierde {lost} PV." : $" {run.hero} bloquea el golpe.";
+            if (run.health == 0) message += $" {run.hero} ha caído.";
         }
 
         void Victory()
@@ -197,9 +391,13 @@ namespace AtramMag
             run.Gain(xp);
             room.Defeated = true;
             room.Chest |= Boss;
-            if (Boss && run.Has(30)) run.Heal(8);
-            screen = 2;
-            message = "Victoria · +" + xp + " XP" + (before == run.Level ? "" : " · Nivel " + run.Level);
+            string result = $"Victoria · +{xp} XP" + (before == run.Level ? "" : $" · Nivel {run.Level}");
+            bool chalice = Boss && run.Has(30);
+            ShowBattleEvent(chalice ? result + ". Se activa el Cáliz de Estaño." : result, () => BeginBattleTransition(() =>
+            {
+                screen = 2;
+                message = result;
+            }), chalice ? BattlePose.Heal : BattlePose.Idle, impact: chalice ? () => HealActor(HeroActor, 8) : null);
         }
 
         int Intent(Enemy enemy)

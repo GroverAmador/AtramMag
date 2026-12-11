@@ -7,7 +7,9 @@ namespace AtramMag
         static readonly Color[] Walls = { new(.09f,.15f,.12f), new(.09f,.15f,.22f), new(.16f,.11f,.13f) };
         static readonly (Texture2D Floor, Texture2D Wall, Texture2D Terrain, Texture2D Relief)[] DungeonArt = new (Texture2D, Texture2D, Texture2D, Texture2D)[3];
         Texture2D wizard, sandwich, chestArt, openChest, inkArt, stairsArt;
-        Texture2D heroSheet, rewardIcons, decorations, doors, ditherMask;
+        Texture2D heroSheet, rewardIcons, decorations, doors, ditherMask, battleBolts;
+        // Cuatro filas de exploración y tres de combate, repetidas como siluetas blancas.
+        const int ActorColorRows = 7, ActorSheetRows = ActorColorRows * 2;
         int ditherLevel = -1;
         readonly Color32[] ditherPixels = new Color32[64];
         static readonly byte[] Bayer8 =
@@ -22,6 +24,9 @@ namespace AtramMag
             42, 26, 38, 22, 41, 25, 37, 21
         };
         readonly Texture2D[,] monsterSheets = new Texture2D[3, 4];
+        const float DefeatFadeTime = .75f;
+        ParticleSystem defeatParticles;
+        readonly ParticleSystem.Particle[] defeatParticleBuffer = new ParticleSystem.Particle[64];
 
         void PrepareArt()
         {
@@ -35,6 +40,7 @@ namespace AtramMag
             rewardIcons = LoadArt("Actors/Recompensas");
             decorations = LoadArt("Dungeon/Decoraciones");
             doors = LoadArt("Dungeon/Puertas");
+            battleBolts = CreateBattleBolts();
             for (int zone = 0; zone < 3; zone++)
                 for (int element = 0; element < 4; element++)
                     monsterSheets[zone, element] = LoadArt($"Actors/Monstruo_{zone}_{element}");
@@ -63,13 +69,177 @@ namespace AtramMag
 
         Texture2D MonsterSheet(int element) => monsterSheets[run.floor / 10, element];
 
-        float RoomVisualTime => InBattleTransition && screen == 2 ? battleTransitionStart : Time.unscaledTime;
+        float RoomVisualTime => EnteringBattle ? battleTransitionStart : Time.unscaledTime;
 
         void DrawActor(Texture2D sheet, Vector2 foot, float size, int facing, bool walking)
         {
             float time = RoomVisualTime;
             int frame = walking ? 2 + (int)(time * 9) % 4 : (int)(time * 2) % 2;
-            DrawCell(new Rect(foot.x - size * .5f, foot.y - size, size, size), sheet, frame, facing, 6, 4);
+            DrawCell(new Rect(foot.x - size * .5f, foot.y - size, size, size), sheet, frame, facing, 6, ActorSheetRows);
+        }
+
+        Vector2 BattleFoot(int actor) => actor == HeroActor ? new Vector2(169, 341) :
+            new Vector2(830, enemies.Count == 1 ? 341 : 255 + actor * 125);
+
+        Vector3 BattleScreenShake()
+        {
+            float age = ImpactAge;
+            if (!ShowingBattleEvent || battleNumbers[HeroActor] >= 0 || age < 0 || age >= .31f)
+                return Vector3.zero;
+            return new Vector3(Mathf.Sin(age * 103) * 10, Mathf.Sin(age * 77) * 6) * (1 - age / .31f);
+        }
+
+        void DrawBattleActors()
+        {
+            DrawBattleActor(HeroActor, heroSheet, 156);
+            for (int i = 0; i < enemies.Count; i++)
+                DrawBattleActor(i, MonsterSheet(enemies[i].Profile.Element), Boss ? 164 : 126);
+            DrawDefeatParticles();
+            if (!ShowingBattleEvent || battlePose != BattlePose.Attack || EventAge < FlightStart || EventAge >= ImpactTime)
+                return;
+
+            Vector2 from = BattleFoot(eventActor) + new Vector2(eventActor == HeroActor ? 42 : -42, -67);
+            Vector2 to = BattleFoot(eventTarget) + new Vector2(0, -54);
+            float progress = (EventAge - FlightStart) / (ImpactTime - FlightStart);
+            Vector2 position = Vector2.Lerp(from, to, progress);
+            float angle = Mathf.Atan2(to.y - from.y, to.x - from.x) * Mathf.Rad2Deg;
+            Matrix4x4 previous = GUI.matrix;
+            GUI.matrix *= Matrix4x4.TRS(position, Quaternion.Euler(0, 0, angle), Vector3.one);
+            DrawCell(new Rect(-35, -31, 70, 62), battleBolts, (int)(EventAge * 22) % 4, eventElement, 4, 4);
+            GUI.matrix = previous;
+        }
+
+        void DrawBattleActor(int actor, Texture2D sheet, float size)
+        {
+            bool player = actor == HeroActor;
+            float age = ImpactAge;
+            int number = ShowingBattleEvent ? battleNumbers[actor] : 0;
+            bool reacting = number != 0 && age >= 0 && age < ReactionTime;
+            bool hit = reacting && number < 0;
+            bool defeated = !player && enemies[actor].Health == 0;
+            float defeatAge = defeated ? Time.unscaledTime - enemies[actor].DefeatedAt : 0;
+            if (defeated && defeatAge >= DefeatFadeTime) return;
+
+            Vector2 foot = BattleFoot(actor);
+            float actionAge = EventAge;
+            int facing = player ? 2 : 1;
+            int row = facing;
+            int column = (int)(Time.unscaledTime * 2) % 2;
+            if (ShowingBattleEvent && eventActor == actor && battlePose != BattlePose.Idle && actionAge < .52f)
+            {
+                row = 3 + (int)battlePose;
+                column = Mathf.Min(2, (int)(actionAge / .17f)) + (player ? 0 : 3);
+            }
+
+            Vector2 recoil = hit && age < .33f
+                ? new Vector2(Mathf.Sin(age * 112) * 10 * (1 - age / .33f), 0)
+                : Vector2.zero;
+            if ((hit && age < .16f) || (defeated && defeatAge < .16f)) row += ActorColorRows;
+            float dissolve = defeated ? Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.1f, DefeatFadeTime, defeatAge)) : 0;
+            float actorSize = size * (1 - .22f * dissolve);
+            Color previous = GUI.color;
+            Fill(new Rect(foot.x - size * .26f, foot.y - 12, size * .52f, 8), new Color(0, 0, 0, .45f * (1 - dissolve)));
+            GUI.color = new Color(previous.r, previous.g, previous.b, previous.a * (1 - dissolve));
+            DrawCell(new Rect(foot.x - actorSize * .5f + recoil.x, foot.y + 12 * dissolve - actorSize, actorSize, actorSize),
+                sheet, column, row, 6, ActorSheetRows);
+            GUI.color = previous;
+
+            if (!reacting) return;
+            if (hit && !player)
+            {
+                Enemy enemy = enemies[actor];
+                Fill(new Rect(foot.x - 47, foot.y + 3, 94, 8), Background);
+                Fill(new Rect(foot.x - 45, foot.y + 5, 90f * enemy.Health / enemy.Profile.Health, 4), Elements[0]);
+            }
+            float progress = age / ReactionTime;
+            float textY = foot.y - size * .83f - 27 * progress;
+            GUI.color = new Color(1, 1, 1, 1 - Mathf.InverseLerp(.68f, 1, progress));
+            if (damageNumberStyle == null)
+            {
+                damageNumberStyle = new GUIStyle(combatOption);
+                healNumberStyle = new GUIStyle(combatOption) { normal = { textColor = Elements[3] } };
+            }
+            Text(foot.x - 38, textY, 76, number > 0 ? $"+{number}" : number.ToString(),
+                number > 0 ? healNumberStyle : damageNumberStyle, 30);
+            GUI.color = previous;
+        }
+
+        GUIStyle damageNumberStyle, healNumberStyle;
+
+        void EmitDefeatParticles(int actor)
+        {
+            if (defeatParticles == null)
+            {
+                var effects = new GameObject("Partículas de derrota");
+                effects.transform.SetParent(transform, false);
+                defeatParticles = effects.AddComponent<ParticleSystem>();
+                defeatParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                var settings = defeatParticles.main;
+                settings.useUnscaledTime = true;
+                settings.cullingMode = ParticleSystemCullingMode.AlwaysSimulate;
+                settings.gravityModifier = 8;
+                settings.maxParticles = defeatParticleBuffer.Length;
+                var emission = defeatParticles.emission;
+                emission.enabled = false;
+                // El sistema simula las partículas. IMGUI las dibuja encima de la arena.
+                effects.GetComponent<ParticleSystemRenderer>().enabled = false;
+                defeatParticles.Play();
+            }
+
+            Vector2 foot = BattleFoot(actor);
+            Color color = Elements[enemies[actor].Profile.Element];
+            for (int i = 0; i < 24; i++)
+            {
+                var particle = new ParticleSystem.EmitParams
+                {
+                    position = new Vector3(foot.x + Random.Range(-20f, 20f), -foot.y + Random.Range(32f, 77f), 0),
+                    velocity = new Vector3(Random.Range(-85f, 85f), Random.Range(20f, 145f), 0),
+                    startColor = Color.Lerp(color, Cream, Random.value),
+                    startLifetime = Random.Range(.32f, .86f),
+                    startSize = Random.Range(3f, 8f)
+                };
+                defeatParticles.Emit(particle, 1);
+            }
+        }
+
+        void DrawDefeatParticles()
+        {
+            if (defeatParticles == null || Event.current.type != EventType.Repaint) return;
+            int count = defeatParticles.GetParticles(defeatParticleBuffer);
+            for (int i = 0; i < count; i++)
+            {
+                ParticleSystem.Particle particle = defeatParticleBuffer[i];
+                float life = particle.remainingLifetime / particle.startLifetime;
+                float size = particle.startSize * Mathf.Lerp(.35f, 1, life);
+                Color color = particle.startColor;
+                color.a *= Mathf.Clamp01(life * 3);
+                Fill(new Rect(particle.position.x - size * .5f, -particle.position.y - size * .5f, size, size), color);
+            }
+        }
+
+        static Texture2D CreateBattleBolts()
+        {
+            const int cell = 16;
+            Texture2D atlas = new(cell * 4, cell * 4, TextureFormat.RGBA32, false)
+                { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            var pixels = new Color32[atlas.width * atlas.height];
+            for (int element = 0; element < 4; element++)
+                for (int frame = 0; frame < 4; frame++)
+                    for (int x = 1; x < 15; x++)
+                    {
+                        float wave = Mathf.Sin(x * .74f - frame * 1.25f);
+                        int center = 8 + Mathf.RoundToInt(wave * (element == 2 ? .6f : 1.6f) * (14 - x) / 13f);
+                        int radius = x > 11 ? 14 - x : Mathf.Min(3, (x + frame % 2) / 4);
+                        for (int y = center - radius; y <= center + radius; y++)
+                        {
+                            bool core = Mathf.Abs(y - center) < radius && x > 6;
+                            int index = ((3 - element) * cell + y) * atlas.width + frame * cell + x;
+                            pixels[index] = core ? Cream : Elements[element];
+                        }
+                    }
+            atlas.SetPixels32(pixels);
+            atlas.Apply();
+            return atlas;
         }
 
         void DrawRewardIcon(Rect rect, int id)
@@ -99,25 +269,83 @@ namespace AtramMag
             DrawMaterial(FullFrame, art.Wall);
             Fill(FullFrame, new Color(.015f, .018f, .025f, .87f));
             Matrix4x4 previous = GUI.matrix;
-            GUI.matrix = previous * Matrix4x4.TRS(RoomViewCenter - RoomAnchor * WorldScale, Quaternion.identity,
+            Vector2 slideOffset = InRoomSlide ? RoomOffset(roomSlideSide) : Vector2.zero;
+            float progress = InRoomSlide ? Mathf.SmoothStep(0, 1, (Time.unscaledTime - roomSlideStart) / RoomSlideDuration) : 0;
+            Vector2 cameraCenter = RoomAnchor + slideOffset * progress;
+            GUI.matrix = previous * Matrix4x4.TRS(RoomViewCenter - cameraCenter * WorldScale, Quaternion.identity,
                 new Vector3(WorldScale, WorldScale, 1));
+            Matrix4x4 world = GUI.matrix;
+            DrawRoomCorridors(room, zone);
+            Room destination = InRoomSlide ? room.Doors[roomSlideSide] : null;
+            if (destination != null)
+            {
+                GUI.matrix = world * Matrix4x4.Translate(slideOffset);
+                DrawRoomCorridors(destination, zone, OppositeDoor(roomSlideSide));
+                GUI.matrix = world;
+            }
+            DrawRoomContents(room, zone);
+            if (destination != null)
+            {
+                GUI.matrix = world * Matrix4x4.Translate(slideOffset);
+                DrawRoomContents(destination, zone);
+                GUI.matrix = world;
+            }
+            DrawExploringHero(InRoomSlide ? RoomSlideHeroPosition(progress) : hero);
+            GUI.matrix = previous;
+        }
+
+        Vector2 RoomSlideHeroPosition(float progress)
+        {
+            Vector2 exit = Dungeon.Doors[roomSlideSide];
+            Vector2 offset = RoomOffset(roomSlideSide);
+            Vector2 entrance = offset + Dungeon.Doors[OppositeDoor(roomSlideSide)];
+            Vector2 arrival = offset + DoorArrival(roomSlideSide);
+            float toExit = Vector2.Distance(roomSlideOrigin, exit);
+            float throughHall = Vector2.Distance(exit, entrance);
+            float travel = (toExit + throughHall + Vector2.Distance(entrance, arrival)) * progress;
+            if (travel <= toExit) return Vector2.MoveTowards(roomSlideOrigin, exit, travel);
+            if (travel <= toExit + throughHall) return Vector2.MoveTowards(exit, entrance, travel - toExit);
+            return Vector2.MoveTowards(entrance, arrival, travel - toExit - throughHall);
+        }
+
+        void DrawRoomCorridors(Room shown, int zone, int skipSide = -1)
+        {
+            const float halfWidth = 24;
+            for (int side = 0; side < shown.Doors.Length; side++)
+            {
+                if (side == skipSide || shown.Doors[side] == null) continue;
+                Vector2 exit = Dungeon.Doors[side];
+                Vector2 entrance = RoomOffset(side) + Dungeon.Doors[OppositeDoor(side)];
+                Rect passage = side % 2 == 0
+                    ? Rect.MinMaxRect(exit.x - halfWidth, Mathf.Min(exit.y, entrance.y), exit.x + halfWidth, Mathf.Max(exit.y, entrance.y))
+                    : Rect.MinMaxRect(Mathf.Min(exit.x, entrance.x), exit.y - halfWidth, Mathf.Max(exit.x, entrance.x), exit.y + halfWidth);
+                Rect edges = Rect.MinMaxRect(passage.xMin - 8, passage.yMin - 8, passage.xMax + 8, passage.yMax + 8);
+                Fill(edges, Walls[zone]);
+                DrawMaterial(edges, DungeonArt[zone].Wall);
+                DrawTiles(passage, zone);
+            }
+        }
+
+        void DrawRoomContents(Room shown, int zone)
+        {
+            var art = DungeonArt[zone];
             Rect area = new(25, 44, 711, 374);
             Fill(area, Walls[zone]);
             DrawMaterial(new Rect(25, 44, 711, 337), art.Wall);
             DrawTiles(new Rect(43, 60, 674, 309), zone);
-            if (room.Template is 13 or 19)
+            if (shown.Template is 13 or 19)
                 GUI.DrawTexture(new Rect(348, 178, 64, 64), art.Relief);
-            for (int i = 0; i < room.Obstacles.Count; i++)
+            for (int i = 0; i < shown.Obstacles.Count; i++)
             {
-                Rect obstacle = room.Obstacles[i];
-                bool terrain = room.Template is 6 or 10 or 17;
+                Rect obstacle = shown.Obstacles[i];
+                bool terrain = shown.Template is 6 or 10 or 17;
                 if (terrain || obstacle.width > 60 || obstacle.height > 76)
                 {
                     Fill(new Rect(obstacle.x + 4, obstacle.y + 5, obstacle.width, obstacle.height), new Color(0, 0, 0, .35f));
                     DrawMaterial(obstacle, terrain ? art.Terrain : art.Wall);
                 }
                 if (!terrain)
-                    DrawDecoration(obstacle.center, Mathf.Min(56, Mathf.Max(obstacle.width, obstacle.height)), (room.Template + i) % 4, zone);
+                    DrawDecoration(obstacle.center, Mathf.Min(56, Mathf.Max(obstacle.width, obstacle.height)), (shown.Template + i) % 4, zone);
             }
             DrawDecoration(new Vector2(68, 65), 46, 0, zone);
             DrawDecoration(new Vector2(693, 65), 46, 1, zone);
@@ -125,35 +353,48 @@ namespace AtramMag
             DrawDecoration(new Vector2(692, 367), 42, 3, zone);
             for (int i = 0; i < 4; i++)
             {
-                if (room.Doors[i] == null) continue;
+                if (shown.Doors[i] == null) continue;
+                Rect threshold = i switch
+                {
+                    0 => new Rect(356, 44, 48, 29),
+                    1 => new Rect(704, 186, 32, 48),
+                    2 => new Rect(356, 353, 48, 65),
+                    _ => new Rect(25, 186, 30, 48)
+                };
+                DrawTiles(threshold, zone);
                 DrawDoor(i, zone);
             }
 
-            if (room.Template == 0) DrawSprite(inkArt, Inkstand + Vector2.up * 10, 3);
-            if (room.Chest)
+            if (shown.Template == 0) DrawSprite(inkArt, Inkstand + Vector2.up * 10, 3);
+            if (shown.Chest)
             {
-                float opening = room.Opened ? Mathf.Clamp01((chestAnimation - RoomVisualTime) / .4f) * 8 : 0;
-                DrawSprite(room.Opened ? openChest : chestArt, Chest + Vector2.up * (9 - opening), 3);
+                float opening = shown == room && shown.Opened ? Mathf.Clamp01((chestAnimation - RoomVisualTime) / .4f) * 8 : 0;
+                DrawSprite(shown.Opened ? openChest : chestArt, Room.ChestPosition + Vector2.up * (9 - opening), 3);
             }
-            if (room.Template == 19)
+            if (shown.Template == 19)
             {
                 DrawSprite(stairsArt, Stairs + Vector2.up * 13, 3);
-                if (!room.Defeated) Fill(new Rect(Stairs.x - 22, Stairs.y - 4, 44, 5), Elements[0]);
+                if (!shown.Defeated) Fill(new Rect(Stairs.x - 22, Stairs.y - 4, 44, 5), Elements[0]);
             }
-            if (!room.Defeated)
-                for (int i = 0; i < room.Enemies.Length; i++)
+            if (!shown.Defeated)
+                for (int i = 0; i < shown.Enemies.Length; i++)
                 {
-                    DrawActor(MonsterSheet(room.Enemies[i].Element), enemyPositions[i] + Vector2.down * 9,
-                        room.Template == 19 ? 65 : 43, enemyFacing[i], enemyWalking[i]);
+                    bool current = shown == room;
+                    Vector2 position = current ? enemyPositions[i] : EnemySpawn(shown, i);
+                    DrawActor(MonsterSheet(shown.Enemies[i].Element), position + Vector2.down * 9,
+                        shown.Template == 19 ? 65 : 43, current ? enemyFacing[i] : 0, current && !InRoomSlide && enemyWalking[i]);
                 }
+        }
+
+        void DrawExploringHero(Vector2 position)
+        {
             Color shadow = new(0, 0, 0, .38f);
-            Fill(new Rect(hero.x - 8, hero.y - 5, 16, 5), shadow);
-            Fill(new Rect(hero.x - 11, hero.y - 4, 3, 3), shadow);
-            Fill(new Rect(hero.x + 8, hero.y - 4, 3, 3), shadow);
+            Fill(new Rect(position.x - 8, position.y - 5, 16, 5), shadow);
+            Fill(new Rect(position.x - 11, position.y - 4, 3, 3), shadow);
+            Fill(new Rect(position.x + 8, position.y - 4, 3, 3), shadow);
             // Los fotogramas reservan tres píxeles transparentes debajo de las botas.
             const float heroSize = 54;
-            DrawActor(heroSheet, hero + Vector2.down * (heroSize * 3 / 48), heroSize, heroFacing, heroWalking);
-            GUI.matrix = previous;
+            DrawActor(heroSheet, position + Vector2.down * (heroSize * 3 / 48), heroSize, heroFacing, heroWalking || InRoomSlide);
         }
 
         void DrawDecoration(Vector2 center, float size, int prop, int zone) =>
@@ -180,8 +421,8 @@ namespace AtramMag
         {
             if (Event.current.type != EventType.Repaint) return;
             float elapsed = Time.unscaledTime - battleTransitionStart;
-            float coverage = screen == 2 ? (elapsed - BattlePause) / BattleCover :
-                1 - (elapsed - BattleSwitch) / BattleReveal;
+            float coverage = battleTransitionSwitch != null ? (elapsed - battleTransitionPause) / BattleCover :
+                1 - elapsed / BattleReveal;
             int level = Mathf.Clamp(Mathf.CeilToInt(coverage * 64), 0, 64);
             if (level == 0) return;
             if (ditherMask == null)
