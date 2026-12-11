@@ -1,0 +1,94 @@
+﻿Musgo	Semilla abrasada	Fuego	16	5	6
+Musgo	Sapo de rocío	Agua	18	5	6
+Musgo	Bulbo guardián	Tierra	21	6	7
+Musgo	Polilla del seto	Viento	17	6	6
+Manantiales	Anguila de cobre	Fuego	29	8	8
+Manantiales	Ninfa del canal	Agua	32	8	9
+Manantiales	Cangrejo de pizarra	Tierra	35	9	10
+Manantiales	Libélula de bóveda	Viento	28	8	8
+Ceniza	Lagarto de brasa	Fuego	40	11	11
+Ceniza	Salamandra de vapor	Agua	43	12	12
+Ceniza	Escarabajo de basalto	Tierra	46	12	13
+Ceniza	Murciélago de hollín	Viento	39	11	11
+Musgo	1	Raíz de la Potera	Mini	Tierra	33	7	14	Embiste cada tercera ronda por +2.
+Musgo	2	Polilla del Campanario	Mini	Viento	37	7	15	La primera ronda prepara un ataque y queda libre de daño.
+Musgo	3	Sapo del Aljibe	Mini	Agua	41	8	16	Alterna golpes normales y golpes −2.
+Musgo	4	Zarza en Llamas	Mini	Fuego	45	8	17	Una vez por combate se prepara y luego golpea por +3.
+Musgo	5	Ciervo del Espino	Grande	Tierra	65	9	28	Cada tercera ronda se prepara. La siguiente golpea por +4.
+Musgo	6	Hiedra del Claustro	Mini	Tierra	54	9	19	Al perder media vida se toma una ronda de pausa.
+Musgo	7	Reina del Rocío	Mini	Agua	58	9	20	Su primer golpe inflige −3 y el siguiente +2.
+Musgo	8	Halcón de Ramas	Mini	Viento	62	10	21	Golpea por +2 en las rondas pares.
+Musgo	9	Sauco Incandescente	Mini	Fuego	66	10	22	Al cruzar media vida prepara un golpe de +4.
+Musgo	10	Abadesa del Musgo	Grande	Tierra	88	11	40	Ciclo de tres rondas con golpe normal, preparación y golpe de +5.
+Manantiales	1	Anguila del Depósito	Mini	Fuego	60	10	21	Cada tercer golpe hace +2.
+Manantiales	2	Custodio de la Fuente	Mini	Agua	64	10	22	El primer golpe hace −3.
+Manantiales	3	Cangrejo de las Losas	Mini	Tierra	69	11	23	Se prepara en la primera ronda y golpea por +3 en la segunda.
+Manantiales	4	Libélula de las Esclusas	Mini	Viento	72	11	24	La tercera ronda hace +3, una vez por combate.
+Manantiales	5	Madre del Manantial	Grande	Agua	95	12	37	Repite golpe normal, preparación y golpe de +5.
+Manantiales	6	Alfarero Sumergido	Mini	Tierra	78	12	25	Ataca por −2 en rondas impares.
+Manantiales	7	Lucio de la Caldera	Mini	Fuego	82	12	26	Bajo media vida golpea por +2.
+Manantiales	8	Cántaro Silbante	Mini	Viento	87	12	27	Se prepara en la tercera ronda y golpea por +4 en la cuarta.
+Manantiales	9	Doncella del Agua Negra	Mini	Agua	91	13	28	Alterna golpes −2 y +2.
+Manantiales	10	Sierpe de las Siete Fuentes	Grande	Agua	125	14	52	Repite golpe normal, golpe −3, preparación y golpe +6.
+Ceniza	1	Centinela de Pómez	Mini	Tierra	88	13	28	Su primer golpe hace −4.
+Ceniza	2	Murciélago del Cráter	Mini	Viento	93	13	29	Se prepara cada tercera ronda y sigue con +4.
+Ceniza	3	Brasa Peregrina	Mini	Fuego	97	14	30	Bajo media vida golpea por +2.
+Ceniza	4	Lagarto de Vapor	Mini	Agua	102	14	31	Alterna golpes normales y golpes −3.
+Ceniza	5	Toro de la Fragua	Grande	Fuego	130	15	47	Repite golpe normal, preparación y embestida de +6.
+Ceniza	6	Reclusa de Obsidiana	Mini	Tierra	109	15	32	Al perder media vida prepara un golpe de +4.
+Ceniza	7	Doliente de Ceniza	Mini	Viento	114	15	33	Golpea por +3 en rondas pares.
+Ceniza	8	Guardiana del Vapor	Mini	Agua	119	16	34	Repite golpe −2, golpe normal y golpe +3.
+Ceniza	9	Herrero Calcinado	Mini	Fuego	125	16	35	El primer golpe hace +3 y el segundo −3.
+Ceniza	10	Corazón de la Caldera	Grande	Fuego	166	17	65	Repite golpe normal, golpe −3, preparación y golpe +7. Bajo media vida el remate sube a +8.
+1	Umbral	Sencilla	Entrada con nicho de tintero.
+2	Pasillo de arcos	Sencilla	Corredor ancho con dos pasos enfrentados.
+3	Patio quebrado	Sencilla	Área central con escombros laterales.
+4	Bifurcación	Sencilla	Paso en T con marcas talladas en los accesos.
+5	Cruce de pilares	Sencilla	Cruce con cuatro pilares y centro despejado.
+6	Galería estrecha	Sencilla	Pasillo con un ensanche para esquivar.
+7	Pozo seco	Sencilla	Anillo transitable alrededor de un pozo.
+8	Celdas abiertas	Sencilla	Pasillo con tres nichos laterales.
+9	Almacén vacío	Sencilla	Cuarto amplio con cajas pegadas a las paredes.
+10	Cámara de guardia	Sencilla	Suelo abierto y bordes de piedra rota.
+11	Puente interior	Sencilla	Dos plataformas unidas por una pasarela.
+12	Paseo de columnas	Sencilla	Dos filas de columnas con pasos laterales.
+13	Recodo	Sencilla	Cámara en L con el ángulo iluminado.
+14	Antesala	Sencilla	Vestíbulo que marca el acceso al jefe.
+15	Sacristía	Botín	Cofre potencial sobre tarima junto a estantes.
+16	Cámara de ofrendas	Botín	Pedestal central rodeado de velas.
+17	Tesoro en ruinas	Botín	Dos niveles visuales conectados por rampa.
+18	Jardín de piedra	Botín	Cuatro jardineras rodean el lugar del cofre.
+19	Gabinete de escriba	Botín	Escritorio, pergaminos y un nicho para el cofre.
+20	Santuario del piso	Jefe	Arena del encuentro y escaleras tras el altar.
+1	Pluma de Doble Punta	Rara	Un solo lienzo aplica el mismo círculo a ambos puestos de una pareja. Cuesta lo mismo que un lienzo individual. En ataque usa el mismo elemento contra ambos. En defensa cubre ambos golpes. En curación aplica el valor completo una vez. Un fallo pierde toda la acción.
+2	Sello de Cera Arcana	Rara	Al recogerlo se elige uno de los seis círculos. Tiene tres cargas para toda la aventura. Cada carga completa automáticamente un lienzo de ese tipo, con su coste normal de tinta.
+3	Cota de Lino Rúnica	Común	+1 de armadura.
+4	Broche de Hierro	Común	+1 de armadura.
+5	Brazal de Obsidiana	Rara	+2 de armadura.
+6	Colgante de Savia	Común	+6 PV máximos y actuales al recogerlo.
+7	Corazón de Pómez	Rara	+10 PV máximos y actuales al recogerlo.
+8	Aguja de Brasa	Común	+2 de daño al atacar con fuego.
+9	Perla de Remanso	Común	+2 de daño al atacar con agua.
+10	Huso de Céfiro	Común	+2 de daño al atacar con viento.
+11	Anillo de Sílex	Común	+2 de daño al atacar con tierra.
+12	Vial de Caléndula	Común	+2 PV a la curación máxima de la acción.
+13	Hilo de Plata	Común	El primer círculo válido de curación de cada combate suma 3 PV al límite de esa curación.
+14	Péndulo de Arena	Rara	+0,6 segundos por lienzo.
+15	Guante de Escriba	Común	+0,3 segundos en el primer lienzo de cada combate.
+16	Tintero de Bolsillo	Común	Los sacos de tinta reponen 5 puntos extra.
+17	Pluma de Junco	Común	El primer lienzo de cada combate cuesta 1 punto menos.
+18	Papel de Arroz	Común	Si se valida un lienzo en sus primeros 2 segundos, devuelve 1 punto de tinta, una vez por ronda.
+19	Capucha del Peregrino	Común	El primer golpe que cause daño en cada combate se reduce en 2 tras la mitigación.
+20	Escapulario del Vado	Común	Recupera 4 PV al salir de un combate mediante huida. Una vez por piso.
+21	Mapa de Cobre	Común	Marca en el mapa la sala del jefe y las salas de botín vecinas al entrar al piso.
+22	Lámpara de Luciérnagas	Común	Revela si las salas de botín adyacentes tienen un cofre.
+23	Llave del Sepulturero	Rara	Una sala de botín vacía del piso pasa a tener cofre. Se activa al entrar a la sala y funciona una vez por piso.
+24	Frasco de Rocío	Común	Recupera 5 PV al usar por primera vez el tintero de un piso.
+25	Pan de Cebada	Común	Consumible de efecto inmediato que restaura 12 PV.
+26	Talismán de Zarzas	Rara	La primera vez por combate que un círculo de defensa absorba al menos 1 punto, inflige 3 de daño al atacante.
+27	Piedra de Afilar Runas	Común	+2 de daño al primer ataque válido de cada combate.
+28	Botas del Claustro	Común	Aumentan un 10 % la velocidad de exploración.
+29	Medallón del Vigía	Común	Al entrar a una habitación con enemigos, revela su composición antes del contacto.
+30	Cáliz de Estaño	Rara	Al vencer a un jefe, recupera 8 PV.
+31	Espuela de Vidrio	Común	Si un ataque válido explota una debilidad y derrota al objetivo, devuelve 1 punto de tinta, una vez por ronda.
+32	Roseta de Nácar	Rara	+3 de daño en la primera ronda contra un jefe.

@@ -1,5 +1,0 @@
-﻿<Solution>
-  <Project Path="AtramMag.Runtime.csproj" />
-  <Project Path="AtramMag.Editor.csproj" />
-  <Project Path="AtramMag.Tests.EditMode.csproj" />
-</Solution>
