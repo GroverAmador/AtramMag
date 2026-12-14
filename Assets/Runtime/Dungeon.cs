@@ -124,12 +124,14 @@ namespace AtramMag
     {
         internal static readonly Vector2 ChestPosition = new(380, 279);
         static readonly Rect ChestCollision = new(ChestPosition.x - 21, ChestPosition.y - 7, 42, 22);
+        internal bool TouchingChest(Vector2 feet) => Chest &&
+            feet.x >= ChestCollision.xMin - 9 && feet.x <= ChestCollision.xMax + 9 &&
+            feet.y >= ChestCollision.yMin - 9 && feet.y <= ChestCollision.yMax + 9;
         internal readonly int Template;
         internal readonly Vector2Int Position;
         internal readonly Room[] Doors = new Room[4];
         internal readonly List<Rect> Obstacles = new();
         internal Design.Profile[] Enemies = Array.Empty<Design.Profile>();
-        internal bool[] Pursuers = Array.Empty<bool>();
         internal bool Visited, Chest, Opened, Defeated, Main;
         internal int EscapeRound = 1, ChestRelic = -1;
         internal bool FirstCanvas = true, SilverUsed, HoodUsed, ThornUsed, SharpenUsed;
@@ -170,14 +172,74 @@ namespace AtramMag
             Add(x, 420 - y - h, w, h); Add(760 - x - w, 420 - y - h, w, h);
         }
 
+        const float Clearance = 8;
+
         internal bool Walkable(Vector2 point)
         {
             if (point.x < 46 || point.x > 714 || point.y < 61 || point.y > 366) return false;
             if (Chest && ChestCollision.Contains(point)) return false;
             foreach (Rect obstacle in Obstacles)
-                if (point.x > obstacle.xMin - 8 && point.x < obstacle.xMax + 8 &&
-                    point.y > obstacle.yMin - 8 && point.y < obstacle.yMax + 8) return false;
+                if (point.x > obstacle.xMin - Clearance && point.x < obstacle.xMax + Clearance &&
+                    point.y > obstacle.yMin - Clearance && point.y < obstacle.yMax + Clearance) return false;
             return true;
+        }
+
+        // Test the segment against the same expanded rectangles used for movement.
+        bool ClearPath(Vector2 a, Vector2 b)
+        {
+            Vector2 delta = b - a;
+            Vector2 normal = new(-delta.y, delta.x);
+            foreach (Rect rect in Obstacles)
+            {
+                if (Mathf.Max(a.x, b.x) <= rect.xMin - Clearance || Mathf.Min(a.x, b.x) >= rect.xMax + Clearance ||
+                    Mathf.Max(a.y, b.y) <= rect.yMin - Clearance || Mathf.Min(a.y, b.y) >= rect.yMax + Clearance) continue;
+                float extent = Mathf.Abs(normal.x) * (rect.width * .5f + Clearance) +
+                               Mathf.Abs(normal.y) * (rect.height * .5f + Clearance);
+                if (Mathf.Abs(Vector2.Dot(normal, rect.center - a)) < extent) return false;
+            }
+            return true;
+        }
+
+        internal Vector2 PursuitTarget(Vector2 enemy, Vector2 hero)
+        {
+            if (ClearPath(enemy, hero)) return hero;
+
+            // Search backwards from the hero through visible obstacle corners.
+            int capacity = Obstacles.Count * 4 + 1;
+            Span<Vector2> points = stackalloc Vector2[capacity];
+            Span<float> costs = stackalloc float[capacity];
+            int count = 0;
+            foreach (Rect rect in Obstacles)
+                for (int i = 0; i < 4; i++)
+                {
+                    Vector2 corner = new((i & 1) == 0 ? rect.xMin - Clearance : rect.xMax + Clearance,
+                        i < 2 ? rect.yMin - Clearance : rect.yMax + Clearance);
+                    if (Walkable(corner)) points[count++] = corner;
+                }
+            int goal = count;
+            points[count++] = enemy;
+            costs.Fill(float.PositiveInfinity);
+            Vector2 current = hero, target = hero;
+            float distance = 0;
+            while (true)
+            {
+                int best = -1;
+                for (int i = 0; i < count; i++)
+                {
+                    if (costs[i] < 0) continue;
+                    float candidate = distance + Vector2.Distance(current, points[i]);
+                    if (candidate < costs[i] && ClearPath(current, points[i]))
+                    {
+                        costs[i] = candidate;
+                        if (i == goal) target = current;
+                    }
+                    if (costs[i] < (best < 0 ? float.PositiveInfinity : costs[best])) best = i;
+                }
+                if (best < 0 || best == goal) return target;
+                current = points[best];
+                distance = costs[best];
+                costs[best] = -1;
+            }
         }
     }
 
@@ -232,6 +294,10 @@ namespace AtramMag
                             (next.Template < 13 || next.Template is > 13 and < 19 || room.Main && next.Main))
                             room.Doors[d] = next;
 
+                if (save.floor < 10)
+                    foreach (Room site in Rooms)
+                        if (site.Template is not (6 or 10 or 17))
+                            site.Obstacles.RemoveAll(rect => rect.width <= 60 && rect.height <= 76);
                 if (Validate()) break;
                 if (attempt == 15) throw new InvalidOperationException("La disposición de respaldo no es transitable.");
             }
@@ -240,22 +306,20 @@ namespace AtramMag
             foreach (Room room in Rooms)
             {
                 if (!room.Main && room.Template < 13) branches.Add(room);
-                if (room.Template is >= 14 and <= 18) room.Chest = random.NextDouble() < .75;
+                if (room.Template is >= 14 and <= 18) room.Chest = random.NextDouble() < .90;
             }
             Room[] sites = branches.ToArray();
             Shuffle(sites, random, sites.Length);
             int zone = save.floor / 10;
-            for (int i = 0; i < 5; i++)
+            const int guaranteedEncounters = 6;
+            const double extraEncounterChance = .75;
+            for (int i = 0; i < sites.Length; i++)
             {
+                if (i >= guaranteedEncounters && random.NextDouble() >= extraEncounterChance) continue;
                 var enemies = new Design.Profile[save.floor != 0 && i == 4 ? 2 : 1];
-                var pursuers = new bool[enemies.Length];
                 for (int j = 0; j < enemies.Length; j++)
-                {
                     enemies[j] = design.Enemies[zone * 4 + random.Next(4)];
-                    pursuers[j] = random.NextDouble() < .80;
-                }
                 sites[i].Enemies = enemies;
-                sites[i].Pursuers = pursuers;
             }
             Room sanctuary = Rooms[19];
             sanctuary.Defeated = save.absent;

@@ -10,7 +10,9 @@ namespace AtramMag
         static readonly Color Cream = new(.96f,.9f,.76f), Soft = new(.68f,.71f,.77f), Gold = new(1f,.74f,.43f);
         static readonly Color[] Elements = { new(1,.44f,.29f), new(.36f,.77f,1), new(.82f,.68f,.43f), new(.53f,.92f,.64f) };
         static readonly Rect CanvasRect = new(329, 114, 342, 314);
-        const int SaveSlotsScreen = 6, NameAdventureScreen = 7;
+        const int SaveSlotsScreen = 6, NameAdventureScreen = 7, ControlsScreen = 8;
+        int menuSelection;
+        GUIStyle menuTitle, menuAction, keyLabel;
         readonly Adventure[] slotPreviews = new Adventure[SlotCount];
         int pendingSlot;
         GUIStyle title, small, body, button, centered, textInput, combatOption, selectedCombatOption, objectiveStyle;
@@ -41,6 +43,7 @@ namespace AtramMag
                 case 5: Story(true); break;
                 case SaveSlotsScreen: SaveSlots(); break;
                 case NameAdventureScreen: NameAdventure(); break;
+                case ControlsScreen: Controls(); break;
             }
             if (InBattleTransition) DrawBattleTransition();
             GUI.matrix = before;
@@ -58,6 +61,9 @@ namespace AtramMag
             centered = new GUIStyle(body) { alignment = TextAnchor.MiddleCenter };
             combatOption = new GUIStyle(centered) { font = bold, fontSize = 22 };
             selectedCombatOption = new GUIStyle(combatOption) { normal = { textColor = Gold } };
+            menuTitle = new GUIStyle(objectiveStyle) { fontSize = 72, wordWrap = false, normal = { textColor = Gold } };
+            menuAction = new GUIStyle(combatOption) { normal = { textColor = Background } };
+            keyLabel = new GUIStyle(centered) { font = bold, normal = { textColor = Gold } };
             button = new GUIStyle(GUI.skin.button) { font = regular, fontSize = 15, wordWrap = true, normal = { textColor = Cream } };
             textInput = new GUIStyle(GUI.skin.textField) { font = regular, fontSize = 20, alignment = TextAnchor.MiddleCenter };
         }
@@ -84,10 +90,89 @@ namespace AtramMag
 
         void Menu()
         {
-            DrawTiles(FullFrame, 0);
-            DrawActor(heroSheet, new Vector2(500, 102), 96, 0, false);
-            Card("AtramMag", "Tres mazmorras separan a la hechicera de la salida.");
-            if (Button(340, 320, 320, "Partidas guardadas")) OpenSaveSlots();
+            GUI.DrawTexture(FullFrame, menuBackground, ScaleMode.ScaleAndCrop);
+            Text(12, 95, 386, "AtramMag", menuTitle, 100);
+            Fill(new Rect(77, 203, 118, 2), Gold);
+            Fill(new Rect(201, 200, 8, 8), Gold);
+            Fill(new Rect(215, 203, 118, 2), Gold);
+            MenuOption(0, "Jugar");
+            MenuOption(1, "Controles");
+            MenuOption(2, "Salir");
+        }
+
+        void MenuOption(int index, string label)
+        {
+            Rect rect = new(77, 250 + 66 * index, 256, 50);
+            bool hover = rect.Contains(Event.current.mousePosition);
+            bool selected = index == menuSelection;
+            Fill(rect, selected || hover ? Gold : new Color(.27f, .57f, .52f));
+            if (!selected)
+                Fill(new Rect(rect.x + 2, rect.y + 2, rect.width - 4, rect.height - 4),
+                    hover ? new Color(.08f, .28f, .26f) : new Color(.035f, .09f, .14f));
+            GUI.Label(rect, label, selected ? menuAction : combatOption);
+            if (GUI.Button(rect, GUIContent.none, GUIStyle.none)) SelectMenuOption(index);
+        }
+
+        void UpdateMenuInput()
+        {
+            if (screen == ControlsScreen)
+            {
+                if (Input.GetKeyDown(KeyCode.Escape) || ConfirmPressed()) screen = 0;
+                return;
+            }
+            if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
+                menuSelection = (menuSelection + 2) % 3;
+            if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
+                menuSelection = (menuSelection + 1) % 3;
+            if (ConfirmPressed()) SelectMenuOption(menuSelection);
+        }
+
+        void SelectMenuOption(int index)
+        {
+            menuSelection = 0;
+            if (index == 0) OpenSaveSlots();
+            else if (index == 1) screen = ControlsScreen;
+            else
+            {
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#else
+                Application.Quit();
+#endif
+            }
+        }
+
+        void Controls()
+        {
+            GUI.DrawTexture(FullFrame, menuBackground, ScaleMode.ScaleAndCrop);
+            Fill(FullFrame, new Color(.01f, .02f, .05f, .72f));
+            Fill(new Rect(48, 32, 904, 516), Background);
+            Fill(new Rect(48, 32, 904, 3), Gold);
+            Text(48, 48, 904, "Controles", objectiveStyle, 57);
+            Text(72, 115, 414, "Exploración", selectedCombatOption);
+            Text(514, 115, 414, "Combate y magia", selectedCombatOption);
+            ControlRow(72, 0, "WASD / Flechas", "Moverse");
+            ControlRow(72, 1, "Espacio", "Usar tintero o escaleras");
+            ControlRow(72, 2, "E", "Abrir o cerrar inventario");
+            ControlRow(72, 3, "M", "Abrir o cerrar mapa");
+            ControlRow(72, 4, "Esc", "Pausar o volver");
+            ControlRow(72, 5, "↑ ↓ y Espacio", "Elegir qué objeto conservar");
+            ControlRow(514, 0, "WASD / Flechas", "Elegir acción o elemento");
+            ControlRow(514, 1, "Enter / Espacio", "Confirmar o validar círculo");
+            ControlRow(514, 2, "Esc / Retroceso", "Cancelar selección");
+            ControlRow(514, 3, "Clic y arrastrar", "Dibujar con la pluma");
+            ControlRow(514, 4, "Retroceso", "Borrar todos los trazos");
+            ControlRow(514, 5, "F", "Usar sello si está equipado");
+            Text(60, 420, 880, "Los cofres se abren al tocarlos. En pantalla táctil, toca para moverte y arrastra para dibujar.", centered, 45);
+            if (Button(390, 481, 220, "Volver [Esc]")) screen = 0;
+        }
+
+        void ControlRow(float x, int row, string keys, string action)
+        {
+            float y = 160 + row * 42;
+            Fill(new Rect(x, y, 156, 34), Surface);
+            Text(x, y, 156, keys, keyLabel);
+            Text(x + 168, y + 5, 246, action);
         }
 
         void OpenSaveSlots()
@@ -194,8 +279,8 @@ namespace AtramMag
             }
             if (Button(right - 140, top + 44, 140, "Inventario [E]")) inventoryOpen = true;
             if (Button(right - 140, top + 88, 140, "Pausa [Esc]")) escapePause = true;
-            if ((CanOpenChest || (room.Template == 0 && Near(Inkstand)) || (room.Template == 19 && Near(Stairs))) &&
-                Button(375, FullFrame.yMax - 58, 250, CanOpenChest && !room.Opened ? "Abrir cofre [Espacio]" : "Interactuar [Espacio]"))
+            if (((room.Template == 0 && Near(Inkstand)) || (room.Template == 19 && Near(Stairs))) &&
+                Button(375, FullFrame.yMax - 58, 250, "Interactuar [Espacio]"))
                 Interact();
             DrawObjective();
             if (EnteringBattle) DrawEncounterAlert();
@@ -392,18 +477,20 @@ namespace AtramMag
                 ConfirmInventoryChoice(replacement);
                 return;
             }
-            if (choosing) Text(184, 466, 422, "Flechas ↑ ↓  ·  Espacio para elegir", small);
+            if (choosing) Text(184, 466, 274, "↑ ↓  ·  Espacio para elegir", small);
             if (replacing)
             {
-                if (leaveSelected) Fill(new Rect(638, 459, 182, 45), Gold);
-                if (Button(640, 462, 178, "Dejar en el cofre")) LeaveLoot();
+                if (leaveSelected) Fill(new Rect(454, 459, 182, 45), Gold);
+                if (Button(456, 462, 178, "Dejar en el cofre")) LeaveLoot();
+                if (inventorySelection == run.relics.Count + 1) Fill(new Rect(638, 459, 182, 45), Gold);
+                if (Button(640, 462, 178, "Tirar el nuevo")) DiscardLoot();
             }
             else if (!trimmingInventory && Button(638, 462, 180, "Cerrar [E]")) inventoryOpen = false;
         }
 
         void UpdateInventoryChoice()
         {
-            int choices = run.relics.Count + (pendingLoot >= 0 ? 1 : 0);
+            int choices = run.relics.Count + (pendingLoot >= 0 ? 2 : 0);
             int direction = Input.GetKeyDown(KeyCode.UpArrow) ? -1 : Input.GetKeyDown(KeyCode.DownArrow) ? 1 : 0;
             inventorySelection = (Mathf.Min(inventorySelection, choices - 1) + direction + choices) % choices;
             if (direction != 0 && trimmingInventory)
@@ -420,6 +507,7 @@ namespace AtramMag
             if (pendingLoot >= 0)
             {
                 if (index == run.relics.Count) LeaveLoot();
+                else if (index == run.relics.Count + 1) DiscardLoot();
                 else ReplaceLoot(run.relics[index]);
             }
             else TrimSavedInventory(run.relics[index]);

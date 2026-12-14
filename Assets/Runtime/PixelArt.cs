@@ -28,8 +28,47 @@ namespace AtramMag
         ParticleSystem defeatParticles;
         readonly ParticleSystem.Particle[] defeatParticleBuffer = new ParticleSystem.Particle[64];
 
+        Texture2D roomShade;
+        Texture2D menuBackground;
+        static readonly Color EdgeShade = new(.015f, .025f, .06f, .68f);
+
+        // Bake once. The room matrix carries the light with each room during transitions.
+        static Texture2D CreateRoomShade()
+        {
+            const int width = 256, height = 144;
+            var shade = new Texture2D(width, height, TextureFormat.RGBA32, false)
+            {
+                name = "Dungeon radial shade",
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            var pixels = new Color32[width * height];
+            for (int y = 0; y < height; y++)
+            {
+                float dy = 2f * y / (height - 1) - 1;
+                for (int x = 0; x < width; x++)
+                {
+                    float dx = 2f * x / (width - 1) - 1;
+                    float radius = Mathf.Sqrt(dx * dx + dy * dy);
+                    Color tint = EdgeShade;
+                    tint.a = Mathf.SmoothStep(.04f, EdgeShade.a, radius);
+                    pixels[y * width + x] = tint;
+                }
+            }
+            shade.SetPixels32(pixels);
+            shade.Apply(false, true);
+            return shade;
+        }
+
+        void OnDestroy()
+        {
+            if (roomShade != null) Destroy(roomShade);
+        }
+
         void PrepareArt()
         {
+            roomShade = CreateRoomShade();
+            menuBackground = LoadArt("MenuPrincipal");
             wizard = LoadArt("Hechicero");
             sandwich = LoadArt("Sandwich");
             chestArt = LoadArt("Cofre");
@@ -40,6 +79,9 @@ namespace AtramMag
             rewardIcons = LoadArt("Actors/Recompensas");
             decorations = LoadArt("Dungeon/Decoraciones");
             doors = LoadArt("Dungeon/Puertas");
+            mossPalette = LoadArt("Dungeon/Musgo_Paleta");
+            mossCorners = LoadArt("Dungeon/Musgo_Esquinas");
+            mossRocks = LoadArt("Dungeon/Musgo_Rocas");
             battleBolts = CreateBattleBolts();
             for (int zone = 0; zone < 3; zone++)
                 for (int element = 0; element < 4; element++)
@@ -49,7 +91,7 @@ namespace AtramMag
             for (int zone = 0; zone < zones.Length; zone++)
             {
                 string prefix = "Dungeon/" + zones[zone] + "_";
-                DungeonArt[zone] = (LoadArt(prefix + "Suelo"), LoadArt(prefix + "Muro"),
+                DungeonArt[zone] = (LoadArt(prefix + (zone == 0 ? "Baldosas" : "Suelo")), LoadArt(prefix + "Muro"),
                     LoadArt(prefix + "Terreno"), LoadArt(prefix + "Relieve"));
             }
         }
@@ -254,7 +296,11 @@ namespace AtramMag
                 new Rect((float)column / columns, (float)(rows - row - 1) / rows, 1f / columns, 1f / rows));
         }
 
-        void DrawTiles(Rect rect, int zone) => DrawMaterial(rect, DungeonArt[zone].Floor);
+        void DrawTiles(Rect rect, int zone)
+        {
+            if (zone == 0) DrawMossFloor(rect);
+            else DrawMaterial(rect, DungeonArt[zone].Floor);
+        }
 
         static void DrawMaterial(Rect rect, Texture2D tile)
         {
@@ -266,7 +312,8 @@ namespace AtramMag
         {
             int zone = run.floor / 10;
             var art = DungeonArt[zone];
-            DrawMaterial(FullFrame, art.Wall);
+            if (zone == 0) Fill(FullFrame, Walls[0]);
+            else DrawMaterial(FullFrame, art.Wall);
             Fill(FullFrame, new Color(.015f, .018f, .025f, .87f));
             Matrix4x4 previous = GUI.matrix;
             Vector2 slideOffset = InRoomSlide ? RoomOffset(roomSlideSide) : Vector2.zero;
@@ -321,23 +368,37 @@ namespace AtramMag
                     : Rect.MinMaxRect(Mathf.Min(exit.x, entrance.x), exit.y - halfWidth, Mathf.Max(exit.x, entrance.x), exit.y + halfWidth);
                 Rect edges = Rect.MinMaxRect(passage.xMin - 8, passage.yMin - 8, passage.xMax + 8, passage.yMax + 8);
                 Fill(edges, Walls[zone]);
-                DrawMaterial(edges, DungeonArt[zone].Wall);
-                DrawTiles(passage, zone);
+                if (zone == 0)
+                    DrawMossFloor(passage);
+                else
+                {
+                    DrawMaterial(edges, DungeonArt[zone].Wall);
+                    DrawTiles(passage, zone);
+                }
+                Fill(edges, EdgeShade);
             }
         }
 
         void DrawRoomContents(Room shown, int zone)
         {
             var art = DungeonArt[zone];
-            Rect area = new(25, 44, 711, 374);
-            Fill(area, Walls[zone]);
-            DrawMaterial(new Rect(25, 44, 711, 337), art.Wall);
-            DrawTiles(new Rect(43, 60, 674, 309), zone);
-            if (shown.Template is 13 or 19)
+            if (zone == 0) DrawMossRoom(shown);
+            else
+            {
+                Fill(new Rect(25, 44, 711, 374), Walls[zone]);
+                DrawMaterial(new Rect(25, 44, 711, 337), art.Wall);
+                DrawTiles(new Rect(43, 60, 674, 309), zone);
+            }
+            if (zone != 0 && shown.Template is (13 or 19))
                 GUI.DrawTexture(new Rect(348, 178, 64, 64), art.Relief);
             for (int i = 0; i < shown.Obstacles.Count; i++)
             {
                 Rect obstacle = shown.Obstacles[i];
+                if (zone == 0)
+                {
+                    DrawMossRocks(obstacle, shown.Template + i);
+                    continue;
+                }
                 bool terrain = shown.Template is 6 or 10 or 17;
                 if (terrain || obstacle.width > 60 || obstacle.height > 76)
                 {
@@ -347,6 +408,14 @@ namespace AtramMag
                 if (!terrain)
                     DrawDecoration(obstacle.center, Mathf.Min(56, Mathf.Max(obstacle.width, obstacle.height)), (shown.Template + i) % 4, zone);
             }
+            if (zone != 0) DrawLegacyBorders(shown, zone);
+            Rect bounds = zone == 0 ? new Rect(-4, 2, 768, 416) : new Rect(25, 44, 711, 374);
+            GUI.DrawTexture(bounds, roomShade);
+            DrawRoomActors(shown);
+        }
+
+        void DrawLegacyBorders(Room shown, int zone)
+        {
             DrawDecoration(new Vector2(68, 65), 46, 0, zone);
             DrawDecoration(new Vector2(693, 65), 46, 1, zone);
             DrawDecoration(new Vector2(69, 367), 42, 2, zone);
@@ -365,6 +434,10 @@ namespace AtramMag
                 DrawDoor(i, zone);
             }
 
+        }
+
+        void DrawRoomActors(Room shown)
+        {
             if (shown.Template == 0) DrawSprite(inkArt, Inkstand + Vector2.up * 10, 3);
             if (shown.Chest)
             {
@@ -381,20 +454,24 @@ namespace AtramMag
                 {
                     bool current = shown == room;
                     Vector2 position = current ? enemyPositions[i] : EnemySpawn(shown, i);
-                    DrawActor(MonsterSheet(shown.Enemies[i].Element), position + Vector2.down * 9,
-                        shown.Template == 19 ? 65 : 43, current ? enemyFacing[i] : 0, current && !InRoomSlide && enemyWalking[i]);
+                    DrawActor(MonsterSheet(shown.Enemies[i].Element), position + Vector2.down * (9 / RoomScale),
+                        (shown.Template == 19 ? 65 : 43) / RoomScale, current ? enemyFacing[i] : 0, current && !InRoomSlide && enemyWalking[i]);
                 }
         }
 
         void DrawExploringHero(Vector2 position)
         {
+            const float heroSize = 54 / RoomScale;
+            const float bootPadding = heroSize * 3 / 48;
+            Vector2 foot = position + Vector2.down * bootPadding;
+            // Center the shadow under the last opaque row of the boots.
+            float y = Mathf.Round(foot.y - bootPadding);
             Color shadow = new(0, 0, 0, .38f);
-            Fill(new Rect(position.x - 8, position.y - 5, 16, 5), shadow);
-            Fill(new Rect(position.x - 11, position.y - 4, 3, 3), shadow);
-            Fill(new Rect(position.x + 8, position.y - 4, 3, 3), shadow);
-            // Los fotogramas reservan tres píxeles transparentes debajo de las botas.
-            const float heroSize = 54;
-            DrawActor(heroSheet, position + Vector2.down * (heroSize * 3 / 48), heroSize, heroFacing, heroWalking || InRoomSlide);
+            const float unit = 1 / RoomScale;
+            Fill(new Rect(position.x - 8 * unit, y - 3 * unit, 16 * unit, 5 * unit), shadow);
+            Fill(new Rect(position.x - 11 * unit, y - 2 * unit, 3 * unit, 3 * unit), shadow);
+            Fill(new Rect(position.x + 8 * unit, y - 2 * unit, 3 * unit, 3 * unit), shadow);
+            DrawActor(heroSheet, foot, heroSize, heroFacing, heroWalking || InRoomSlide);
         }
 
         void DrawDecoration(Vector2 center, float size, int prop, int zone) =>

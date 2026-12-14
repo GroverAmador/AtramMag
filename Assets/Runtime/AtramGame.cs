@@ -6,9 +6,11 @@ namespace AtramMag
     {
         const string SaveKey = "AtramMag.Dungeons.Checkpoint.v1";
         const int SlotCount = 4;
-        const float RoomScale = .86f;
-        const float WorldScale = 1.25f;
-        const float RoomSlideDuration = .48f;
+        // Keep the authored floor coordinates shared by rendering, collisions and touch.
+        const float RoomScale = .8f;
+        const float WorldScale = 1.25f * RoomScale;
+        const float RoomSlideDuration = .48f * RoomScale;
+        const float PursuitSpeedRatio = .9f;
         static readonly Vector2 RoomViewCenter = new(500, 288);
         static readonly Vector2 RoomAnchor = new(380, 230);
         static readonly Vector2 RoomSpacing = new(760, 432);
@@ -24,6 +26,7 @@ namespace AtramMag
         int screen, pendingSeal = -1, foundReward = -1, pendingLoot = -1;
         bool escapePause, mapOpen, inventoryOpen, trimmingInventory, keyUsed, scapularUsed, inkstandUsed;
         float chestAnimation;
+        Room chestInContact;
         float objectiveStart = -1, battleTransitionStart = -1;
         float battleTransitionPause;
         System.Action battleTransitionSwitch;
@@ -40,8 +43,7 @@ namespace AtramMag
         Vector2[] enemyPositions;
         int[] enemyFacing;
         bool[] enemyWalking;
-        bool[] enemyAggro;
-        float HeroSpeed => (run.Has(28) ? 188f : 171f) / RoomScale;
+        float HeroSpeed => (run.Has(28) ? 188f : 171f) / (.86f * RoomScale);
         bool MiniBoss => room.Template == 19 && run.floor % 10 is not (4 or 9);
 
         void Awake()
@@ -61,6 +63,11 @@ namespace AtramMag
 
         void Update()
         {
+            if (screen == 0 || screen == ControlsScreen)
+            {
+                UpdateMenuInput();
+                return;
+            }
             if (InRoomSlide)
             {
                 if (Time.unscaledTime - roomSlideStart >= RoomSlideDuration) FinishRoomSlide();
@@ -131,6 +138,16 @@ namespace AtramMag
                 }
             }
 
+            if (!room.TouchingChest(hero)) chestInContact = null;
+            else if (chestInContact != room && (!room.Opened || room.ChestRelic > 0))
+            {
+                chestInContact = room;
+                room.Opened = true;
+                heroWalking = false;
+                chestAnimation = Time.unscaledTime + .4f;
+                Award();
+                return;
+            }
             if (UpdateEnemies()) return;
             if (Input.GetKeyDown(KeyCode.Space)) Interact();
         }
@@ -166,7 +183,8 @@ namespace AtramMag
             return new Vector2(direction.x, -direction.y);
         }
 
-        static Vector2 RoomOffset(int side) => Vector2.Scale(DoorDirection(side), RoomSpacing);
+        Vector2 RoomOffset(int side) => Vector2.Scale(DoorDirection(side),
+            run.floor < 10 ? new Vector2(816, 480) : RoomSpacing);
 
         static Vector2 DoorArrival(int side) => Dungeon.Doors[OppositeDoor(side)] + DoorDirection(side) * 28;
 
@@ -220,32 +238,26 @@ namespace AtramMag
             enemyPositions = new Vector2[count];
             enemyFacing = new int[count];
             enemyWalking = new bool[count];
-            enemyAggro = new bool[count];
             for (int i = 0; i < count; i++)
                 enemyPositions[i] = EnemySpawn(room, i);
         }
 
         static Vector2 EnemySpawn(Room sceneRoom, int index) =>
-            Dungeon.Center + new Vector2((index - (sceneRoom.Enemies.Length - 1) * .5f) * 40, 0);
+            Dungeon.Center + new Vector2((index - (sceneRoom.Enemies.Length - 1) * .5f) * 40 / RoomScale, 0);
 
         bool UpdateEnemies()
         {
             if (room.Defeated) return false;
             for (int i = 0; i < enemyPositions.Length; i++)
             {
-                Vector2 offset = hero - enemyPositions[i];
-                enemyWalking[i] = false;
-                if (i < room.Pursuers.Length && room.Pursuers[i])
-                    enemyAggro[i] |= offset.sqrMagnitude < 165 * 165;
-                if (enemyAggro[i])
-                {
-                    enemyFacing[i] = Facing(offset);
-                    Vector2 next = MoveInRoom(enemyPositions[i],
-                        Vector2.ClampMagnitude(offset, HeroSpeed * .8f * Time.unscaledDeltaTime));
-                    enemyWalking[i] = (next - enemyPositions[i]).sqrMagnitude > 0;
-                    enemyPositions[i] = next;
-                }
-                if (!Near(enemyPositions[i], 25)) continue;
+                Vector2 target = room.PursuitTarget(enemyPositions[i], hero);
+                enemyFacing[i] = Facing(target - enemyPositions[i]);
+                Vector2 next = Vector2.MoveTowards(enemyPositions[i], target,
+                    HeroSpeed * PursuitSpeedRatio * Time.unscaledDeltaTime);
+                if (!room.Walkable(next)) next = MoveInRoom(enemyPositions[i], next - enemyPositions[i]);
+                enemyWalking[i] = (next - enemyPositions[i]).sqrMagnitude > 0;
+                enemyPositions[i] = next;
+                if (!Near(enemyPositions[i], 25 / RoomScale)) continue;
                 BeginBattleTransition(OpenBattle, BattlePause);
                 return true;
             }
@@ -275,14 +287,6 @@ namespace AtramMag
         {
             if (screen != 2 || InRoomSlide || InBattleTransition || escapePause || mapOpen || inventoryOpen || trimmingInventory ||
                 pendingSeal >= 0 || pendingLoot >= 0 || foundReward >= 0) return;
-            if (CanOpenChest)
-            {
-                room.Opened = true;
-                heroWalking = false;
-                chestAnimation = Time.unscaledTime + .4f;
-                Award();
-                return;
-            }
             if (room.Template == 0 && Near(Inkstand))
             {
                 run.ink = Mathf.Max(run.ink, 16);
@@ -302,8 +306,6 @@ namespace AtramMag
                 else NewFloor();
             }
         }
-
-        bool CanOpenChest => room.Chest && (!room.Opened || room.ChestRelic > 0) && Near(Room.ChestPosition, 32);
 
         void Award()
         {
@@ -342,6 +344,13 @@ namespace AtramMag
         {
             run.RemoveRelic(id);
             TakeLoot();
+        }
+
+        void DiscardLoot()
+        {
+            message = $"Tiraste {design.Relics[pendingLoot - 1].Name}.";
+            run.collectedRelics.Add(pendingLoot);
+            pendingLoot = room.ChestRelic = -1;
         }
 
         void LeaveLoot()
@@ -413,6 +422,7 @@ namespace AtramMag
             do seed = random.Next(); while (seed == run.previousSeed);
             run.previousSeed = seed;
             dungeon = new Dungeon(seed, run, design);
+            mossRooms.Clear();
             lastEncounter = null;
             escapePause = mapOpen = inventoryOpen = keyUsed = scapularUsed = inkstandUsed = false;
             trimmingInventory = run.relics.Count > Adventure.InventoryCapacity;
